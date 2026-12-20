@@ -15,3 +15,7 @@ https://pizzaconpalta.github.io/portafolio-ia/
 ## Ejecutar localmente
 
 Abre `index.html` en el navegador. No necesita servidor.
+
+## Ambientes reales
+
+La carpeta [`backend/`](backend/) tiene la versión real de los tres demos: Docker Compose con LiteLLM, Qdrant, n8n y una API de demos con límites de uso. La guía de despliegue en un VPS está en [`backend/README.md`](backend/README.md). Mientras el backend no esté conectado, el portafolio usa las simulaciones.

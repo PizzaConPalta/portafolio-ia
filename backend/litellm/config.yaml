@@ -1,0 +1,48 @@
+# Proxy LiteLLM: un solo endpoint compatible con OpenAI para todos los demos.
+# Los nombres de modelo vienen del .env para poder cambiarlos sin tocar este archivo.
+
+model_list:
+  # Grupo "chat": dos despliegues que el router balancea.
+  - model_name: chat
+    litellm_params:
+      model: os.environ/CHAT_FAST_MODEL
+      api_key: os.environ/GEMINI_API_KEY
+      rpm: 10
+  - model_name: chat
+    litellm_params:
+      model: os.environ/CHAT_MODEL
+      api_key: os.environ/GEMINI_API_KEY
+      rpm: 5
+
+  # Respaldo en otro proveedor cuando Gemini falla o se queda sin cuota.
+  - model_name: chat-respaldo
+    litellm_params:
+      model: os.environ/CHAT_FALLBACK_MODEL
+      api_key: os.environ/GROQ_API_KEY
+      rpm: 20
+
+  # Embeddings para el RAG.
+  - model_name: embed
+    litellm_params:
+      model: os.environ/EMBED_MODEL
+      api_key: os.environ/GEMINI_API_KEY
+
+router_settings:
+  routing_strategy: latency-based-routing
+  num_retries: 2
+  allowed_fails: 3
+  cooldown_time: 30
+  timeout: 30
+
+litellm_settings:
+  drop_params: true
+  fallbacks: [{"chat": ["chat-respaldo"]}]
+  # Tope de gasto de todo el proxy. Requiere la base de datos (DATABASE_URL).
+  # LiteLLM calcula el costo con los precios de pago, así que en la capa gratis
+  # este tope actúa como un límite conservador de uso.
+  max_budget: 5
+  budget_duration: 30d
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL

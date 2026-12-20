@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrés Gatica · Portafolio de IA</title>
+<meta name="demo-api" content="">
 <meta name="claude:search" content="Portafolio de IA aplicada a empresas con tres simuladores que corren en el navegador: un asistente RAG que busca en documentos internos y cita fuentes, un flujo de automatización tipo n8n que clasifica correos y crea tickets o leads, y un proxy de routing de LLMs tipo LiteLLM con balanceo, reintentos y caídas simuladas. Diseño blanco y verde con diagramas animados, estilo playground de LLMOps.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -35,6 +36,9 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 #automatizacion{--acc:#ea5b25;--accink:light-dark(#b23d10,#ffa37d);--mist:light-dark(#fff2eb,#26130a);--line:light-dark(#f1d5c6,#4a2a1c);background:var(--mist)}
 #routing{--acc:#c2187a;--accink:light-dark(#9c1162,#ff8cc8);--mist:light-dark(#fdeef6,#260c1b);--line:light-dark(#efd0e1,#4a1f36);background:var(--mist)}
 .note{font-size:13px;color:var(--mute)}
+.live{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--line);color:var(--mute)}.pill.on{background:var(--acc);color:#fff}
+.warn{color:var(--bad)!important;margin:10px 0 0}
 .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2.2vw,24px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -148,6 +152,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
     </div>
   </div>
   <div class="box">
+<div class="live"><span class="pill">Simulación en el navegador</span><label class="chk"><input type="checkbox" id="liveRag" disabled> Usar modelos reales</label></div>
     <div class="pipe" id="ragPipe"><span>Pregunta</span><span>Embedding</span><span>Búsqueda vectorial</span><span>Contexto top-k</span><span>LLM</span><span>Respuesta con fuentes</span></div>
     <div class="two">
       <div class="panel">
@@ -204,6 +209,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
     </div>
   </div>
   <div class="box">
+<div class="live"><span class="pill">Simulación en el navegador</span><label class="chk"><input type="checkbox" id="liveWf" disabled> Usar modelos reales</label></div>
     <div id="wfWrap"><svg id="wf" role="img" aria-label="Flujo de automatización: correo, clasificación, switch y tres ramas"></svg></div>
     <div class="two" style="margin-top:18px">
       <div>
@@ -267,7 +273,12 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
       <div><div class="lbl">Reparto del tráfico</div><div class="share" id="rtShare"></div></div>
       <div class="cfg"><div class="lbl">config.yaml equivalente</div><pre id="rtCfg"></pre><button id="rtCopy" style="top:36px">Copiar</button></div>
     </div>
-    <p class="note">Latencias, costos y tasas de error son simulados con fines ilustrativos.</p>
+    <p class="note">Latencias, costos y tasas de error de la animación son simulados con fines ilustrativos.</p>
+    <div id="rtReal" hidden style="margin-top:18px;border-top:1px solid var(--line);padding-top:6px">
+      <div class="lbl">Prueba real contra el proxy LiteLLM</div>
+      <div class="ctl"><label class="lab" style="flex:3 1 260px">Pregunta corta<input type="text" id="rtQ" value="¿Para qué sirve un proxy de LLMs en una empresa?"></label><button class="pri" id="rtGo">Enviar al proxy</button></div>
+      <div class="ans" id="rtOut" style="margin-top:12px">La respuesta mostrará qué modelo atendió la solicitud, su latencia y su costo.</div>
+    </div>
   </div>
 </div></section>
 
@@ -395,7 +406,7 @@ function ragAnswer(q,k=+$('ragK').value,th=$('ragTh').value/100){
 const DEPC={'Atención al cliente':'#2f6fed','Personas':'#00a862','Finanzas':'#e0a100','Tecnología':'#c2187a','Operaciones':'#ea5b25','Seguridad':'#e5484d'};
 const hl=(txt,qt)=>txt.split(/(\s+)/).map(w=>{const t=terms(w)[0];return t&&qt.has(t)?`<mark>${esc(w)}</mark>`:esc(w)}).join('');
 let ragBusy=0;
-async function ragRun(){const q=$('ragQ').value.trim();if(!q)return;const id=++ragBusy;const P=[...$('ragPipe').children];P.forEach(p=>p.classList.remove('on'));
+async function ragSim(){const q=$('ragQ').value.trim();if(!q)return;const id=++ragBusy;const P=[...$('ragPipe').children];P.forEach(p=>p.classList.remove('on'));
   const r=ragAnswer(q),th=$('ragTh').value/100;
   for(let i=0;i<P.length;i++){if(id!==ragBusy)return;P[i].classList.add('on');
     if(i===3){$('ragRes').innerHTML=r.top.map((h,j)=>`<div class="hit${h.score<th?' dim':''}"><div class="top"><b>[${j+1}] ${esc(h.d.t)}</b><span><em class="dep" style="--t:${DEPC[h.d.d]||'#6b7680'}">${esc(h.d.d)}</em> similitud ${h.score.toFixed(2)}${h.score<th?' · bajo el umbral':''}</span></div><div class="bar"><i style="width:${Math.round(Math.min(1,h.score)*100)}%"></i></div><p>${hl(h.d.x,r.qt)}</p></div>`).join('');
@@ -406,8 +417,8 @@ const RQ=['¿Cuántos días tengo para devolver un producto?','¿Cómo cambio mi
 $('ragEx').innerHTML=RQ.map((q,i)=>`<button data-i="${i}">${esc(q)}</button>`).join('');
 $('ragEx').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('ragQ').value=RQ[b.dataset.i];ragRun()};
 $('ragGo').onclick=ragRun;$('ragQ').onkeydown=e=>{if(e.key==='Enter')ragRun()};
-$('ragK').oninput=()=>{$('ragKV').textContent=$('ragK').value;ragRun()};
-$('ragTh').oninput=()=>{$('ragThV').textContent=($('ragTh').value/100).toFixed(2);ragRun()};
+$('ragK').oninput=()=>{$('ragKV').textContent=$('ragK').value;if(!useLive('liveRag'))ragRun()};
+$('ragTh').oninput=()=>{thLabel();if(!useLive('liveRag'))ragRun()};
 
 /* ---------- Flujo n8n ---------- */
 const WN={trig:['Gmail','Nuevo correo','Nuevo correo'],llm:['LLM · LiteLLM','Clasificar intención','Clasificar intención'],sw:['Switch','Según intención','Según intención'],rag:['RAG','Redactar respuesta','Redactar'],rep:['Gmail','Responder al cliente','Responder'],jira:['Jira','Crear ticket','Crear ticket'],sl1:['Slack','Avisar a #soporte','#soporte'],crm:['HubSpot','Crear lead','Crear lead'],sl2:['Slack','Avisar a #ventas','#ventas']};
@@ -431,7 +442,7 @@ function classify(t){const n=norm(t),K={incidencia:['error','falla','no puedo','
 let t0=0;const logs=[];
 function log(msg,err){logs.push([Math.round(performance.now()-t0),msg,err]);$('wfLog').innerHTML=logs.map(([t,m,e])=>`<li class="${e?'e':''}"><span>${t} ms</span>${esc(m)}</li>`).join('');$('wfLog').scrollTop=1e6}
 function showOut(id){wsel=id;$('wfSelN').textContent=id?WN[id][0]+' · '+WN[id][1]:'–';$('wfOut').textContent=id&&wo[id]?JSON.stringify(wo[id],null,2):'Este nodo no se ejecutó.';wfDraw()}
-async function wfRun(){if(wBusy)return;wBusy=true;$('wfRun').disabled=true;ws={};we={};wo={};wsel=null;logs.length=0;t0=performance.now();wfDraw();
+async function wfSim(){if(wBusy)return;wBusy=true;$('wfRun').disabled=true;ws={};we={};wo={};wsel=null;logs.length=0;t0=performance.now();wfDraw();
   const mail=$('wfMail').value.trim()||'(correo vacío)';
   const edge=(a,b)=>{we[WE.findIndex(e=>e[0]===a&&e[1]===b)]=1};
   const exec=async(id,fn,ms=600)=>{ws[id]='run';wfDraw();await wait(ms);const o=await fn();wo[id]=o;ws[id]='ok';showOut(id);return o};
@@ -513,6 +524,45 @@ $('rtStrat').onchange=()=>{DEP.forEach(d=>d.count=0);rtCfg()};
 $('rtRate').oninput=()=>{$('rtRateV').textContent=$('rtRate').value};
 $('rtRetry').oninput=()=>{$('rtRetryV').textContent=$('rtRetry').value;rtCfg()};
 $('rtCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('rtCfg').textContent);$('rtCopy').textContent='Copiado'}catch(e){$('rtCopy').textContent='No se pudo copiar'}setTimeout(()=>$('rtCopy').textContent='Copiar',1600)};
+
+/* ---------- Modo real: backend en el VPS ---------- */
+const API=(document.querySelector('meta[name="demo-api"]')?.content||'').replace(/\/$/,'');
+let live=false;
+const useLive=id=>live&&$(id).checked;
+const realTh=()=>+(0.4+$('ragTh').value/100).toFixed(2);
+function thLabel(){$('ragThV').textContent=useLive('liveRag')?realTh().toFixed(2):($('ragTh').value/100).toFixed(2)}
+async function api(path,body){const r=await fetch(API+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:'El backend respondió con error '+r.status+'.');return j}
+async function liveInit(){if(!API)return;try{const h=await api('/health');live=h.status&&h.status.litellm==='ok'}catch(e){live=false}
+  document.querySelectorAll('.live').forEach(el=>{const cb=el.querySelector('input'),pl=el.querySelector('.pill');cb.disabled=!live;cb.checked=live;pl.textContent=live?'Conectado a modelos reales':'Backend no disponible: simulación';pl.classList.toggle('on',live)});
+  $('rtReal').hidden=!live;thLabel()}
+$('liveRag').onchange=thLabel;
+async function ragRun(){if(!useLive('liveRag'))return ragSim();const q=$('ragQ').value.trim();if(!q)return;const id=++ragBusy,P=[...$('ragPipe').children],th=realTh();
+  P.forEach(p=>p.classList.remove('on'));P[0].classList.add('on');$('ragAns').innerHTML='<div class="who">LLM con RAG</div><div>Consultando embeddings, Qdrant y el modelo…</div>';
+  let r;try{const pr=api('/rag/ask',{question:q,k:+$('ragK').value,threshold:th});for(let i=1;i<3;i++){await wait(200);P[i].classList.add('on')}r=await pr}
+  catch(e){if(id!==ragBusy)return;await ragSim();$('ragAns').insertAdjacentHTML('beforeend',`<p class="note warn">${esc(e.message)} Se muestra la simulación.</p>`);return}
+  if(id!==ragBusy)return;
+  $('ragRes').innerHTML=r.hits.map((h,j)=>`<div class="hit${h.score<th?' dim':''}"><div class="top"><b>[${j+1}] ${esc(h.title)}</b><span><em class="dep" style="--t:${DEPC[h.dept]||'#6b7680'}">${esc(h.dept)}</em> coseno ${Number(h.score).toFixed(3)}${h.score<th?' · bajo el umbral':''}</span></div><div class="bar"><i style="width:${Math.round(Math.max(0,Math.min(1,(h.score-0.3)/0.6))*100)}%"></i></div><p>${esc(h.text)}</p></div>`).join('');
+  $('ragPrompt').textContent=r.prompt;
+  for(let i=3;i<P.length;i++){P[i].classList.add('on');await wait(150)}
+  const m=r.llm;$('ragAns').innerHTML=`<div class="who">LLM con RAG · respuesta real</div><div>${esc(r.answer)}</div>${r.sources.length?`<p class="note" style="margin:10px 0 0">Fuentes: ${r.sources.map(esc).join(' · ')}</p>`:''}<p class="note" style="margin:6px 0 0">${m?`Modelo ${esc(m.model)} · ${m.latency_ms} ms · ${m.tokens??'–'} tokens · `:'Sin llamada al modelo: ningún fragmento superó el umbral · '}búsqueda ${r.retrieval_ms} ms · te quedan ${r.left_today} pruebas hoy</p>`}
+const logAt=(ms,msg,err)=>{logs.push([ms,msg,err]);$('wfLog').innerHTML=logs.map(([t,m,e])=>`<li class="${e?'e':''}"><span>${t} ms</span>${esc(m)}</li>`).join('');$('wfLog').scrollTop=1e6};
+async function wfRun(){if(!useLive('liveWf'))return wfSim();if(wBusy)return;wBusy=true;$('wfRun').disabled=true;ws={};we={};wo={};wsel=null;logs.length=0;t0=performance.now();ws.trig='run';wfDraw();
+  let r;try{r=await api('/workflow/run',{email:$('wfMail').value.trim()||'(correo vacío)'})}
+  catch(e){wBusy=false;$('wfRun').disabled=false;await wfSim();log(e.message+' Se usó la simulación.',1);return}
+  const br={consulta:['rag','rep'],incidencia:['jira','sl1'],venta:['crm','sl2']};
+  for(const k in br)if(k!==r.intent)br[k].forEach(n=>ws[n]='skip');
+  let prev=null;
+  for(const st of r.steps||[]){if(!WN[st.node])continue;if(prev){const i=WE.findIndex(e=>e[0]===prev&&e[1]===st.node);if(i>=0)we[i]=1}
+    ws[st.node]='run';wfDraw();await wait(380);wo[st.node]=st.output;ws[st.node]='ok';
+    const o=st.output||{},extra=st.node==='llm'?` → «${o.intent}» con ${o.model||'el modelo'}`:st.node==='rag'?` → fuentes: ${(o.sources||[]).join(', ')||'ninguna'}`:'';
+    logAt(st.ms,st.label+extra);showOut(st.node);prev=st.node}
+  logAt(r.total_ms,`Ejecución real en n8n terminada · te quedan ${r.left_today} pruebas hoy`);wBusy=false;$('wfRun').disabled=false;wfDraw()}
+$('rtGo').onclick=async()=>{const b=$('rtGo');b.disabled=true;$('rtOut').textContent='Enviando al proxy…';
+  try{const r=await api('/router/chat',{prompt:$('rtQ').value.trim()});
+    $('rtOut').innerHTML=`<div class="who">Respondió ${esc(r.model)}</div><div>${esc(r.text)}</div><p class="note" style="margin:8px 0 0">${r.latency_ms} ms · ${r.tokens??'–'} tokens · costo informado por LiteLLM: ${r.cost_usd==null?'–':'$'+r.cost_usd.toFixed(6)} · te quedan ${r.left_today} pruebas hoy</p>`}
+  catch(e){$('rtOut').innerHTML=`<p class="note warn">${esc(e.message)}</p>`}b.disabled=false};
+liveInit();
 
 /* ---------- Sobre mí ---------- */
 const SK=[['Arquitectura',['Arquitectura de soluciones','Arquitectura de sistemas','Presentaciones técnicas'],'#2f6fed'],['IA y datos',['Inteligencia artificial','Machine learning','IA generativa y LLMs','RAG','Infraestructura para IA'],'#c2187a'],['Nube',['Cloud computing','Huawei Cloud','On-premise y nube híbrida'],'#e5484d'],['Desarrollo y gestión',['Desarrollo de software','Planificación de proyectos','Scrum','n8n','LiteLLM'],'#ea5b25'],['Idiomas',['Español nativo','Inglés C1'],'#e0a100']];

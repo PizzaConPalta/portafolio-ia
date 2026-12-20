@@ -1,0 +1,94 @@
+# Ambientes reales del portafolio: RAG, flujo n8n y proxy LiteLLM.
+# Uso: cp .env.example .env  (y completar)  ->  docker compose up -d
+name: portafolio-ia
+
+services:
+  caddy:
+    image: caddy:2.8
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+      N8N_DOMAIN: ${N8N_DOMAIN}
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api, n8n]
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: litellm
+    volumes: [pg_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U litellm"]
+      interval: 10s
+      retries: 10
+
+  litellm:
+    # Fija un tag probado en producción (ver README).
+    image: ${LITELLM_IMAGE:-docker.litellm.ai/berriai/litellm:main-stable}
+    restart: unless-stopped
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY}
+      DATABASE_URL: postgresql://litellm:${POSTGRES_PASSWORD}@postgres:5432/litellm
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      CHAT_FAST_MODEL: ${CHAT_FAST_MODEL:-gemini/gemini-2.5-flash-lite}
+      CHAT_MODEL: ${CHAT_MODEL:-gemini/gemini-2.5-flash}
+      CHAT_FALLBACK_MODEL: ${CHAT_FALLBACK_MODEL:-groq/openai/gpt-oss-20b}
+      EMBED_MODEL: ${EMBED_MODEL:-gemini/gemini-embedding-001}
+    volumes: [./litellm/config.yaml:/app/config.yaml:ro]
+    depends_on:
+      postgres: {condition: service_healthy}
+    # Sin puertos públicos: solo la API y n8n le hablan por la red interna.
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
+    volumes: [qdrant_data:/qdrant/storage]
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    environment:
+      LITELLM_URL: http://litellm:4000
+      LITELLM_KEY: ${LITELLM_MASTER_KEY}
+      QDRANT_URL: http://qdrant:6333
+      N8N_WEBHOOK_URL: http://n8n:5678/webhook/soporte
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://pizzaconpalta.github.io}
+      RATE_PER_MIN: ${RATE_PER_MIN:-6}
+      RATE_PER_DAY: ${RATE_PER_DAY:-40}
+      GLOBAL_PER_DAY: ${GLOBAL_PER_DAY:-400}
+    depends_on: [litellm, qdrant]
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:1.81.4
+    restart: unless-stopped
+    environment:
+      N8N_HOST: ${N8N_DOMAIN}
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://${N8N_DOMAIN}/
+      GENERIC_TIMEZONE: America/Santiago
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      LITELLM_KEY: ${LITELLM_MASTER_KEY}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/import:ro
+
+volumes:
+  caddy_data: {}
+  caddy_config: {}
+  pg_data: {}
+  qdrant_data: {}
+  n8n_data: {}

@@ -1,0 +1,19 @@
+# HTTPS automático con Let's Encrypt.
+# DOMAIN: la API pública de los demos (lo único que llama el portafolio).
+# N8N_DOMAIN: el editor de n8n, protegido por la cuenta de dueño de n8n.
+
+{$DOMAIN} {
+	encode gzip
+	# Solo se exponen las rutas públicas; /internal queda dentro de Docker.
+	@internal path /internal/*
+	respond @internal 404
+	reverse_proxy api:8000
+}
+
+{$N8N_DOMAIN} {
+	encode gzip
+	# Los webhooks se llaman solo desde la API por la red interna.
+	@webhooks path /webhook/* /webhook-test/*
+	respond @webhooks 404
+	reverse_proxy n8n:5678
+}
