@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portafolio de IA</title>
+<title>Andrés Gatica · Portafolio de IA</title>
 <meta name="claude:search" content="Portafolio de IA aplicada a empresas con tres simuladores que corren en el navegador: un asistente RAG que busca en documentos internos y cita fuentes, un flujo de automatización tipo n8n que clasifica correos y crea tickets o leads, y un proxy de routing de LLMs tipo LiteLLM con balanceo, reintentos y caídas simuladas. Diseño blanco y verde con diagramas animados, estilo playground de LLMOps.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -50,11 +50,11 @@ nav{display:flex;gap:2px;overflow-x:auto}
 nav a{color:var(--ink);text-decoration:none;padding:10px;font-weight:500;font-size:15px;white-space:nowrap}
 nav a:hover{color:var(--accink)}
 nav a::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:var(--d)}
-nav a:nth-child(1){--d:#2f6fed}nav a:nth-child(2){--d:#ea5b25}nav a:nth-child(3){--d:#c2187a}nav a:nth-child(4){--d:#00a862}nav a:nth-child(5){--d:#e0a100}
+nav a:nth-child(1){--d:#2f6fed}nav a:nth-child(2){--d:#ea5b25}nav a:nth-child(3){--d:#c2187a}nav a:nth-child(4){--d:#00a862}nav a:nth-child(5){--d:#76b900}nav a:nth-child(6){--d:#e0a100}
 </style>
 <header><div class="wrap">
-  <a class="logo" href="#inicio"><i></i>Tu Nombre</a>
-  <nav><a href="#rag">RAG</a><a href="#automatizacion">Automatización</a><a href="#routing">LLM routing</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+  <a class="logo" href="#inicio"><i></i>Andrés Gatica</a>
+  <nav><a href="#rag">RAG</a><a href="#automatizacion">Automatización</a><a href="#routing">LLM routing</a><a href="#sobre-mi">Sobre mí</a><a href="#certificaciones">Certificaciones</a><a href="#contacto">Contacto</a></nav>
 </div></header>
 
 <style>
@@ -78,11 +78,12 @@ nav a:nth-child(1){--d:#2f6fed}nav a:nth-child(2){--d:#ea5b25}nav a:nth-child(3)
 </style>
 <section id="inicio"><div class="wrap hero">
   <div>
+    <p style="margin:0 0 14px;font-weight:600;color:var(--accink)">Andrés Gatica Hernández · Arquitecto de Soluciones en TIER1</p>
     <h1>IA aplicada a empresas: RAG, automatización y LLMOps</h1>
-    <p class="lead">Diseño e implemento las piezas que hoy usan las empresas para llevar los LLM a producción: asistentes que responden con documentos internos, flujos que automatizan el trabajo repetitivo y un proxy que controla costos, modelos y caídas.</p>
+    <p class="lead">Ingeniero informático enfocado en soluciones de inteligencia artificial para empresas, con consumo privado de modelos on-premise o en la nube. Diseño las piezas que llevan los LLM a producción: asistentes que responden con documentos internos, flujos que automatizan el trabajo repetitivo y un proxy que controla costos, modelos y caídas.</p>
     <ul class="tags"><li style="--t:#2f6fed">RAG</li><li style="--t:#ea5b25">n8n</li><li style="--t:#c2187a">LiteLLM</li><li style="--t:#0a9396">Bases vectoriales</li><li style="--t:#e0a100">Agentes</li></ul>
     <div class="cta"><a class="pri" href="#rag">Probar los simuladores</a><a class="sec" href="#contacto">Contactar</a></div>
-    <p class="note" style="margin-top:22px">Nombre, textos y enlaces son de ejemplo: reemplázalos por los tuyos.</p>
+    <p class="note" style="margin-top:22px">Santiago, Chile · Certificado por NVIDIA, Huawei Cloud y Hitachi Vantara</p>
   </div>
   <div class="box" aria-label="Arquitectura de referencia">
     <svg id="arch" viewBox="0 0 520 416" role="img" aria-label="Diagrama: los canales entran a n8n, que consulta la base vectorial RAG y llama a los modelos a través del proxy LiteLLM">
@@ -143,7 +144,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
       <p>El caso más pedido por las empresas: un asistente que responde preguntas usando solo los documentos de la compañía y cita de dónde sacó cada dato. Si la información no está, lo dice en vez de inventar.</p>
       <ul class="how"><li>Búsqueda híbrida (palabras clave y sinónimos) que imita a una búsqueda por embeddings</li><li>Recupera los fragmentos top-k y arma el prompt con ese contexto</li><li>Umbral de relevancia para no responder cuando no hay contexto suficiente</li></ul>
       <ul class="tags"><li>pgvector / Qdrant</li><li>Embeddings</li><li>Reranking</li><li>Evaluación</li></ul>
-      <div class="links"><a href="#" rel="noopener">Código</a><a href="#" rel="noopener">Caso de estudio</a></div>
+      <div class="links"><a href="https://github.com/PizzaConPalta/portafolio-ia" rel="noopener">Código del simulador</a></div>
     </div>
   </div>
   <div class="box">
@@ -199,7 +200,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
       <p>Un flujo que lee cada correo entrante, usa un LLM para clasificarlo y lo deriva solo: responde las consultas con el asistente RAG, abre un ticket si es una falla y crea un lead si es una oportunidad de venta.</p>
       <ul class="how"><li>Clasificación con LLM pasando por el proxy LiteLLM</li><li>Ramas con nodo Switch y salida JSON en cada paso</li><li>Reintentos y error workflow cuando una API externa falla</li></ul>
       <ul class="tags"><li>n8n</li><li>Webhooks</li><li>Jira</li><li>HubSpot</li><li>Slack</li></ul>
-      <div class="links"><a href="#" rel="noopener">Plantilla del flujo</a><a href="#" rel="noopener">Demo en video</a></div>
+      <div class="links"><a href="https://github.com/PizzaConPalta/portafolio-ia" rel="noopener">Código del simulador</a></div>
     </div>
   </div>
   <div class="box">
@@ -242,7 +243,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
       <p>Todas las apps de la empresa llaman a un solo endpoint compatible con OpenAI. El proxy reparte el tráfico entre proveedores, reintenta en otro modelo cuando uno falla y deja fuera de rotación por unos segundos al que sigue fallando.</p>
       <ul class="how"><li>Cuatro estrategias de routing para comparar costo y latencia</li><li>Límite de solicitudes en paralelo por modelo</li><li>Botones para tumbar un proveedor y ver cómo responde el proxy</li></ul>
       <ul class="tags"><li>LiteLLM</li><li>Fallbacks</li><li>Control de costos</li><li>Observabilidad</li></ul>
-      <div class="links"><a href="#" rel="noopener">Repositorio</a><a href="#" rel="noopener">Dashboard de ejemplo</a></div>
+      <div class="links"><a href="https://github.com/PizzaConPalta/portafolio-ia" rel="noopener">Código del simulador</a></div>
     </div>
   </div>
   <div class="box">
@@ -278,23 +279,24 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .sk{display:grid;grid-template-columns:10em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
 .sk div{height:10px;border-radius:99px;background:var(--line)}.sk div i{display:block;height:100%;border-radius:99px;background:var(--acc)}
 .tl{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
-.tl li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px}
+.tl li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px}
 .tl b{font-family:"Space Grotesk",sans-serif;color:var(--accink)}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="sobre-mi"><div class="wrap about">
   <div>
     <h2>Sobre mí</h2>
-    <p>Ayudo a equipos a pasar del prototipo con ChatGPT a soluciones que funcionan en producción: con datos propios, costos controlados, integraciones con sus herramientas y métricas para saber si de verdad ahorran tiempo.</p>
+    <p>Soy egresado de Ingeniería Informática de Duoc UC y hoy trabajo como arquitecto de soluciones en TIER1. Mi foco son las soluciones con inteligencia artificial, en especial el consumo privado de modelos, on-premise o en la nube.</p>
+    <p>Aprendo día a día sobre los avances tecnológicos que desbloquean nuevos casos de uso para nuestros clientes.</p>
     <ol class="tl">
-      <li><b>2026</b><span>Asistente RAG para el área de RR.HH. y proxy LiteLLM corporativo</span></li>
-      <li><b>2025</b><span>Automatización de soporte con n8n y clasificación de correos con LLM</span></li>
-      <li><b>2024</b><span>Especialización en machine learning e ingeniería de datos</span></li>
+      <li><b>2026 – hoy</b><span><strong>Arquitecto de Soluciones</strong> · TIER1<br><span class="note">Santiago · presencial</span></span></li>
+      <li><b>2025 – 2026</b><span><strong>Ingeniero en Investigación</strong> · TIER1<br><span class="note">Santiago · híbrido</span></span></li>
+      <li><b>2025</b><span><strong>Práctica profesional</strong> · TIER1</span></li>
+      <li><b>Formación</b><span><strong>Ingeniería Informática</strong> · Duoc UC</span></li>
     </ol>
-    <p class="note">Trayectoria de ejemplo.</p>
   </div>
   <div>
-    <h3>Herramientas</h3>
+    <h3>Habilidades</h3>
     <div class="skills" id="skills"></div>
   </div>
 </div></section>
@@ -311,15 +313,37 @@ footer{background:var(--ink);color:var(--bg);padding-block:22px;font-size:14px;b
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+#certificaciones{padding-block:clamp(48px,7vw,88px);border-bottom:1px solid var(--line)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.cert{border:1px solid var(--line);border-radius:18px;padding:20px;background:color-mix(in srgb,var(--t) 6%,var(--card));display:flex;flex-direction:column;gap:8px}
+.cert h3{font-size:19px}
+.cert p{margin:0;font-size:15px;color:var(--mute)}
+.cert .ap{color:var(--ink);margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.cert .ap b{color:color-mix(in srgb,var(--t) 70%,var(--ink))}
+.ci{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.iss{font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--t) 18%,transparent);color:color-mix(in srgb,var(--t) 70%,var(--ink))}
+.dt{color:var(--mute)}.cert .id{font-size:12px;font-variant-numeric:tabular-nums}
+.csum{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 28px}
+.csum b{display:block;font:700 34px/1 "Space Grotesk",sans-serif}.csum span{font-size:13px;color:var(--mute)}
+</style>
+<section id="certificaciones"><div class="wrap">
+  <div class="ph" style="margin-bottom:0"><div><div class="k">Validado por fabricantes</div><h2>Certificaciones</h2></div>
+  <div><p>Certificaciones en IA generativa, infraestructura para IA, nube y datos. Cada una cubre una capa distinta de las soluciones que muestro arriba: desde la GPU donde corre el modelo hasta los datos que alimentan al asistente.</p></div></div>
+  <div class="csum"><div><b>7</b><span>certificaciones</span></div><div><b style="color:#76b900">2</b><span>NVIDIA</span></div><div><b style="color:#e5484d">2</b><span>Huawei Cloud</span></div><div><b style="color:#0a9396">1</b><span>Hitachi Vantara</span></div></div>
+  <div class="certs"><article class="cert" style="--t:#76b900"><div class="ci"><span class="iss">NVIDIA</span><span class="dt">nov 2026 · vence nov 2028</span></div><h3>NVIDIA-Certified Associate: Generative AI LLMs</h3><p class="id">ID 200293126</p><p>Fundamentos para desarrollar, integrar y mantener aplicaciones con IA generativa y LLMs: machine learning y redes neuronales, prompt engineering, análisis de datos, experimentación y evaluación de modelos, desarrollo de software e IA confiable.</p><p class="ap"><b>Qué aporta:</b> La base técnica de los asistentes RAG y agentes de este portafolio: elegir el modelo correcto, diseñar el prompt y medir si la respuesta es buena.</p></article><article class="cert" style="--t:#e5484d"><div class="ci"><span class="iss">Huawei</span><span class="dt">ago 2026 · vence ago 2029</span></div><h3>Huawei Certified Cloud Computing Developer Associate (HCCDA – Tech Essentials)</h3><p class="id">ID HWENDCTEDA00238676286</p><p>Servicios esenciales de Huawei Cloud: conceptos de nube, cómputo, redes, almacenamiento, bases de datos, seguridad y operación básica de la plataforma.</p><p class="ap"><b>Qué aporta:</b> Diseñar la infraestructura cloud donde corren las soluciones de IA, también para clientes que usan Huawei Cloud.</p></article><article class="cert" style="--t:#76b900"><div class="ci"><span class="iss">NVIDIA</span><span class="dt">jul 2026 · vence jul 2028</span></div><h3>NVIDIA-Certified Associate: AI Infrastructure and Operations</h3><p>Infraestructura para IA en data centers y on-premise: arquitectura de GPU frente a CPU, entrenamiento frente a inferencia, cómputo, red y almacenamiento acelerados, escalamiento de clústeres y su operación y monitoreo.</p><p class="ap"><b>Qué aporta:</b> Dimensionar el hardware para consumir modelos de forma privada on-premise, como el Llama local que aparece en el router LiteLLM.</p></article><article class="cert" style="--t:#e5484d"><div class="ci"><span class="iss">Huawei</span><span class="dt">jun 2026 · vence jun 2028</span></div><h3>Technical Professional Exam – Huawei Cloud</h3><p class="id">ID HWENCCBP893644</p><p>Valida conocimientos técnicos sobre los servicios y soluciones de Huawei Cloud para proponerlos y diseñarlos junto a clientes.</p><p class="ap"><b>Qué aporta:</b> Respaldo técnico para la preventa y el diseño de soluciones sobre Huawei Cloud.</p></article><article class="cert" style="--t:#0a9396"><div class="ci"><span class="iss">Hitachi Vantara</span><span class="dt">feb 2026 · vence feb 2028</span></div><h3>Hitachi Qualified Professional – Presales Data Operations</h3><p>Portafolio de gestión de datos Pentaho+: integración de datos, catálogo, calidad, optimización y analítica, con gobierno de datos y DataOps en nube híbrida.</p><p class="ap"><b>Qué aporta:</b> Los datos limpios y gobernados son la materia prima de un RAG confiable: esta certificación cubre cómo prepararlos y moverlos.</p></article><article class="cert" style="--t:#e0a100"><div class="ci"><span class="iss">Certiprof</span><span class="dt">jun 2024</span></div><h3>Scrum Foundation Professional Certificate</h3><p class="id">ID 97201376</p><p>Marco Scrum: roles, eventos, artefactos y entrega incremental de valor.</p><p class="ap"><b>Qué aporta:</b> Llevar proyectos de IA en iteraciones cortas, mostrando avances al cliente desde la primera semana.</p></article><article class="cert" style="--t:#2f6fed"><div class="ci"><span class="iss">Cambridge English</span><span class="dt">jul 2019</span></div><h3>C1 Advanced – puntaje 182</h3><p>Inglés de nivel avanzado (C1 en el Marco Común Europeo) en comprensión, escritura y conversación.</p><p class="ap"><b>Qué aporta:</b> Leer documentación técnica al día, trabajar con fabricantes y clientes internacionales y rendir certificaciones en inglés.</p></article></div>
+  <p class="note" style="margin-top:16px">Las credenciales se pueden verificar en mi <a href="https://www.linkedin.com/in/andres-gatica-solutions-architect/details/certifications/" rel="noopener">perfil de LinkedIn</a>.</p>
+</div></section>
+
 <section id="contacto"><div class="wrap contact">
-  <div><h2>¿Tu equipo quiere usar IA en serio?</h2><p>Conversemos sobre qué procesos se pueden automatizar, qué documentos conviene conectar y cómo controlar el costo de los modelos.</p></div>
+  <div><h2>¿Tu equipo quiere usar IA en serio?</h2><p>Conversemos sobre qué procesos se pueden automatizar, qué documentos conviene conectar, dónde conviene correr los modelos y cómo controlar su costo.</p></div>
   <div class="clinks">
-    <a href="mailto:tu@correo.com">Correo<span>tu@correo.com</span></a>
-    <a href="https://github.com/" rel="noopener">GitHub<span>github.com/tu-usuario</span></a>
-    <a href="https://www.linkedin.com/" rel="noopener">LinkedIn<span>linkedin.com/in/tu-usuario</span></a>
+    <a href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn<span>andres-gatica-solutions-architect</span></a>
+    <a href="mailto:andresgatica3@gmail.com">Correo<span>andresgatica3@gmail.com</span></a>
+    <a href="https://github.com/PizzaConPalta" rel="noopener">GitHub<span>github.com/PizzaConPalta</span></a>
   </div>
 </div></section>
-<footer><div class="wrap"><span>© 2026 Tu Nombre</span><span>Simuladores hechos en JavaScript puro</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Andrés Gatica Hernández</span><span>Simuladores hechos en JavaScript puro</span></div></footer>
 
 <script>
 {
@@ -491,8 +515,8 @@ $('rtRetry').oninput=()=>{$('rtRetryV').textContent=$('rtRetry').value;rtCfg()};
 $('rtCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('rtCfg').textContent);$('rtCopy').textContent='Copiado'}catch(e){$('rtCopy').textContent='No se pudo copiar'}setTimeout(()=>$('rtCopy').textContent='Copiar',1600)};
 
 /* ---------- Sobre mí ---------- */
-const SK=[['Python',95],['RAG y embeddings',90],['n8n',88],['LiteLLM y LLMOps',82],['Bases vectoriales',80],['Docker y APIs',78]];
-const SKC=['#e0a100','#2f6fed','#ea5b25','#c2187a','#0a9396','#00a862'];$('skills').innerHTML=SK.map(([n,v],i)=>`<div class="sk"><span>${n}</span><div><i style="width:${v}%;background:${SKC[i]}"></i></div></div>`).join('')+'<p class="note">Niveles de ejemplo.</p>';
+const SK=[['Arquitectura',['Arquitectura de soluciones','Arquitectura de sistemas','Presentaciones técnicas'],'#2f6fed'],['IA y datos',['Inteligencia artificial','Machine learning','IA generativa y LLMs','RAG','Infraestructura para IA'],'#c2187a'],['Nube',['Cloud computing','Huawei Cloud','On-premise y nube híbrida'],'#e5484d'],['Desarrollo y gestión',['Desarrollo de software','Planificación de proyectos','Scrum','n8n','LiteLLM'],'#ea5b25'],['Idiomas',['Español nativo','Inglés C1'],'#e0a100']];
+$('skills').innerHTML=SK.map(([g,l,c])=>`<div><div class="note" style="font-weight:600">${g}</div><ul class="tags" style="margin-top:6px">${l.map(x=>`<li style="--t:${c}">${x}</li>`).join('')}</ul></div>`).join('');
 
 /* ---------- Arranque ---------- */
 $('ragKV').textContent=$('ragK').value;$('ragThV').textContent=($('ragTh').value/100).toFixed(2);$('rtRateV').textContent=$('rtRate').value;$('rtRetryV').textContent=$('rtRetry').value;

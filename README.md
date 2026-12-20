@@ -1,6 +1,6 @@
 # Portafolio de IA aplicada
 
-Portafolio interactivo con tres simuladores que corren en el navegador, sin dependencias ni build:
+Portafolio de Andrés Gatica Hernández, Arquitecto de Soluciones en TIER1. Incluye experiencia, certificaciones (NVIDIA, Huawei Cloud, Hitachi Vantara) y tres simuladores que corren en el navegador, sin dependencias ni build:
 
 - **Asistente RAG**: busca en documentos internos (ficticios), arma el prompt con el contexto top-k y responde citando fuentes, o dice que no sabe cuando no hay contexto suficiente.
 - **Automatización tipo n8n**: clasifica correos con un LLM y los deriva a respuesta automática (RAG), ticket en Jira o lead en HubSpot, con reintentos y error workflow.
