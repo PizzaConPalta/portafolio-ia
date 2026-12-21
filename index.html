@@ -51,14 +51,14 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:
 .logo{font:700 19px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:8px}
 .logo i{width:12px;height:12px;border-radius:3px;background:var(--acc)}
 nav{display:flex;gap:2px;overflow-x:auto}
-nav a{color:var(--ink);text-decoration:none;padding:10px;font-weight:500;font-size:15px;white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px;font-weight:500;font-size:15px;white-space:nowrap}
 nav a:hover{color:var(--accink)}
 nav a::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:var(--d)}
-nav a:nth-child(1){--d:#2f6fed}nav a:nth-child(2){--d:#ea5b25}nav a:nth-child(3){--d:#c2187a}nav a:nth-child(4){--d:#0a8a8f}nav a:nth-child(5){--d:#c27c0e}nav a:nth-child(6){--d:#00a862}nav a:nth-child(7){--d:#76b900}nav a:nth-child(8){--d:#e0a100}
+nav a:nth-child(1){--d:#2f6fed}nav a:nth-child(2){--d:#ea5b25}nav a:nth-child(3){--d:#c2187a}nav a:nth-child(4){--d:#0a8a8f}nav a:nth-child(5){--d:#c27c0e}nav a:nth-child(6){--d:#4c5bd4}nav a:nth-child(7){--d:#00a862}nav a:nth-child(8){--d:#76b900}nav a:nth-child(9){--d:#e0a100}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#inicio"><i></i>Andrés Gatica</a>
-  <nav><a href="#rag">RAG</a><a href="#automatizacion">Automatización</a><a href="#routing">LLM routing</a><a href="#gobernanza">Gobernanza</a><a href="#hibrido">On-prem y nube</a><a href="#sobre-mi">Sobre mí</a><a href="#certificaciones">Certificaciones</a><a href="#contacto">Contacto</a></nav>
+  <nav><a href="#rag">RAG</a><a href="#automatizacion">Automatización</a><a href="#routing">LLM routing</a><a href="#gobernanza">Gobernanza</a><a href="#hibrido">On-prem y nube</a><a href="#fs-vs-rag">Filesystem vs RAG</a><a href="#sobre-mi">Sobre mí</a><a href="#certificaciones">Certificaciones</a><a href="#contacto">Contacto</a></nav>
 </div></header>
 
 <style>
@@ -85,7 +85,7 @@ nav a:nth-child(1){--d:#2f6fed}nav a:nth-child(2){--d:#ea5b25}nav a:nth-child(3)
     <p style="margin:0 0 14px;font-weight:600;color:var(--accink)">Andrés Gatica Hernández · Arquitecto de Soluciones en TIER1</p>
     <h1>IA aplicada a empresas: RAG, automatización y LLMOps</h1>
     <p class="lead">Ingeniero informático enfocado en soluciones de inteligencia artificial para empresas, con consumo privado de modelos on-premise o en la nube. Diseño las piezas que llevan los LLM a producción: asistentes que responden con documentos internos, flujos que automatizan el trabajo repetitivo y un proxy que controla costos, modelos y caídas.</p>
-    <ul class="tags"><li style="--t:#2f6fed">RAG</li><li style="--t:#ea5b25">n8n</li><li style="--t:#c2187a">LiteLLM</li><li style="--t:#0a8a8f">Gobernanza de IA</li><li style="--t:#c27c0e">On-prem y nube</li><li style="--t:#0a9396">Bases vectoriales</li><li style="--t:#e0a100">Agentes</li></ul>
+    <ul class="tags"><li style="--t:#2f6fed">RAG</li><li style="--t:#ea5b25">n8n</li><li style="--t:#c2187a">LiteLLM</li><li style="--t:#0a8a8f">Gobernanza de IA</li><li style="--t:#c27c0e">On-prem y nube</li><li style="--t:#4c5bd4">Filesystem vs RAG</li><li style="--t:#0a9396">Bases vectoriales</li><li style="--t:#e0a100">Agentes</li></ul>
     <div class="cta"><a class="pri" href="#rag">Probar los simuladores</a><a class="sec" href="#contacto">Contactar</a></div>
     <p class="note" style="margin-top:22px">Santiago, Chile · Certificado por NVIDIA, Huawei Cloud y Hitachi Vantara</p>
   </div>
@@ -457,6 +457,89 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
   <p class="note" style="margin-top:16px">Mis certificaciones NVIDIA AI Infrastructure and Operations y Huawei Cloud cubren los dos lados de esta arquitectura.</p>
 </div></section>
 
+<style>
+#fs-vs-rag{--acc:#4c5bd4;--accink:light-dark(#3442b0,#a3adff);--mist:light-dark(#eef0fc,#10132a);--line:light-dark(#d6daf4,#262c55);background:var(--mist)}
+.how2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:clamp(24px,3vw,36px)}
+.how2 .box h3{display:flex;gap:10px;align-items:center}.how2 .box h3 i{width:12px;height:12px;border-radius:50%;background:var(--t)}
+.how2 ol{margin:10px 0 0;padding-inline-start:20px;font-size:15px}.how2 li{margin:4px 0}
+.how2 .pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;font-size:14px}
+.how2 .pc b{display:block;margin-bottom:2px}.how2 .pc ul{margin:0;padding-inline-start:18px;color:var(--mute)}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.lane{border:2px solid var(--t);border-radius:16px;padding:16px;background:color-mix(in srgb,var(--t) 5%,var(--card));display:flex;flex-direction:column;gap:10px}
+.lane h3{font-size:18px;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
+.term{background:#0d1020;color:#d8dcf5;border-radius:12px;padding:12px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;min-height:150px;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .c{color:#9fe0b0}.term .d{color:#8b92b8}
+.rhit{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.rhit .bar{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line)}.rhit .bar i{display:block;height:100%;border-radius:9px;background:var(--t)}
+.rhit em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;color:var(--mute)}
+.fans{border-radius:12px;padding:12px;background:var(--bg);font-size:15px}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff;margin-bottom:6px}
+.st.ok{background:#00a862}.st.warn{background:#c27c0e}.st.bad{background:var(--bad)}
+.mets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mets div{font-size:12px;color:var(--mute)}.mets b{display:block;font:700 19px/1.15 "Space Grotesk",sans-serif;color:var(--ink)}
+.fsq{display:flex;flex-direction:column;gap:8px}
+.fsq button{text-align:start;font-weight:500;height:auto;padding:10px 14px}
+.fsq button[aria-current=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));font-weight:600}
+.fsnote{font-size:14px;color:var(--mute);margin:4px 0 0}
+.fsv{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--acc);color:#fff;font-size:16px}
+.vs{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.vs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:14px;padding:12px 16px;border-top:1px solid var(--line);font-size:15px;align-items:start}
+.vs>div:first-child{border-top:0;font-weight:700;background:var(--mist)}
+.vs .w{font-weight:600}.vs .w::after{content:" · mejor";font-size:12px;color:var(--accink)}
+.vs span{color:var(--mute)}.vs .w{color:var(--ink)}
+@media(max-width:860px){.how2,.lanes{grid-template-columns:minmax(0,1fr)}.vs>div{grid-template-columns:minmax(0,1fr)}.vs>div:first-child{display:none}.vs>div>b{font-size:16px}.vs>div>span:nth-of-type(1)::before{content:"RAG: ";font-weight:700;color:var(--ink)}.vs>div>span:nth-of-type(2)::before{content:"Filesystem: ";font-weight:700;color:var(--ink)}.mets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="proj" id="fs-vs-rag"><div class="wrap">
+  <div class="ph">
+    <div><div class="k">Concepto 3</div><h2>Filesystem vs RAG</h2></div>
+    <div>
+      <p>Hay dos formas de darle a un LLM los documentos de la empresa. Con RAG, los documentos se indexan antes como embeddings y en cada pregunta se recuperan los fragmentos más parecidos. Con filesystem, un agente recibe herramientas para listar, buscar y leer archivos, y navega los documentos en el momento, como lo haría una persona.</p>
+    </div>
+  </div>
+
+  <div class="how2">
+    <div class="box" style="--t:#2f6fed"><h3><i></i>RAG</h3>
+      <ol><li>Antes: dividir los documentos en fragmentos, generar embeddings y guardarlos en una base vectorial.</li><li>En cada pregunta: generar el embedding de la pregunta y traer los k fragmentos más cercanos.</li><li>Una sola llamada al LLM con esos fragmentos como contexto.</li></ol>
+      <div class="pc"><div><b>A favor</b><ul><li>Rápido y barato por pregunta</li><li>Entiende sinónimos y paráfrasis</li><li>Escala a millones de documentos</li></ul></div><div><b>En contra</b><ul><li>El índice queda desactualizado</li><li>Corta el texto en fragmentos</li><li>Falla con identificadores exactos y preguntas que abarcan muchos documentos</li></ul></div></div>
+    </div>
+    <div class="box" style="--t:#4c5bd4"><h3><i></i>Filesystem (búsqueda con agente)</h3>
+      <ol><li>Sin preparación: los documentos quedan donde están (disco, repositorio, Drive o SharePoint vía MCP).</li><li>El agente decide qué hacer: listar carpetas, buscar con <code>grep</code> y leer archivos completos.</li><li>Itera hasta tener la respuesta, con varias llamadas al LLM.</li></ol>
+      <div class="pc"><div><b>A favor</b><ul><li>Siempre lee la versión actual</li><li>Preciso con códigos, cláusulas y nombres</li><li>Lee documentos completos y respeta los permisos de archivo</li></ul></div><div><b>En contra</b><ul><li>Más lento y con más tokens</li><li>Depende de las palabras exactas</li><li>Se complica con bases enormes</li></ul></div></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>Simulador: la misma pregunta, dos estrategias</h3>
+    <p class="note" style="margin:6px 0 14px">Base de conocimiento de Nortia, una empresa de ejemplo. Elige una pregunta y el tamaño de la base.</p>
+    <div class="two">
+      <div class="fsq" id="fsQ"></div>
+      <div>
+        <label class="lab">Tamaño de la base de documentos<select id="fsSize"><option value="0">50 documentos</option><option value="1">5.000 documentos</option><option value="2">500.000 documentos</option></select></label>
+        <p class="fsnote" id="fsCtx"></p>
+        <div class="ctl"><button class="pri" id="fsGo">Comparar</button></div>
+      </div>
+    </div>
+    <div class="lanes">
+      <div class="lane" style="--t:#2f6fed"><h3>RAG</h3><div id="fsRag"></div><div class="fans" id="fsRagA">–</div><div class="mets" id="fsRagM"></div></div>
+      <div class="lane" style="--t:#4c5bd4"><h3>Filesystem</h3><div class="term" id="fsTerm"></div><div class="fans" id="fsFsA">–</div><div class="mets" id="fsFsM"></div></div>
+    </div>
+    <div class="fsv" id="fsV">–</div>
+    <p class="note">Documentos, puntajes, tokens y tiempos de ejemplo, estimados para ilustrar el comportamiento de cada estrategia.</p>
+  </div>
+
+  <div class="lbl" style="margin-top:clamp(28px,3.5vw,44px);font-size:15px;color:var(--ink)">Comparación punto por punto</div>
+  <div class="vs" id="fsVs"></div>
+
+  <div class="lbl" style="margin-top:clamp(28px,3.5vw,44px);font-size:15px;color:var(--ink)">Lo mejor de ambos: arquitectura combinada</div>
+  <ul class="pat">
+    <li><b>RAG para preseleccionar, agente para leer</b><span>La búsqueda vectorial trae candidatos y el agente abre los archivos completos para confirmar.</span></li>
+    <li><b>Búsqueda híbrida</b><span>Combinar palabras clave (BM25) con embeddings para no perder códigos ni nombres exactos.</span></li>
+    <li><b>Reindexado por eventos</b><span>Actualizar el índice cuando un archivo cambia, en vez de hacerlo cada cierto tiempo.</span></li>
+    <li><b>Herramientas vía MCP</b><span>Exponer el filesystem, Drive o SharePoint como herramientas del agente, con los permisos del usuario.</span></li>
+    <li><b>Elegir según la pregunta</b><span>Un router manda las preguntas de identificador exacto al agente y las conceptuales a RAG.</span></li>
+  </ul>
+</div></section>
+
 <section id="sobre-mi"><div class="wrap about">
   <div>
     <h2>Sobre mí</h2>
@@ -778,6 +861,69 @@ const CASES=[['Asistente con datos de clientes en banca o salud','On-premise o h
  ['Procesamiento masivo y constante','On-premise','#4c5563','Clasificar o resumir millones de documentos al mes con carga estable.','GPUs propias amortizadas; la nube como desborde cuando la cola crece.'],
  ['Campañas con picos estacionales','Híbrido','#c27c0e','Capacidad base todo el año y picos fuertes en fechas puntuales.','La carga base corre on-premise y el gateway desborda a la nube durante el pico.']];
 $('hyCases').innerHTML=CASES.map(([t,b,c,w,i])=>`<article class="case"><span class="badge" style="--t:${c}">${b}</span><h3>${t}</h3><p>${w}</p><p class="int"><b>Integración:</b> ${i}</p></article>`).join('');
+
+/* ---------- Filesystem vs RAG ---------- */
+const SIZES=['50','5.000','500.000'];
+const FSS=[
+ {q:'¿Cuántos días tengo para devolver un producto electrónico?',ctx:'Pregunta directa sobre una política.',
+  rag:{hits:[['politicas/devoluciones.md · fragmento 1',.86],['politicas/garantia.md · fragmento 1',.71],['operaciones/despachos.md · fragmento 2',.52]],a:'Los productos electrónicos tienen 10 días para devolverse, presentando la boleta [devoluciones.md].',s:'ok'},
+  fs:{cmd:[['grep -ril "devol" docs/','politicas/devoluciones.md\npoliticas/garantia.md'],['read politicas/devoluciones.md','Los clientes pueden devolver un producto dentro de 30 días…\nLos productos electrónicos tienen un plazo de 10 días.']],a:'Los productos electrónicos tienen 10 días para devolverse [devoluciones.md].',s:'ok'},
+  m:{rag:[1,1200,1.4],fs:[3,2600,4.5]},grow:[1,1.4,2.2],
+  v:'Las dos aciertan. RAG lo hace en una llamada y con menos de la mitad de los tokens.'},
+ {q:'¿Qué dice la cláusula 7.2 del contrato con Transportes Andes?',ctx:'Pregunta por un identificador exacto dentro de un documento largo.',
+  rag:{hits:[['contratos/transportes-andes.md · fragmento 7',.78],['contratos/transportes-andes.md · fragmento 9',.74],['operaciones/despachos.md · fragmento 1',.70]],a:'La cláusula indica que el plazo de entrega es de 48 horas en Santiago.',s:'bad',why:'El fragmento recuperado termina justo antes de la 7.2: la respuesta habla de la 7.1.'},
+  fs:{cmd:[['grep -n "7.2" contratos/transportes-andes.md','112: 7.2 Penalidades. Por cada día de atraso se descuenta un 0,5% del valor del despacho, con un tope de 10%.'],['read contratos/transportes-andes.md --lineas 108-120','(cláusulas 7.1 a 7.3 completas)']],a:'La 7.2 fija una penalidad de 0,5% del valor del despacho por cada día de atraso, con un tope de 10% [transportes-andes.md, línea 112].',s:'ok'},
+  m:{rag:[1,1300,1.5],fs:[3,1900,4.0]},grow:[1,1.1,1.3],
+  v:'Gana filesystem: grep encuentra el identificador exacto, mientras que la similitud semántica confunde cláusulas vecinas.'},
+ {q:'¿Cuál es el tope diario de alimentación en viajes?',ctx:'Finanzas cambió el tope hoy a 30.000 CLP. El índice vectorial se actualizó hace 6 días.',
+  rag:{hits:[['finanzas/gastos.md · versión indexada hace 6 días',.88],['finanzas/viajes.md · fragmento 2',.66],['personas/onboarding.md · fragmento 1',.41]],a:'El tope diario de alimentación es de 25.000 CLP [gastos.md].',s:'bad',why:'Respuesta desactualizada: el índice todavía tiene la versión anterior del archivo.'},
+  fs:{cmd:[['grep -n "alimentación" finanzas/*.md','finanzas/gastos.md:4: El tope diario de alimentación es de 30.000 CLP (actualizado el 20-12-2026).']],a:'El tope diario es de 30.000 CLP, actualizado hoy [gastos.md, línea 4].',s:'ok'},
+  m:{rag:[1,1100,1.3],fs:[2,1400,3.0]},grow:[1,1.2,1.6],
+  v:'Gana filesystem: lee el archivo tal como está ahora. RAG necesita reindexar cada vez que algo cambia.'},
+ {q:'¿Qué políticas exigen presentar la boleta?',ctx:'Pregunta que abarca varios documentos: hay tres políticas que mencionan la boleta.',
+  rag:{hits:[['politicas/devoluciones.md · fragmento 1',.81],['politicas/garantia.md · fragmento 1',.79],['operaciones/despachos.md · fragmento 2',.55]],a:'Devoluciones y garantía exigen presentar la boleta [devoluciones.md, garantia.md].',s:'warn',why:'Incompleta: con top-3 quedó fuera politicas/cambios.md, que también la exige.'},
+  fs:{cmd:[['grep -ril "boleta" docs/','politicas/devoluciones.md\npoliticas/garantia.md\npoliticas/cambios.md'],['read politicas/devoluciones.md','…presentando la boleta.'],['read politicas/garantia.md','…presentar la boleta y el producto con su embalaje.'],['read politicas/cambios.md','Los cambios de talla se hacen en tienda con la boleta, dentro de 60 días.']],a:'Tres políticas: devoluciones, garantía y cambios de talla [devoluciones.md, garantia.md, cambios.md].',s:'ok'},
+  m:{rag:[1,1200,1.4],fs:[5,4200,7.0]},grow:[1,8,90],
+  big:{s:'warn',a:'grep devuelve unos 3.800 archivos: leerlos todos no cabe en el contexto, así que el agente resume solo una parte.',why:'A esta escala tampoco alcanza para una respuesta completa.'},
+  v:'Con pocos documentos gana filesystem, porque encuentra todas las coincidencias. A gran escala ninguna estrategia sola sirve: hace falta búsqueda híbrida o un proceso por lotes.'},
+ {q:'¿Qué me entregan cuando entro a trabajar?',ctx:'El documento dice «persona nueva recibe su notebook…»: ninguna palabra de la pregunta aparece igual.',
+  rag:{hits:[['personas/onboarding.md · fragmento 1',.83],['personas/vacaciones.md · fragmento 1',.48],['ti/licencias.md · fragmento 1',.44]],a:'La primera semana recibes tu notebook, acceso a Slack y una reunión con tu mentor [onboarding.md].',s:'ok'},
+  fs:{cmd:[['grep -ril "entregan" docs/','(sin resultados)'],['grep -ril "entrar\\|ingreso" docs/','(sin resultados)'],['ls docs/personas/','onboarding.md  remoto.md  vacaciones.md'],['read personas/onboarding.md','Durante la primera semana, cada persona nueva recibe su notebook, acceso a Slack y una reunión con su mentor.']],a:'Recibes tu notebook, acceso a Slack y una reunión con tu mentor [onboarding.md].',s:'ok'},
+  m:{rag:[1,1100,1.3],fs:[5,3100,8.0]},grow:[1,2,4],
+  big:{s:'bad',a:'No encontró la respuesta: con 500.000 archivos, listar carpetas a ciegas no es viable y grep no encuentra las palabras de la pregunta.',why:'Sin coincidencias literales, el agente se pierde.'},
+  v:'Gana RAG: los embeddings entienden que «entrar a trabajar» y «persona nueva» hablan de lo mismo. El agente necesita más intentos y a gran escala falla.'}];
+const PREP=['~1 minuto','~1 hora','horas o días, más el costo de embeddings'];
+const STL={ok:'Correcta',warn:'Incompleta',bad:'Incorrecta'};
+let fsI=0,fsBusy=0;
+$('fsQ').innerHTML=FSS.map((s,i)=>`<button data-i="${i}" aria-current="${i===0}">${s.q}</button>`).join('');
+$('fsQ').onclick=e=>{const b=e.target.closest('button');if(!b)return;fsI=+b.dataset.i;[...$('fsQ').children].forEach((x,j)=>x.setAttribute('aria-current',j===fsI));fsRun()};
+$('fsSize').onchange=fsRun;$('fsGo').onclick=fsRun;
+const met=(c,t,l,p)=>`<div><b>${c}</b>llamadas al LLM</div><div><b>${Math.round(t).toLocaleString('es-CL')}</b>tokens leídos</div><div><b>${l.toFixed(1).replace('.',',')} s</b>latencia</div><div><b>${p}</b>preparación</div>`;
+const ans=(s,a,why)=>`<span class="st ${s}">${STL[s]}</span><div>${esc(a)}</div>${why?`<p class="note" style="margin:6px 0 0">${esc(why)}</p>`:''}`;
+async function fsRun(){const id=++fsBusy,S=FSS[fsI],z=+$('fsSize').value,g=S.grow[z];
+ $('fsCtx').textContent=S.ctx;
+ $('fsRag').innerHTML='';$('fsTerm').innerHTML='<span class="d">$ agente iniciado</span>\n';$('fsRagA').textContent='Buscando…';$('fsFsA').textContent='Navegando…';$('fsRagM').innerHTML='';$('fsFsM').innerHTML='';$('fsV').textContent='Comparando…';
+ const ragP=(async()=>{await wait(300);if(id!==fsBusy)return;
+   $('fsRag').innerHTML=`<p class="note" style="margin:0 0 4px">Embedding de la pregunta → top-3 en la base vectorial</p>`+S.rag.hits.map(([n,sc])=>`<div class="rhit"><span>${esc(n)}</span><em>${sc.toFixed(2)}</em><div class="bar"><i style="width:${sc*100}%"></i></div></div>`).join('');
+   await wait(500);if(id!==fsBusy)return;
+   $('fsRagA').innerHTML=ans(S.rag.s,S.rag.a,S.rag.why);const [c,t,l]=S.m.rag;$('fsRagM').innerHTML=met(c,t,l+z*0.1,PREP[z])})();
+ const fsP=(async()=>{for(const [cmd,out] of S.fs.cmd){await wait(450);if(id!==fsBusy)return;
+     $('fsTerm').insertAdjacentHTML('beforeend',`<span class="c">$ ${esc(cmd)}</span>\n${esc(z&&out.includes('\n')&&cmd.startsWith('grep -ril')?out+'\n… y más resultados':out)}\n`)}
+   await wait(300);if(id!==fsBusy)return;
+   const big=z===2&&S.big;$('fsFsA').innerHTML=big?ans(S.big.s,S.big.a,S.big.why):ans(S.fs.s,S.fs.a);
+   const [c,t,l]=S.m.fs;$('fsFsM').innerHTML=met(Math.round(c*(1+(g-1)*.15)),t*g,l*(1+(g-1)*.3),'ninguna')})();
+ await Promise.all([ragP,fsP]);if(id!==fsBusy)return;$('fsV').textContent=S.v}
+const VS=[['Preparación','Hay que indexar y mantener el índice al día','Ninguna: usa los archivos tal como están',1],
+ ['Frescura de los datos','Tan actual como el último reindexado','Siempre lee la versión actual',1],
+ ['Identificadores exactos (códigos, cláusulas, SKU)','Puede confundir fragmentos parecidos','grep los encuentra de forma literal',1],
+ ['Sinónimos y paráfrasis','Entiende el significado','Depende de que coincidan las palabras',0],
+ ['Preguntas que abarcan muchos documentos','Limitado a los k fragmentos','Encuentra todas las coincidencias, hasta cierto tamaño',1],
+ ['Escala (cientos de miles de documentos)','Diseñado para escalar','Se vuelve lento y caro',0],
+ ['Costo y latencia por pregunta','Una llamada, pocos tokens','Varias llamadas y más tokens',0],
+ ['Trazabilidad','Fragmentos con puntaje','Cada comando y archivo leído queda a la vista',1],
+ ['Permisos','Hay que replicarlos en el índice','Hereda los permisos del sistema de archivos',1]];
+$('fsVs').innerHTML='<div><span>Aspecto</span><span>RAG</span><span>Filesystem</span></div>'+VS.map(([a,r,f,w])=>`<div><b>${a}</b><span class="${w===0?'w':''}">${r}</span><span class="${w===1?'w':''}">${f}</span></div>`).join('');
+fsRun();
 
 /* ---------- Modo real: backend en el VPS ---------- */
 const API=(document.querySelector('meta[name="demo-api"]')?.content||'').replace(/\/$/,'');
