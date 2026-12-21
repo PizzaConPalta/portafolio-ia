@@ -26,7 +26,7 @@ select,input[type=text],textarea{min-height:44px;border-radius:10px;border:1px s
 input[type=range],input[type=checkbox]{accent-color:var(--acc)}input[type=range]{width:100%;min-height:32px}
 pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--mist);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}
-.lab{display:grid;gap:4px;font-size:14px;color:var(--mute);flex:1 1 160px}
+.lab{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;gap:4px;font-size:14px;color:var(--mute);flex:1 1 160px}.lab>input,.lab>select,.lab>textarea{flex:1 1 100%}
 .stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px}
 .stats b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
 .stats span{font-size:13px;color:var(--mute)}
@@ -83,7 +83,7 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 <aside class="side">
   <a class="brand" href="#inicio"><span class="nm"><i></i>Andrés Gatica</span><span class="rl">Arquitecto de Soluciones · IA para empresas</span></a>
   <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="grps">Menú</button>
-  <div class="grps" id="grps"><nav class="grp" aria-label="Inicio"><a href="#inicio" style="--d:#00a862">Inicio</a></nav><nav class="grp" aria-label="Proyectos y conceptos"><h4>Proyectos y conceptos</h4><a href="#rag" style="--d:#2f6fed">Asistente RAG</a><a href="#fs-vs-rag" style="--d:#4c5bd4" class="sub">Filesystem vs RAG</a><a href="#automatizacion" style="--d:#ea5b25">Automatización con n8n</a><a href="#routing" style="--d:#c2187a">LLM routing con LiteLLM</a><a href="#gobernanza" style="--d:#0a8a8f" class="sub">Gobernanza con gateway</a><a href="#hibrido" style="--d:#c27c0e" class="sub">On-premise y nube</a><a href="#modelos-locales" style="--d:#4c5563" class="sub">Servir modelos locales</a></nav><nav class="grp" aria-label="Perfil"><h4>Perfil</h4><a href="#certificaciones" style="--d:#76b900">Certificaciones</a><a href="#contacto" style="--d:#e0a100">Contacto</a></nav><div class="sfoot"><a href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn</a><a href="https://github.com/PizzaConPalta" rel="noopener">GitHub</a></div></div>
+  <div class="grps" id="grps"><nav class="grp" aria-label="Inicio"><a href="#inicio" style="--d:#00a862">Inicio</a></nav><nav class="grp" aria-label="Proyectos y conceptos"><h4>Proyectos y conceptos</h4><a href="#call-center" style="--d:#b8324f">Análisis de llamadas</a><a href="#rag" style="--d:#2f6fed">Asistente RAG</a><a href="#fs-vs-rag" style="--d:#4c5bd4" class="sub">Filesystem vs RAG</a><a href="#automatizacion" style="--d:#ea5b25">Automatización con n8n</a><a href="#routing" style="--d:#c2187a">LLM routing con LiteLLM</a><a href="#gobernanza" style="--d:#0a8a8f" class="sub">Gobernanza con gateway</a><a href="#hibrido" style="--d:#c27c0e" class="sub">On-premise y nube</a><a href="#modelos-locales" style="--d:#4c5563" class="sub">Servir modelos locales</a></nav><nav class="grp" aria-label="Perfil"><h4>Perfil</h4><a href="#certificaciones" style="--d:#76b900">Certificaciones</a><a href="#contacto" style="--d:#e0a100">Contacto</a></nav><div class="sfoot"><a href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn</a><a href="https://github.com/PizzaConPalta" rel="noopener">GitHub</a></div></div>
 </aside>
 <main id="views">
 
@@ -125,7 +125,7 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 .about2 h2,.projh h2{font-size:clamp(26px,3vw,34px)}
 #proyectos-inicio{padding-block:clamp(32px,5vw,56px) clamp(40px,6vw,72px);border-top:1px solid var(--line)}
 .projh{margin-bottom:20px}.projh p{margin:10px 0 0;color:var(--mute);font-size:17px;max-width:44em}
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .pcard{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--t);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .pcard .pk{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
 .pcard h3 a{color:var(--ink);text-decoration:none}.pcard h3 a:hover{color:color-mix(in srgb,var(--t) 70%,var(--ink))}
@@ -168,9 +168,9 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
   <div><h2>Habilidades</h2><div class="skills" id="skills"></div></div>
 </div>
 <div class="wrap" id="proyectos-inicio">
-  <div class="projh"><h2>Proyectos</h2><p>Tres soluciones que las empresas piden hoy, cada una con un simulador que funciona en el navegador y con los conceptos que aplica.</p></div>
-  <div class="pgrid"><article class="pcard" style="--t:#2f6fed"><span class="pk">Proyecto 1</span><h3><a href="#rag">Asistente RAG sobre documentos internos</a></h3><p>Responde preguntas con los documentos de la empresa, cita sus fuentes y dice cuando no sabe.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#fs-vs-rag" style="--t:#4c5bd4">Filesystem vs RAG</a><a href="#hibrido" style="--t:#c27c0e">On-premise y nube</a></div><a class="pgo" href="#rag">Abrir el simulador</a></article><article class="pcard" style="--t:#ea5b25"><span class="pk">Proyecto 2</span><h3><a href="#automatizacion">Automatización de soporte con n8n</a></h3><p>Clasifica cada correo con un LLM y lo deriva solo: respuesta automática, ticket o lead.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#gobernanza" style="--t:#0a8a8f">Gobernanza con gateway</a></div><a class="pgo" href="#automatizacion">Abrir el simulador</a></article><article class="pcard" style="--t:#c2187a"><span class="pk">Proyecto 3</span><h3><a href="#routing">LLM routing con un proxy LiteLLM</a></h3><p>Un solo endpoint para todos los modelos, con balanceo, reintentos y respaldo entre proveedores.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#gobernanza" style="--t:#0a8a8f">Gobernanza con gateway</a><a href="#hibrido" style="--t:#c27c0e">On-premise y nube</a><a href="#modelos-locales" style="--t:#4c5563">Servir modelos locales</a></div><a class="pgo" href="#routing">Abrir el simulador</a></article></div>
-  <div class="box archbox"><div><h3>Cómo se conectan</h3><p>Los tres proyectos forman una arquitectura: los canales entran a n8n, que consulta el RAG y llama a los modelos a través del proxy LiteLLM. Toca un bloque para abrir su simulador.</p></div><svg id="arch" viewBox="0 0 520 416" role="img" aria-label="Diagrama: los canales entran a n8n, que consulta la base vectorial RAG y llama a los modelos a través del proxy LiteLLM">
+  <div class="projh"><h2>Proyectos</h2><p>Cuatro soluciones que las empresas piden hoy, cada una con un simulador que funciona en el navegador y con los conceptos que aplica.</p></div>
+  <div class="pgrid"><article class="pcard" style="--t:#b8324f"><span class="pk">Proyecto 1 · Arquitectura de referencia</span><h3><a href="#call-center">Plataforma de análisis de llamadas para call centers</a></h3><p>Transcribe con WhisperX y analiza con un LLM local, en batch y con overflow a modelos externos, dentro de una plataforma con equipos, roles y auditoría.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#gobernanza" style="--t:#0a8a8f">Gobernanza con gateway</a><a href="#hibrido" style="--t:#c27c0e">On-premise y nube</a><a href="#modelos-locales" style="--t:#4c5563">Servir modelos locales</a></div><a class="pgo" href="#call-center">Ver el proyecto</a></article><article class="pcard" style="--t:#2f6fed"><span class="pk">Proyecto 2</span><h3><a href="#rag">Asistente RAG sobre documentos internos</a></h3><p>Responde preguntas con los documentos de la empresa, cita sus fuentes y dice cuando no sabe.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#fs-vs-rag" style="--t:#4c5bd4">Filesystem vs RAG</a><a href="#hibrido" style="--t:#c27c0e">On-premise y nube</a></div><a class="pgo" href="#rag">Abrir el simulador</a></article><article class="pcard" style="--t:#ea5b25"><span class="pk">Proyecto 3</span><h3><a href="#automatizacion">Automatización de soporte con n8n</a></h3><p>Clasifica cada correo con un LLM y lo deriva solo: respuesta automática, ticket o lead.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#gobernanza" style="--t:#0a8a8f">Gobernanza con gateway</a></div><a class="pgo" href="#automatizacion">Abrir el simulador</a></article><article class="pcard" style="--t:#c2187a"><span class="pk">Proyecto 4</span><h3><a href="#routing">LLM routing con un proxy LiteLLM</a></h3><p>Un solo endpoint para todos los modelos, con balanceo, reintentos y respaldo entre proveedores.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#gobernanza" style="--t:#0a8a8f">Gobernanza con gateway</a><a href="#hibrido" style="--t:#c27c0e">On-premise y nube</a><a href="#modelos-locales" style="--t:#4c5563">Servir modelos locales</a></div><a class="pgo" href="#routing">Abrir el simulador</a></article></div>
+  <div class="box archbox"><div><h3>Cómo se conectan</h3><p>Los proyectos de RAG, automatización y routing forman una arquitectura: los canales entran a n8n, que consulta el RAG y llama a los modelos a través del proxy LiteLLM. Toca un bloque para abrir su simulador.</p></div><svg id="arch" viewBox="0 0 520 416" role="img" aria-label="Diagrama: los canales entran a n8n, que consulta la base vectorial RAG y llama a los modelos a través del proxy LiteLLM">
       <g id="archE"></g><g id="archD"></g>
       <g class="tn" style="--c:#e0a100"><rect x="140" y="6" width="240" height="60" rx="12"/><text class="t" x="260" y="32" text-anchor="middle">Canales</text><text class="s" x="260" y="52" text-anchor="middle">Correo · Slack · Web</text></g>
       <a href="#automatizacion" class="k" style="--c:#ea5b25"><rect x="140" y="118" width="240" height="60" rx="12"/><text class="t" x="260" y="144" text-anchor="middle">n8n</text><text class="s" x="260" y="164" text-anchor="middle">Orquesta el flujo</text></a>
@@ -200,6 +200,117 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 </style>
 
 <style>
+#call-center{--acc:#b8324f;--accink:light-dark(#9a2440,#ff9db0);--mist:light-dark(#fdf0f2,#260c12);--line:light-dark(#f0d3d9,#4a2029);background:var(--mist)}
+.ccd{position:relative;padding-top:86px}
+.ccx{position:absolute;top:0;inset-inline-end:clamp(10px,9%,140px);display:flex;align-items:center;gap:14px}
+.ccx .nd{border-style:dashed}
+.ccx span{font-size:13px;color:var(--mute);max-width:16em;text-align:end}
+.ccx::after{content:"";position:absolute;inset-inline-end:50px;top:100%;height:30px;border-inline-start:2px dashed var(--mute)}
+.ccf{border:2px solid var(--acc);border-radius:20px;padding:clamp(14px,2vw,22px);background:color-mix(in srgb,var(--acc) 4%,var(--card))}
+.ccf>h3{font-size:17px;margin-bottom:14px}
+.ccp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;position:relative}
+.nd{background:var(--card);border:2px solid var(--t);border-radius:14px;padding:12px;text-align:center;position:relative}
+.nd b{display:block;font:700 16px/1.2 "Space Grotesk",sans-serif}.nd span{font-size:13px;color:var(--mute)}
+.ccp .nd:not(:last-child)::after{content:"";position:absolute;inset-inline-start:100%;top:50%;width:26px;border-top:2px solid var(--mute)}
+.ccp .nd:not(:last-child)::before{content:"";position:absolute;inset-inline-start:calc(100% + 18px);top:calc(50% - 5px);border:5px solid transparent;border-inline-start:8px solid var(--mute)}
+.ccr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.ccr h4,.ccf .ccrl{grid-column:1/-1;margin:0;font:700 15px "Space Grotesk",sans-serif}
+.ccnote{text-align:center;font-size:13px;color:var(--mute);margin:12px 0 0}
+.facts2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(22px,3vw,32px)}
+.facts2>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.facts2 h4{margin:0 0 6px;font:700 16px "Space Grotesk",sans-serif}.facts2 p{margin:0;font-size:15px;color:var(--mute)}
+.bsim{display:grid;gap:10px;margin-top:14px}
+.bbar{height:34px;border-radius:10px;background:var(--line);overflow:hidden;display:flex}
+.bbar i{display:block;height:100%;transition:width .5s}.bbar i:first-child{background:var(--acc)}.bbar i:last-child{background:repeating-linear-gradient(45deg,#7a8a99 0 8px,#94a3b1 8px 16px)}
+.blg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}.blg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
+.rolesb{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.rolesb button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.rview{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;min-height:190px}
+.rview h4{margin:0 0 8px;font:700 16px "Space Grotesk",sans-serif}
+.rrow{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;font-size:14px;padding:7px 0;border-top:1px solid var(--line)}
+.rrow span:first-child{color:var(--mute);font-variant-numeric:tabular-nums}
+.pm{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);font-size:14px}
+.pm>div{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.pm>div:first-child{border-top:0;font-weight:700;background:var(--mist)}
+.pm span{padding:9px 10px}.pm span:not(:first-child){text-align:center}
+.pm .y{color:#00a862;font-weight:700}.pm .sh{display:none}.pm b{font-weight:700}
+@media(max-width:900px){.pm .lg{display:none}.pm .sh{display:inline}.pm>div{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr))}.pm span{padding:8px 4px}}
+@media(max-width:900px){.ccp{grid-template-columns:minmax(0,1fr);gap:22px}.ccp .nd:not(:last-child)::after{inset-inline-start:50%;top:100%;width:0;height:22px;border-top:0;border-inline-start:2px solid var(--mute)}.ccp .nd:not(:last-child)::before{inset-inline-start:calc(50% - 5px);top:calc(100% + 14px);border:5px solid transparent;border-top:8px solid var(--mute)}.ccr{grid-template-columns:repeat(2,minmax(0,1fr))}.facts2{grid-template-columns:minmax(0,1fr)}.ccx{position:static;margin-bottom:14px;justify-content:flex-end}.ccx::after{display:none}.ccd{padding-top:0}.pm{font-size:12px}}
+</style>
+<section class="proj" id="call-center"><div class="wrap">
+  <div class="ph">
+    <div><div class="k">Proyecto 1 · Arquitectura de referencia</div><h2>Plataforma de análisis de llamadas para call centers</h2></div>
+    <div>
+      <p>Convertir las llamadas de un call center en información útil para los equipos, sin escuchar cada grabación y con control sobre quién accede a qué. Las llamadas se procesan por lotes: se transcriben con WhisperX y un LLM local analiza el texto. Si la capacidad local no alcanza, el excedente pasa a modelos externos por API. Todo funciona dentro de una plataforma con gobernanza: equipos, roles y registro de accesos.</p>
+      <p class="note" style="margin-top:10px">Basado en un sistema que construí y que está en funcionamiento. Por confidencialidad lo muestro como arquitectura de referencia: sin código, clientes ni datos del proyecto real. Los simuladores son ilustrativos.</p>
+      <ul class="tags"><li>Asterisk PBX</li><li>WhisperX</li><li>LLM local</li><li>Procesamiento batch</li><li>Control de acceso por roles</li></ul>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="ccd">
+      <div class="ccx"><span>Overflow: solo si la capacidad local no alcanza</span><div class="nd" style="--t:#7a8a99"><b>Modelos externos</b><span>por API</span></div></div>
+      <div class="ccf">
+        <h3>Plataforma con gobernanza, en infraestructura propia</h3>
+        <div class="ccp">
+          <div class="nd" style="--t:#00a862"><b>Asterisk PBX</b><span>audio de las llamadas</span></div>
+          <div class="nd" style="--t:#e0a100"><b>Cola batch</b><span>agrupa las llamadas</span></div>
+          <div class="nd" style="--t:#2f6fed"><b>WhisperX</b><span>transcribe el audio</span></div>
+          <div class="nd" style="--t:#c2187a"><b>LLM local</b><span>analiza la transcripción</span></div>
+          <div class="nd" style="--t:#ea5b25"><b>Resultados</b><span>análisis y feedback</span></div>
+        </div>
+        <div class="ccr">
+          <h4>Acceso según el rol</h4>
+          <div class="nd" style="--t:#2f6fed"><b>Usuarios</b><span>organizados en equipos</span></div>
+          <div class="nd" style="--t:#00a862"><b>Jefes de equipo</b><span>revisan el feedback del sistema</span></div>
+          <div class="nd" style="--t:#ea5b25"><b>Administradores</b><span>gestionan usuarios y revisan los logs</span></div>
+          <div class="nd" style="--t:#c2187a"><b>Auditores</b><span>solo ven el historial de accesos</span></div>
+        </div>
+        <p class="ccnote">Cada rol ve solo lo que necesita, y los accesos quedan registrados.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts2">
+    <div><h4>Procesamiento en batch</h4><p>Las grabaciones se acumulan en una cola y se procesan por lotes. El análisis no necesita respuesta en tiempo real, y así el uso del hardware es parejo y predecible.</p></div>
+    <div><h4>Local primero, con overflow</h4><p>La transcripción y el análisis corren en modelos locales. Cuando un lote supera la capacidad disponible, el excedente se envía a modelos externos por API para cumplir el plazo.</p></div>
+    <div><h4>Gobernanza como marco</h4><p>El pipeline vive dentro de una plataforma con equipos y roles separados: quien analiza, quien administra y quien audita son personas distintas, y cada acceso queda registrado.</p></div>
+  </div>
+
+  <div class="two" style="margin-top:clamp(22px,3vw,32px)">
+    <div class="box">
+      <h3>Simulador: lote con overflow</h3>
+      <p class="note" style="margin:6px 0 0">Ajusta el tamaño del lote, la capacidad local y el plazo para procesarlo.</p>
+      <div class="ctl">
+        <label class="lab">Llamadas en el lote: <span id="ccNV">300</span><input type="range" id="ccN" min="20" max="1000" step="10" value="300"></label>
+        <label class="lab">Capacidad local: <span id="ccCV">4</span> llamadas por minuto<input type="range" id="ccC" min="1" max="20" value="4"></label>
+        <label class="lab">Plazo del lote: <span id="ccTV">60</span> minutos<input type="range" id="ccT" min="10" max="240" step="10" value="60"></label>
+        <label class="chk"><input type="checkbox" id="ccO" checked> Permitir overflow a modelos externos</label>
+      </div>
+      <div class="bsim">
+        <div class="bbar" role="img" id="ccBarL"><i id="ccL"></i><i id="ccE"></i></div>
+        <div class="blg"><span style="--c:var(--acc)" id="ccLT"></span><span style="--c:#7a8a99" id="ccET"></span></div>
+        <div class="stats" style="margin-top:4px"><div><b id="ccPct">–</b><span>procesado en local</span></div><div><b id="ccFin">–</b><span>tiempo total</span></div><div><b id="ccOk">–</b><span>cumple el plazo</span></div></div>
+        <p class="fsnote" id="ccMsg"></p>
+      </div>
+      <p class="note">Valores de ejemplo para ilustrar la lógica de overflow.</p>
+    </div>
+    <div class="box">
+      <h3>Qué ve cada rol</h3>
+      <div class="rolesb" id="ccRoles"></div>
+      <div class="rview" id="ccView"></div>
+      <p class="note">Nombres, equipos y registros de ejemplo, sin datos de clientes.</p>
+    </div>
+  </div>
+
+  <div class="lbl" style="margin-top:clamp(22px,3vw,32px);font-size:15px;color:var(--ink)">Permisos por rol</div>
+  <div class="pm" id="ccPm"></div>
+  <p class="note">Arquitectura simplificada, sin datos de clientes.</p>
+</div>
+<div class="wrap"><div class="rel"><div class="lbl" style="font-size:15px;color:var(--ink)">Conceptos que aplica este proyecto</div><div class="relg"><a href="#gobernanza" style="--t:#0a8a8f"><b>Gobernanza con gateway</b><span>Roles separados, registro de accesos y control de qué modelo procesa cada llamada.</span></a><a href="#hibrido" style="--t:#c27c0e"><b>On-premise y nube</b><span>Procesamiento local con desborde a modelos externos cuando falta capacidad.</span></a><a href="#modelos-locales" style="--t:#4c5563"><b>Servir modelos locales</b><span>El LLM que analiza las transcripciones corre en infraestructura propia.</span></a></div></div></div>
+</section>
+
+<style>
 .pipe{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px}
 .pipe span{font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--mist);color:var(--mute);transition:background .2s,color .2s}
 .pipe span.on{background:var(--acc);color:#fff}
@@ -222,7 +333,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 </style>
 <section class="proj" id="rag"><div class="wrap">
   <div class="ph">
-    <div><div class="k">Proyecto 1</div><h2>Asistente RAG sobre documentos internos</h2></div>
+    <div><div class="k">Proyecto 2</div><h2>Asistente RAG sobre documentos internos</h2></div>
     <div>
       <p>El caso más pedido por las empresas: un asistente que responde preguntas usando solo los documentos de la compañía y cita de dónde sacó cada dato. Si la información no está, lo dice en vez de inventar.</p>
       <ul class="how"><li>Búsqueda híbrida (palabras clave y sinónimos) que imita a una búsqueda por embeddings</li><li>Recupera los fragmentos top-k y arma el prompt con ese contexto</li><li>Umbral de relevancia para no responder cuando no hay contexto suficiente</li></ul>
@@ -363,7 +474,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 </style>
 <section class="proj" id="automatizacion" style="background:var(--mist)"><div class="wrap">
   <div class="ph">
-    <div><div class="k">Proyecto 2</div><h2>Automatización de soporte con n8n</h2></div>
+    <div><div class="k">Proyecto 3</div><h2>Automatización de soporte con n8n</h2></div>
     <div>
       <p>Un flujo que lee cada correo entrante, usa un LLM para clasificarlo y lo deriva solo: responde las consultas con el asistente RAG, abre un ticket si es una falla y crea un lead si es una oportunidad de venta.</p>
       <ul class="how"><li>Clasificación con LLM pasando por el proxy LiteLLM</li><li>Ramas con nodo Switch y salida JSON en cada paso</li><li>Reintentos y error workflow cuando una API externa falla</li></ul>
@@ -408,7 +519,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 </style>
 <section class="proj" id="routing"><div class="wrap">
   <div class="ph">
-    <div><div class="k">Proyecto 3</div><h2>LLM routing con un proxy LiteLLM</h2></div>
+    <div><div class="k">Proyecto 4</div><h2>LLM routing con un proxy LiteLLM</h2></div>
     <div>
       <p>Todas las apps de la empresa llaman a un solo endpoint compatible con OpenAI. El proxy reparte el tráfico entre proveedores, reintenta en otro modelo cuando uno falla y deja fuera de rotación por unos segundos al que sigue fallando.</p>
       <ul class="how"><li>Cuatro estrategias de routing para comparar costo y latencia</li><li>Límite de solicitudes en paralelo por modelo</li><li>Botones para tumbar un proveedor y ver cómo responde el proxy</li></ul>
@@ -489,7 +600,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 </style>
 <section class="proj" id="gobernanza"><div class="wrap">
   <div class="ph">
-    <div><div class="k">Concepto aplicado en <a href="#routing">LLM routing</a> y <a href="#automatizacion">automatización</a></div><h2>Gobernanza de IA con un gateway</h2></div>
+    <div><div class="k">Concepto aplicado en <a href="#call-center">análisis de llamadas</a>, <a href="#routing">LLM routing</a> y <a href="#automatizacion">automatización</a></div><h2>Gobernanza de IA con un gateway</h2></div>
     <div>
       <p>Cuando cada equipo llama directo a OpenAI, Anthropic o Google, nadie sabe cuánto se gasta, qué datos salen de la empresa ni qué modelos se usan. Un gateway como LiteLLM pone un único punto de entrada: cada solicitud pasa por las mismas políticas antes de llegar a un modelo, y queda registrada.</p>
     </div>
@@ -577,7 +688,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 </style>
 <section class="proj" id="hibrido"><div class="wrap">
   <div class="ph">
-    <div><div class="k">Concepto aplicado en <a href="#routing">LLM routing</a> y <a href="#rag">RAG</a></div><h2>On-premise, nube y sistemas híbridos</h2></div>
+    <div><div class="k">Concepto aplicado en <a href="#call-center">análisis de llamadas</a>, <a href="#routing">LLM routing</a> y <a href="#rag">RAG</a></div><h2>On-premise, nube y sistemas híbridos</h2></div>
     <div>
       <p>On-premise significa que los modelos corren en servidores propios, con GPUs en el data center de la empresa. En la nube se consumen modelos y cómputo de un proveedor y se paga por uso. La mayoría de las empresas termina con una mezcla: lo sensible en casa y lo flexible en la nube, unidos por un gateway.</p>
     </div>
@@ -642,7 +753,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 </style>
 <section class="proj" id="modelos-locales"><div class="wrap">
   <div class="ph">
-    <div><div class="k">Concepto aplicado en <a href="#routing">LLM routing</a> y <a href="#hibrido">On-premise y nube</a></div><h2>Servir modelos locales: vLLM, Ollama y llama.cpp</h2></div>
+    <div><div class="k">Concepto aplicado en <a href="#call-center">análisis de llamadas</a>, <a href="#routing">LLM routing</a> y <a href="#hibrido">On-premise y nube</a></div><h2>Servir modelos locales: vLLM, Ollama y llama.cpp</h2></div>
     <div>
       <p>Correr un modelo abierto en servidores propios da privacidad, costo fijo con mucho volumen y operación sin internet. Los tres motores más usados exponen una API compatible con OpenAI, así que LiteLLM los enruta igual que a cualquier proveedor en la nube. La diferencia está en para qué carga y qué hardware sirve cada uno.</p>
     </div>
@@ -1093,6 +1204,31 @@ function mlRun(){const h=HW[$('mlHw').value],P=+$('mlSz').value,q=+$('mlQ').valu
   if(!fitAll)v+=' Ojo: con tantos usuarios el contexto no cabe completo en memoria y el rendimiento cae.'}
  $('mlV').textContent=v}
 ['mlHw','mlSz','mlQ','mlU'].forEach(id=>$(id).addEventListener('input',mlRun));mlRun();
+
+/* ---------- Plataforma de análisis de llamadas ---------- */
+function ccRun(){const n=+$('ccN').value,c=+$('ccC').value,t=+$('ccT').value,o=$('ccO').checked;
+ $('ccNV').textContent=n;$('ccCV').textContent=c;$('ccTV').textContent=t;
+ const capT=c*t,loc=Math.min(n,o?capT:n),ext=o?Math.max(0,n-capT):0,fin=o?Math.min(t,Math.ceil(n/c)):Math.ceil(n/c),ok=fin<=t;
+ $('ccL').style.width=(loc/n*100)+'%';$('ccE').style.width=(ext/n*100)+'%';
+ $('ccBarL').setAttribute('aria-label',`${loc} llamadas en local y ${ext} en modelos externos`);
+ $('ccLT').textContent=`${loc.toLocaleString('es-CL')} en modelos locales`;$('ccET').textContent=`${ext.toLocaleString('es-CL')} en modelos externos`;
+ $('ccPct').textContent=Math.round(loc/n*100)+'%';$('ccFin').textContent=fin>=60?`${Math.floor(fin/60)} h ${fin%60} min`:`${fin} min`;
+ $('ccOk').textContent=ok?'Sí':'No';$('ccOk').style.color=ok?'#00a862':'var(--bad)';
+ $('ccMsg').textContent=ext>0?`La capacidad local procesa ${capT.toLocaleString('es-CL')} llamadas en el plazo. Las ${ext.toLocaleString('es-CL')} restantes se envían a modelos externos para terminar a tiempo.`:
+  !ok?`Sin overflow, el lote tarda ${Math.ceil(n/c)} minutos: supera el plazo de ${t}. Activar el overflow o aumentar la capacidad local lo resuelve.`:
+  `La capacidad local alcanza: todo el lote se procesa en infraestructura propia.`}
+['ccN','ccC','ccT','ccO'].forEach(id=>$(id).addEventListener('input',ccRun));ccRun();
+const ROLES={u:['Usuario','#2f6fed','Los usuarios se organizan en equipos. Cada uno pertenece a un equipo y trabaja con los permisos de su rol.',[['Equipo','Soporte técnico'],['Rol','Usuario'],['Jefe','Paula R.']]],
+ j:['Jefe de equipo','#00a862','Revisa el feedback que genera el sistema sobre las llamadas de su equipo.',[['Llamada 1042','Feedback del análisis disponible para revisar'],['Llamada 1039','Feedback del análisis disponible para revisar'],['Llamada 1031','Feedback revisado']]],
+ a:['Administrador','#ea5b25','Gestiona usuarios y equipos, y revisa los logs del sistema.',[['09:12','Usuario «mlopez» agregado al equipo Ventas'],['09:40','Lote nocturno completado'],['10:05','Lote con overflow a modelos externos']]],
+ d:['Auditor','#c2187a','Solo ve el historial de accesos: quién entró, cuándo y a qué. No ve llamadas ni feedback.',[['08:58','prodriguez inició sesión'],['09:03','prodriguez abrió el feedback de la llamada 1042'],['09:12','admin modificó el usuario mlopez']]]};
+$('ccRoles').innerHTML=Object.entries(ROLES).map(([k,r])=>`<button data-r="${k}" aria-pressed="${k==='j'}">${r[0]}</button>`).join('');
+function ccRole(k){const [n,c,d,rows]=ROLES[k];[...$('ccRoles').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k));
+ $('ccView').innerHTML=`<h4 style="color:${c}">${n}</h4><p class="fsnote" style="margin:0 0 8px">${d}</p>`+rows.map(([a,b])=>`<div class="rrow"><span>${a}</span><span>${b}</span></div>`).join('')}
+$('ccRoles').onclick=e=>{const b=e.target.closest('button');if(b)ccRole(b.dataset.r)};ccRole('j');
+const PMC=['Organizados en equipos','Revisar el feedback del sistema','Gestionar usuarios','Revisar logs del sistema','Ver historial de accesos'];
+const PMR=[['Usuarios',[1,0,0,0,0]],['Jefes de equipo',[1,1,0,0,0]],['Administradores',[0,0,1,1,0]],['Auditores',[0,0,0,0,1]]];
+const PMS=['Usuarios','Jefes','Admin.','Auditores'];$('ccPm').innerHTML='<div><span>Permiso</span>'+PMR.map((r,i)=>`<span><b class="lg">${r[0]}</b><b class="sh">${PMS[i]}</b></span>`).join('')+'</div>'+PMC.map((p,i)=>`<div><span>${p}</span>${PMR.map(r=>`<span class="${r[1][i]?'y':''}">${r[1][i]?'Sí':'–'}</span>`).join('')}</div>`).join('');
 
 /* ---------- Modo real: backend en el VPS ---------- */
 const API=(document.querySelector('meta[name="demo-api"]')?.content||'').replace(/\/$/,'');
