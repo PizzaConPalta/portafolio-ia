@@ -503,6 +503,20 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .cxwrap{position:relative}.cxln{position:absolute;top:8px;inset-inline:0;width:100%;height:154px;pointer-events:none;overflow:visible}
 .cxdeg{position:absolute;inset-inline:0;border-top:2px dotted #c27c0e;pointer-events:none}.cxdeg span{position:absolute;inset-inline-end:0;top:-18px;font-size:11px;color:#c27c0e;font-weight:600;background:var(--card);padding:0 4px}
 @media(max-width:900px){.deg{grid-template-columns:minmax(0,1fr)}}
+.cmp4{margin-top:14px}
+.c4h,.c4r{display:grid;grid-template-columns:minmax(9em,1.1fr) minmax(0,3fr) 5em 8em 6.5em 7.5em;gap:12px;align-items:center}
+.c4h{font-size:12px;font-weight:700;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.c4r{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.c4r b.nm{font-size:15px}
+.c4bar{position:relative;height:26px;border-radius:8px;background:var(--mist);overflow:hidden;display:flex}
+.c4bar i{display:block;height:100%}.c4bar i.u{background:var(--acc)}.c4bar i.k{background:color-mix(in srgb,var(--acc) 35%,transparent)}.c4bar.tr i.u{background:var(--bad)}
+.c4bar::before,.c4bar::after{content:"";position:absolute;top:0;bottom:0;width:0;border-inline-start:2px dashed #c27c0e;left:50%;z-index:1}.c4bar::after{left:calc(100% - 2px);border-color:var(--bad)}
+.c4r .n{font-variant-numeric:tabular-nums;font-weight:600}
+.c4r .yes{color:#00a862;font-weight:700}.c4r .no{color:var(--bad);font-weight:700}.c4r .may{color:#c27c0e;font-weight:700}
+.c4ax{display:grid;grid-template-columns:minmax(9em,1.1fr) minmax(0,3fr) 5em 8em 6.5em 7.5em;gap:12px;height:34px}
+.c4ax .sc{position:relative}.c4ax em{position:absolute;top:6px;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:600;color:#c27c0e;white-space:nowrap}.c4ax em:last-child{transform:translateX(-100%);color:var(--bad)}
+@media(max-width:900px){.c4h{display:none}.c4ax{display:none}.c4r{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.c4r .nm,.c4r .c4bar{grid-column:1/-1}.c4r>span{display:grid;font-size:13px}.c4r>span small{font-size:11px;color:var(--mute)}}
+@media(min-width:901px){.c4r>span small{display:none}}
 .gov4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .gov4 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute)}
 .gov4 b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
@@ -530,8 +544,8 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
   </div>
 
   <div class="lbl" style="font-size:15px;color:var(--ink);margin-top:0">Qué recibe el modelo en el turno 6</div>
-  <div class="mx"><div class="mh"><span>Estrategia</span><span>Instruc.</span><span>Turno 1</span><span>Turno 2</span><span>Turno 3</span><span>Turno 4</span><span>Turno 5</span><span>Turno 6</span><span>Resultado</span></div><div class="mr"><span class="mn"><b>Historial completo</b><small>Nube y on-premise</small></span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc new">Nuevo</span><span class="mo">No olvida nada, crece sin límite</span></div><div class="mr"><span class="mn"><b>Ventana deslizante</b><small>Nube y on-premise</small></span><span class="mc env">Enviado</span><span class="mc olv">Olvidado</span><span class="mc olv">Olvidado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc new">Nuevo</span><span class="mo">Costo fijo, olvida el inicio</span></div><div class="mr"><span class="mn"><b>Resumen acumulado</b><small>Nube y on-premise</small></span><span class="mc env">Enviado</span><span class="mc res">Resumido</span><span class="mc res">Resumido</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc new">Nuevo</span><span class="mo">Ahorra tokens, pierde detalles</span></div><div class="mr"><span class="mn"><b>Memoria con recuperación</b><small>Nube y on-premise</small></span><span class="mc env">Enviado</span><span class="mc olv">Olvidado</span><span class="mc rec">Recuperado</span><span class="mc olv">Olvidado</span><span class="mc olv">Olvidado</span><span class="mc env">Enviado</span><span class="mc new">Nuevo</span><span class="mo">Solo lo relevante, desde una base vectorial</span></div><div class="mr"><span class="mn"><b>Estado en el proveedor</b><small>Solo nube</small></span><span class="mc prov">En el proveedor</span><span class="mc prov">En el proveedor</span><span class="mc prov">En el proveedor</span><span class="mc prov">En el proveedor</span><span class="mc prov">En el proveedor</span><span class="mc prov">En el proveedor</span><span class="mc new">Nuevo</span><span class="mo">Envías un id; se cobra igual</span></div><div class="mr"><span class="mn"><b>Caché de prefijo</b><small>Nube y on-premise</small></span><span class="mc cac">En caché</span><span class="mc cac">En caché</span><span class="mc cac">En caché</span><span class="mc cac">En caché</span><span class="mc cac">En caché</span><span class="mc cac">En caché</span><span class="mc new">Nuevo</span><span class="mo">No es memoria: abarata repetir el inicio</span></div></div>
-  <p class="note" style="margin:8px 0 clamp(24px,3vw,36px)">En la memoria con recuperación, el turno 2 vuelve porque contiene un dato relevante para la pregunta actual.</p>
+  <div class="mx"><div class="mh"><span>Estrategia</span><span>Instruc.</span><span>Turno 1</span><span>Turno 2</span><span>Turno 3</span><span>Turno 4</span><span>Turno 5</span><span>Turno 6</span><span>Resultado</span></div><div class="mr"><span class="mn"><b>Historial completo</b><small>Nube y on-premise</small></span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc new">Nuevo</span><span class="mo">No olvida nada, crece sin límite</span></div><div class="mr"><span class="mn"><b>Ventana deslizante</b><small>Nube y on-premise</small></span><span class="mc env">Enviado</span><span class="mc olv">Olvidado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc new">Nuevo</span><span class="mo">Costo fijo, olvida el inicio</span></div><div class="mr"><span class="mn"><b>Resumen acumulado</b><small>Nube y on-premise</small></span><span class="mc env">Enviado</span><span class="mc res">Resumido</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc env">Enviado</span><span class="mc new">Nuevo</span><span class="mo">Ahorra tokens, pierde detalles</span></div><div class="mr"><span class="mn"><b>Memoria con recuperación</b><small>Nube y on-premise</small></span><span class="mc env">Enviado</span><span class="mc olv">Olvidado</span><span class="mc rec">Recuperado</span><span class="mc olv">Olvidado</span><span class="mc olv">Olvidado</span><span class="mc env">Enviado</span><span class="mc new">Nuevo</span><span class="mo">Solo lo relevante, desde una base vectorial</span></div><div class="mr"><span class="mn"><b>Estado en el proveedor</b><small>Solo nube</small></span><span class="mc prov">En el proveedor</span><span class="mc prov">En el proveedor</span><span class="mc prov">En el proveedor</span><span class="mc prov">En el proveedor</span><span class="mc prov">En el proveedor</span><span class="mc prov">En el proveedor</span><span class="mc new">Nuevo</span><span class="mo">Envías un id; se cobra igual</span></div><div class="mr"><span class="mn"><b>Caché de prefijo</b><small>Nube y on-premise</small></span><span class="mc cac">En caché</span><span class="mc cac">En caché</span><span class="mc cac">En caché</span><span class="mc cac">En caché</span><span class="mc cac">En caché</span><span class="mc cac">En caché</span><span class="mc new">Nuevo</span><span class="mo">No es memoria: abarata repetir el inicio</span></div></div>
+  <p class="note" style="margin:8px 0 clamp(24px,3vw,36px)">Ventana y resumen guardan los últimos 4 turnos. En la memoria con recuperación, el turno 2 vuelve porque contiene un dato relevante para la pregunta actual.</p>
 
   <div class="deg">
     <div><h3>¿Desde cuántos tokens se degradan las respuestas?</h3>
@@ -542,19 +556,20 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
   </div>
 
   <div class="box">
-    <h3>Simulador: cómo crece el contexto</h3>
-    <p class="note" style="margin:6px 0 0">Prompt de sistema de 1.500 tokens y unos 600 tokens por turno.</p>
+    <h3>Simulador: las cuatro estrategias en el mismo turno</h3>
+    <p class="note" style="margin:6px 0 0">Prompt de sistema de 1.500 tokens y unos 600 tokens por turno. Mueve los turnos y compara.</p>
     <div class="ctl">
-      <label class="lab">Estrategia<select id="cxS"><option value="full">Historial completo</option><option value="win">Ventana deslizante (4 turnos)</option><option value="sum">Resumen acumulado</option><option value="mem">Memoria con recuperación</option></select></label>
-      <label class="lab">Turnos: <span id="cxTV">20</span><input type="range" id="cxT" min="2" max="40" value="20"></label>
+      <label class="lab" style="flex:3 1 280px">Turno de la conversación: <b id="cxTV" style="color:var(--ink)">20</b><input type="range" id="cxT" min="2" max="40" value="20"></label>
       <label class="chk"><input type="checkbox" id="cxC" checked> Caché de prefijo</label>
     </div>
-    <div class="cxlim cxwrap"><div class="cxch" id="cxCh" role="img"></div><div class="cxdeg" style="top:85px"><span>8.000 tokens: GPT-4o empieza a perder precisión (NoLiMa)</span></div><svg class="cxln" id="cxLn" preserveAspectRatio="none"></svg></div>
-    <div class="cxax"><span>Turno 1</span><span>Tokens por turno (límite de ejemplo: 16.000)</span><span id="cxTL">Turno 20</span></div>
-    <div class="blg" style="margin-top:8px"><span style="--c:var(--acc)">Precio completo</span><span style="--c:color-mix(in srgb,var(--acc) 35%,transparent)">Desde la caché</span><span style="--c:var(--bad)">Cortado por el límite</span><span style="--c:#2f6fed">Línea: respuestas anteriores en el contexto</span></div>
-    <div class="stats"><div><b id="cxTot">–</b><span>tokens en total</span></div><div><b id="cxCost">–</b><span>costo relativo</span></div><div><b id="cxAns">–</b><span>respuestas en contexto en el último turno</span></div><div><b id="cxRec">–</b><span>¿recuerda el turno 2?</span></div></div>
-    <p class="fsnote" id="cxMsg"></p>
-    <p class="note">Modelo simplificado: la caché se cobra al 10%; 100 es el historial completo sin caché.</p>
+    <div class="cmp4">
+      <div class="c4h"><span>Estrategia</span><span>Tokens que recibe el modelo en este turno</span><span>Tokens</span><span>Respuestas en contexto</span><span>Costo acumulado</span><span>¿Recuerda el turno 2?</span></div>
+      <div id="cx4"></div>
+      <div class="c4ax"><span></span><span class="sc"><em style="left:50%">8K: empieza la degradación</em><em style="left:100%">16K: límite</em></span></div>
+    </div>
+    <div class="blg" style="margin-top:12px"><span style="--c:var(--acc)">Precio completo</span><span style="--c:color-mix(in srgb,var(--acc) 35%,transparent)">Desde la caché</span><span style="--c:var(--bad)">Cortado por el límite</span></div>
+    <p class="fsnote" id="cxMsg" style="margin-top:12px"></p>
+    <p class="note">Modelo simplificado. Costo acumulado relativo: 100 es el historial completo sin caché, y la caché se cobra al 10%. Límite de contexto de ejemplo: 16.000 tokens; la marca de 8.000 corresponde a GPT-4o en NoLiMa.</p>
   </div>
 
   <div class="lbl" style="margin-top:clamp(28px,3.5vw,44px);font-size:15px;color:var(--ink)">Qué conviene según el caso de uso</div>
@@ -1359,29 +1374,21 @@ function cxTurn(st,t,cache){let inp,cached=0,extra=0,trunc=false;
  else{const k=Math.min(t-1,2),m=t>3?300:0;inp=CXS+m+k*CXP+CXU;cached=t===1?0:(t<=3?CXS+(t-1)*CXP:CXS)}
  if(!cache)cached=0;return {inp,cached,extra,trunc}}
 function cxAnsN(st,t){if(st==='full'){const fit=Math.floor((CXL-CXS-CXU)/CXP);return Math.min(t-1,fit)}if(st==='win'||st==='sum')return Math.min(t-1,CXW);return Math.min(t-1,2)}
-function cxRun(){const st=$('cxS').value,T=+$('cxT').value,cache=$('cxC').checked;$('cxTV').textContent=T;$('cxTL').textContent='Turno '+T;
- let tot=0,cost=0,base=0,anyTr=false,bars='';
- for(let t=1;t<=T;t++){const r=cxTurn(st,t,cache),b=cxTurn('full',t,false);tot+=r.inp+r.extra;cost+=(r.inp-r.cached)+r.cached*0.1+r.extra;base+=b.inp;if(r.trunc)anyTr=true;
-  bars+=`<div class="${r.trunc?'tr':''}" title="Turno ${t}: ${r.inp.toLocaleString('es-CL')} tokens"><i class="u" style="height:${(r.inp-r.cached)/CXL*100}%"></i><i class="c" style="height:${r.cached/CXL*100}%"></i></div>`}
- $('cxCh').innerHTML=bars;
- {const svg=$('cxLn'),W=svg.clientWidth||600,H=svg.clientHeight||160,mx=Math.max(8,T-1);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const pts=[];for(let t=1;t<=T;t++){const x=(t-.5)/T*W,y=H-cxAnsN(st,t)/mx*H*.92;pts.push(`${x.toFixed(1)},${y.toFixed(1)}`)}
-  const last=pts[pts.length-1].split(','),n=cxAnsN(st,T);
-  svg.innerHTML=`<polyline points="${pts.join(' ')}" fill="none" stroke="#2f6fed" stroke-width="3" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#2f6fed"/><text x="${Math.min(+last[0],W-4)}" y="${+last[1]<34?+last[1]+24:+last[1]-12}" text-anchor="end" paint-order="stroke" stroke="var(--card)" stroke-width="4" font-size="13" font-weight="700" fill="#2f6fed">${n} respuesta${n===1?'':'s'}${st==='sum'&&T-1>CXW?' + resumen':st==='mem'&&T>3?' + recuerdos':''}</text>`}
- {const n=cxAnsN(st,T);$('cxAns').textContent=n+(st==='sum'&&T-1>CXW?' + resumen':st==='mem'&&T>3?' + recuerdos':'')}$('cxCh').setAttribute('aria-label',`${T} turnos, ${tot} tokens en total`);
- $('cxTot').textContent=tot.toLocaleString('es-CL');$('cxCost').textContent=Math.round(cost/base*100);
- const lastTr=cxTurn(st,T,cache).trunc;
- const rec=st==='full'?(lastTr?['No','var(--bad)']:['Sí','#00a862']):st==='win'?(T-2<CXW?['Sí','#00a862']:['No','var(--bad)']):st==='sum'?['Quizás','#c27c0e']:['Si se recupera','#00a862'];
- $('cxRec').textContent=rec[0];$('cxRec').style.color=rec[1];
- const M={full:anyTr?`El historial superó el límite de contexto: el servidor corta el inicio y la conversación pierde sus primeros turnos.`:`Todo el historial viaja en cada turno. ${cache?'Con la caché, solo lo nuevo se paga a precio completo.':'Sin caché, cada turno paga de nuevo todo lo anterior.'}`,
-  win:`El costo queda acotado, pero desde el turno ${CXW+2} se olvida lo que se dijo al principio.${cache?' La caché solo cubre el prompt de sistema cuando la ventana se desplaza.':''}`,
-  sum:`Los turnos antiguos se condensan en un resumen de 400 tokens, con una llamada extra cada cierto tiempo. El dato del turno 2 sobrevive solo si quedó en el resumen.`,
-  mem:`Solo viajan los últimos turnos y los recuerdos relevantes recuperados de la base vectorial. Es la opción más barata en conversaciones largas, si la recuperación encuentra lo que importa.`};
- $('cxMsg').textContent=M[st]}
-['cxS','cxT','cxC'].forEach(id=>$(id).addEventListener('input',cxRun));cxRun();
+const CXN={full:'Historial completo',win:'Ventana deslizante',sum:'Resumen acumulado',mem:'Memoria con recuperación'};
+function cxRun(){const T=+$('cxT').value,cache=$('cxC').checked;$('cxTV').textContent=T;
+ let base=0;for(let t=1;t<=T;t++)base+=cxTurn('full',t,false).inp;
+ const res=Object.keys(CXN).map(st=>{let cost=0;for(let t=1;t<=T;t++){const r=cxTurn(st,t,cache);cost+=(r.inp-r.cached)+r.cached*0.1+r.extra}
+  const r=cxTurn(st,T,cache),n=cxAnsN(st,T),ext=st==='sum'&&T-1>CXW?' + resumen':st==='mem'&&T>3?' + recuerdos':'';
+  const rec=st==='full'?(r.trunc?['No','no']:['Sí','yes']):st==='win'?(T-2<=CXW?['Sí','yes']:['No','no']):st==='sum'?(T-2<=CXW?['Sí','yes']:['Quizás','may']):(T-2<=2?['Sí','yes']:['Si se recupera','yes']);
+  return {st,r,n,ext,cost:Math.round(cost/base*100),rec}});
+ $('cx4').innerHTML=res.map(({st,r,n,ext,cost,rec})=>`<div class="c4r"><b class="nm">${CXN[st]}</b><div class="c4bar${r.trunc?' tr':''}" role="img" aria-label="${r.inp} tokens"><i class="k" style="width:${r.cached/CXL*100}%"></i><i class="u" style="width:${(r.inp-r.cached)/CXL*100}%"></i></div><span class="n"><small>Tokens</small>${r.inp.toLocaleString('es-CL')}</span><span class="n"><small>Respuestas</small>${n}${ext}</span><span class="n"><small>Costo</small>${cost}</span><span class="${rec[1]}"><small>¿Turno 2?</small>${rec[0]}</span></div>`).join('');
+ const full=res[0].r,deg=res.filter(x=>x.r.inp>8000).map(x=>CXN[x.st].toLowerCase());
+ $('cxMsg').textContent=full.trunc?`En el turno ${T}, el historial completo choca con el límite y pierde los primeros turnos; las demás estrategias se mantienen bajo los 8.000 tokens.`:
+  deg.length?`En el turno ${T}, ${deg.join(' y ')} ya supera los 8.000 tokens: más costo y más riesgo de respuestas degradadas.`:
+  `En el turno ${T} todas las estrategias están bajo los 8.000 tokens. La diferencia aparece cuando la conversación se alarga.`}
+['cxT','cxC'].forEach(id=>$(id).addEventListener('input',cxRun));cxRun();
 const NOL=[['1K',98.1],['2K',98.0],['4K',95.7],['8K',89.2],['16K',81.6],['32K',69.7]];
 $('degB').innerHTML=NOL.map(([k,v])=>`<div><span>${k}</span><b><i style="width:${v}%;background:${v>=85?'#00a862':v>=75?'#c27c0e':'var(--bad)'}"></i></b><em>${v.toFixed(1).replace('.',',')}%</em></div>`).join('');
-new ResizeObserver(cxRun).observe($('cxLn'));
 const BK={none:'<i class="k">S</i><i>caso</i>',win:'<i class="s">S</i><i class="x">…</i><i>4</i><i>5</i><i>6</i>',sum:'<i class="s">S</i><i class="r">Res.</i><i>5</i><i>6</i>',mem:'<i class="s">S</i><i class="m">Dato</i><i>6</i>'};
 const CXR=[['Análisis batch de llamadas','Sistema','#4c5563',['none','Sin estado + caché'],['none','Sin estado + caché de vLLM']],
  ['Clasificación de correos','Sistema','#4c5563',['none','Sin estado + caché'],['none','Sin estado + caché de llama.cpp']],
