@@ -515,7 +515,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .c4r .yes{color:#00a862;font-weight:700}.c4r .no{color:var(--bad);font-weight:700}.c4r .may{color:#c27c0e;font-weight:700}
 .c4ax{display:grid;grid-template-columns:minmax(9em,1.1fr) minmax(0,3fr) 5em 8em 6.5em 7.5em;gap:12px;height:34px}
 .c4ax .sc{position:relative}.c4ax em{position:absolute;top:6px;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:600;color:#c27c0e;white-space:nowrap}.c4ax em:last-child{transform:translateX(-100%);color:var(--bad)}
-@media(max-width:900px){.c4h{display:none}.c4ax{display:none}.c4r{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.c4r .nm,.c4r .c4bar{grid-column:1/-1}.c4r>span{display:grid;font-size:13px}.c4r>span small{font-size:11px;color:var(--mute)}}
+@media(max-width:900px){.c4h{display:none}.c4ax{display:none}.c4r{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.c4r .nm,.c4r .c4g{grid-column:1/-1}.c4r>span{display:grid;font-size:13px}.c4r>span small{font-size:11px;color:var(--mute)}}
 @media(min-width:901px){.c4r>span small{display:none}}
 .ux{border:1px solid var(--line);border-radius:16px;overflow:auto;background:var(--card)}
 .uh,.ur{display:grid;grid-template-columns:minmax(9.5em,1.4fr) repeat(7,minmax(5.6em,1fr)) minmax(10em,1.5fr);min-width:880px;align-items:center}
@@ -526,6 +526,14 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .uc.r{background:#00a862;color:#fff}.uc.u{background:color-mix(in srgb,#00a862 18%,transparent);color:light-dark(#00703f,#7fe0b0)}
 .uc.n{background:color-mix(in srgb,var(--bad) 14%,transparent);color:light-dark(#b42328,#ff9a9e)}.uc.x{color:var(--mute);border:2px dashed var(--line);font-weight:600}
 .ui{font-size:13px;color:var(--mute);padding:8px 12px}
+.c4g{display:grid;gap:5px}
+.c4tl{display:flex;gap:1px;height:16px}.c4tl i{flex:1;min-width:0;border-radius:2px}
+.c4tl .k-env{background:var(--acc)}.c4tl .k-olv{background:transparent;border:1px dashed var(--mute);opacity:.6}.c4tl .k-res{background:#c27c0e}.c4tl .k-mem{background:color-mix(in srgb,#2f6fed 30%,transparent)}.c4tl .k-rec{background:#2f6fed}.c4tl .k-new{background:var(--ink)}
+.c4sum{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;font-weight:600}
+.c4sum span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:4px;vertical-align:-1px}
+.c4sum .k-env::before{background:var(--acc)}.c4sum .k-olv{color:var(--mute)}.c4sum .k-olv::before{border:1px dashed var(--mute)}.c4sum .k-res::before{background:#c27c0e}.c4sum .k-mem::before{background:color-mix(in srgb,#2f6fed 30%,transparent)}.c4sum .k-rec::before{background:#2f6fed}
+.c4sum span{white-space:nowrap}
+.c4bar{height:14px!important}
 .gov4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .gov4 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute)}
 .gov4 b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
@@ -572,11 +580,11 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
       <label class="chk"><input type="checkbox" id="cxC" checked> Caché de prefijo</label>
     </div>
     <div class="cmp4">
-      <div class="c4h"><span>Estrategia</span><span>Tokens que recibe el modelo en este turno</span><span>Tokens</span><span>Respuestas en contexto</span><span>Costo acumulado</span><span>¿Recuerda el turno 2?</span></div>
+      <div class="c4h"><span>Estrategia</span><span>Qué pasó con cada turno anterior · tokens enviados en este turno</span><span>Tokens</span><span>Respuestas completas en contexto</span><span>Costo acumulado</span><span>¿Recuerda el turno 2?</span></div>
       <div id="cx4"></div>
       <div class="c4ax"><span></span><span class="sc"><em style="left:50%">8K: empieza la degradación</em><em style="left:100%">16K: límite</em></span></div>
     </div>
-    <div class="blg" style="margin-top:12px"><span style="--c:var(--acc)">Precio completo</span><span style="--c:color-mix(in srgb,var(--acc) 35%,transparent)">Desde la caché</span><span style="--c:var(--bad)">Cortado por el límite</span></div>
+    <div class="blg" style="margin-top:12px"><span style="--c:var(--acc)">Turno completo · tokens a precio completo</span><span style="--c:color-mix(in srgb,var(--acc) 35%,transparent)">Tokens desde la caché</span><span style="--c:#c27c0e">Resumido</span><span style="--c:color-mix(in srgb,#2f6fed 30%,transparent)">Guardado en memoria</span><span style="--c:#2f6fed">Recuperado</span><span style="--c:var(--bad)">Cortado por el límite</span></div>
     <p class="fsnote" id="cxMsg" style="margin-top:12px"></p>
     <p class="note">Modelo simplificado. Costo acumulado relativo: 100 es el historial completo sin caché, y la caché se cobra al 10%. Límite de contexto de ejemplo: 16.000 tokens; la marca de 8.000 corresponde a GPT-4o en NoLiMa.</p>
   </div>
@@ -1380,10 +1388,17 @@ const CXS=1500,CXP=600,CXU=200,CXL=16000,CXW=4;
 function cxTurn(st,t,cache){let inp,cached=0,extra=0,trunc=false;
  if(st==='full'){inp=CXS+(t-1)*CXP+CXU;if(inp>CXL){inp=CXL;trunc=true}cached=t>1?Math.min(inp-CXU,CXS+(t-1)*CXP):0;if(trunc)cached=CXS}
  else if(st==='win'){const k=Math.min(t-1,CXW);inp=CXS+k*CXP+CXU;cached=t===1?0:(t-1<=CXW?CXS+(t-1)*CXP:CXS)}
- else if(st==='sum'){const k=Math.min(t-1,CXW),s=t-1>CXW?400:0;inp=CXS+s+k*CXP+CXU;cached=t===1?0:(t-1<=CXW?CXS+(t-1)*CXP:CXS);if(t-1>CXW&&(t-1-CXW)%3===1)extra=CXW*CXP+400}
+ else if(st==='sum'){const k=Math.min(t-1,CXW),s=t-1>CXW?Math.min(2400,150+60*(t-1-CXW)):0;inp=CXS+s+k*CXP+CXU;cached=t===1?0:(t-1<=CXW?CXS+(t-1)*CXP:CXS);if(t-1>CXW&&(t-1-CXW)%3===1)extra=CXW*CXP+400}
  else{const k=Math.min(t-1,2),m=t>3?300:0;inp=CXS+m+k*CXP+CXU;cached=t===1?0:(t<=3?CXS+(t-1)*CXP:CXS)}
  if(!cache)cached=0;return {inp,cached,extra,trunc}}
 function cxAnsN(st,t){if(st==='full'){const fit=Math.floor((CXL-CXS-CXU)/CXP);return Math.min(t-1,fit)}if(st==='win'||st==='sum')return Math.min(t-1,CXW);return Math.min(t-1,2)}
+function cxStates(st,T){const prev=T-1,out=[];
+ if(st==='full'){const fit=cxAnsN('full',T);for(let i=1;i<=prev;i++)out.push(i<=prev-fit?'olv':'env')}
+ else if(st==='win'){for(let i=1;i<=prev;i++)out.push(i<=prev-CXW?'olv':'env')}
+ else if(st==='sum'){for(let i=1;i<=prev;i++)out.push(i<=prev-CXW?'res':'env')}
+ else{for(let i=1;i<=prev;i++)out.push(i>prev-2?'env':i===2?'rec':'mem')}
+ out.push('new');return out}
+const CXL2={env:'completo',olv:'olvidado',res:'resumido',mem:'guardado en memoria',rec:'recuperado',new:'turno actual'};
 const CXN={full:'Historial completo',win:'Ventana deslizante',sum:'Resumen acumulado',mem:'Memoria con recuperación'};
 function cxRun(){const T=+$('cxT').value,cache=$('cxC').checked;$('cxTV').textContent=T;
  let base=0;for(let t=1;t<=T;t++)base+=cxTurn('full',t,false).inp;
@@ -1391,7 +1406,7 @@ function cxRun(){const T=+$('cxT').value,cache=$('cxC').checked;$('cxTV').textCo
   const r=cxTurn(st,T,cache),n=cxAnsN(st,T),ext=st==='sum'&&T-1>CXW?' + resumen':st==='mem'&&T>3?' + recuerdos':'';
   const rec=st==='full'?(r.trunc?['No','no']:['Sí','yes']):st==='win'?(T-2<=CXW?['Sí','yes']:['No','no']):st==='sum'?(T-2<=CXW?['Sí','yes']:['Quizás','may']):(T-2<=2?['Sí','yes']:['Si se recupera','yes']);
   return {st,r,n,ext,cost:Math.round(cost/base*100),rec}});
- $('cx4').innerHTML=res.map(({st,r,n,ext,cost,rec})=>`<div class="c4r"><b class="nm">${CXN[st]}</b><div class="c4bar${r.trunc?' tr':''}" role="img" aria-label="${r.inp} tokens"><i class="k" style="width:${r.cached/CXL*100}%"></i><i class="u" style="width:${(r.inp-r.cached)/CXL*100}%"></i></div><span class="n"><small>Tokens</small>${r.inp.toLocaleString('es-CL')}</span><span class="n"><small>Respuestas</small>${n}${ext}</span><span class="n"><small>Costo</small>${cost}</span><span class="${rec[1]}"><small>¿Turno 2?</small>${rec[0]}</span></div>`).join('');
+ $('cx4').innerHTML=res.map(({st,r,n,ext,cost,rec})=>{const S=cxStates(st,T),cnt=k=>S.filter(x=>x===k).length;return `<div class="c4r"><b class="nm">${CXN[st]}</b><div class="c4g"><div class="c4tl" role="img" aria-label="${['env','res','mem','rec','olv'].filter(k=>cnt(k)).map(k=>cnt(k)+' '+CXL2[k]).join(', ')}">${S.map((k,i)=>`<i class="k-${k}" title="Turno ${i+1}: ${CXL2[k]}"></i>`).join('')}</div><div class="c4sum">${['env','res','mem','rec','olv'].filter(k=>cnt(k)).map(k=>`<span class="k-${k}">${cnt(k)} ${CXL2[k]}${cnt(k)>1&&k!=='mem'?'s':''}</span>`).join('')}</div><div class="c4bar${r.trunc?' tr':''}" role="img" aria-label="${r.inp} tokens"><i class="k" style="width:${r.cached/CXL*100}%"></i><i class="u" style="width:${(r.inp-r.cached)/CXL*100}%"></i></div></div><span class="n"><small>Tokens</small>${r.inp.toLocaleString('es-CL')}</span><span class="n"><small>Respuestas</small>${n}${ext}</span><span class="n"><small>Costo</small>${cost}</span><span class="${rec[1]}"><small>¿Turno 2?</small>${rec[0]}</span></div>`}).join('');
  const full=res[0].r,deg=res.filter(x=>x.r.inp>8000).map(x=>CXN[x.st].toLowerCase());
  $('cxMsg').textContent=full.trunc?`En el turno ${T}, el historial completo choca con el límite y pierde los primeros turnos; las demás estrategias se mantienen bajo los 8.000 tokens.`:
   deg.length?`En el turno ${T}, ${deg.join(' y ')} ya supera los 8.000 tokens: más costo y más riesgo de respuestas degradadas.`:
