@@ -453,86 +453,103 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 
 <style>
 #contexto-sesiones{--acc:#5f7f16;--accink:light-dark(#4a6410,#b9d97a);--mist:light-dark(#f4f8ea,#151b0a);--line:light-dark(#dfe8c8,#2f3a1c);background:var(--mist)}
-.qt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:clamp(24px,3vw,36px)}
-.qt .box{border-top:5px solid var(--t)}
-.qt h3{display:flex;align-items:center;gap:10px}.qt .tg{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--t) 16%,transparent);color:color-mix(in srgb,var(--t) 70%,var(--ink))}
-.qt p{color:var(--mute);font-size:15px;margin:8px 0 0}.qt ul{margin:10px 0 0;padding-inline-start:20px;font-size:15px}.qt li{margin:4px 0}
-.qt .rec{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--mist);font-size:15px}
-.tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:clamp(24px,3vw,36px)}
-.tc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
-.tc h4{margin:0;font:700 16px "Space Grotesk",sans-serif}.tc p{margin:0;font-size:14px;color:var(--mute)}
-.tc .wh{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.tc .wh span{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--mist);color:var(--accink)}
+.flows{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:clamp(24px,3vw,36px)}
+.flow{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--t);border-radius:18px;padding:18px}
+.flow h3{font-size:19px}.flow .sub{font-size:14px;color:var(--mute);margin:2px 0 14px}
+.fl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fn{border:2px solid var(--c,var(--line));border-radius:12px;padding:8px 10px;font-size:14px;font-weight:600;background:var(--bg);text-align:center;line-height:1.25}
+.fn small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.fa{color:var(--mute);font-weight:700}
+.fstack{display:grid;gap:4px}
+.loop{margin-top:10px;font-size:13px;color:var(--accink);font-weight:600}
+.flow .best{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--mist);font-size:15px}
+.strips{display:grid;gap:10px;margin-bottom:clamp(24px,3vw,36px)}
+.strip{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,15em);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.strip h4{margin:0;font:700 16px "Space Grotesk",sans-serif}
+.strip .wh{display:flex;gap:6px;margin-top:4px}.strip .wh span{font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--mist);color:var(--accink)}
+.bl{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.bl i{font-style:normal;font-size:12px;font-weight:700;min-width:30px;height:30px;padding:0 8px;border-radius:7px;display:inline-grid;place-items:center;background:var(--acc);color:#fff}
+.bl i.s{background:#4c5563}.bl i.x{background:transparent;color:var(--mute);border:2px dashed var(--line);text-decoration:line-through}
+.bl i.r{background:#c27c0e}.bl i.m{background:#2f6fed}.bl i.k{background:color-mix(in srgb,var(--acc) 35%,transparent);color:var(--ink)}
+.bl i.id{background:var(--bg);color:var(--ink);border:2px solid var(--ink)}
+.bl .ar{font-size:13px;color:var(--mute)}
+.strip p{margin:0;font-size:14px;color:var(--mute)}
+.rmx{display:grid;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.rmx>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.5fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:11px 16px;border-top:1px solid var(--line);font-size:14px;align-items:center}
+.rmx>div:first-child{border-top:0;font-weight:700;background:var(--mist)}
+.rmx .ty{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;justify-self:start;color:#fff;background:var(--t);font-style:normal}
+.rmx .bl i{height:24px;min-width:0;font-size:11px}
 .cxch{display:flex;align-items:flex-end;gap:2px;height:170px;padding:8px 0;border-bottom:1px solid var(--line);margin-top:12px}
 .cxch div{flex:1;display:flex;flex-direction:column-reverse;min-width:0;height:100%}
 .cxch i{display:block;width:100%}.cxch i.u{background:var(--acc)}.cxch i.c{background:color-mix(in srgb,var(--acc) 35%,transparent)}
 .cxch div.tr i.u{background:var(--bad)}
-.cxax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.cxax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px;gap:8px}
 .cxlim{position:relative}.cxlim::before{content:"";position:absolute;inset-inline:0;top:8px;border-top:2px dashed var(--bad);opacity:.6}
-.rm{display:grid;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
-.rm>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.55fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:14px;align-items:start}
-.rm>div:first-child{border-top:0;font-weight:700;background:var(--mist)}
-.rm .ty{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;justify-self:start;color:#fff;background:var(--t)}
-.rm span{color:var(--mute)}.rm b{font-weight:600}
-@media(max-width:1000px){.tech{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.qt,.tech{grid-template-columns:minmax(0,1fr)}.rm>div{grid-template-columns:minmax(0,1fr)}.rm>div:first-child{display:none}.rm>div>span:nth-of-type(2)::before{content:"Nube: ";font-weight:700;color:var(--ink)}.rm>div>span:nth-of-type(3)::before{content:"On-premise: ";font-weight:700;color:var(--ink)}}
+.gov4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gov4 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.gov4 b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+@media(max-width:900px){.flows{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:minmax(0,1fr);gap:8px}.gov4{grid-template-columns:repeat(2,minmax(0,1fr))}.rmx>div{grid-template-columns:minmax(0,1fr) auto}.rmx>div:first-child{display:none}.rmx>div>div{grid-column:1/-1}.rmx>div>div::before{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:3px}.rmx>div>div:nth-of-type(1)::before{content:"Nube"}.rmx>div>div:nth-of-type(2)::before{content:"On-premise"}}
 </style>
 <section class="proj" id="contexto-sesiones"><div class="wrap">
   <div class="ph">
     <div><div class="k">Concepto aplicado en <a href="#call-center">análisis de llamadas</a>, <a href="#rag">RAG</a> y <a href="#automatizacion">automatización</a></div><h2>Mantener contexto de sesiones</h2></div>
-    <div>
-      <p>Un LLM no recuerda nada entre una llamada y la siguiente: cada solicitud debe llevar todo lo que el modelo necesita saber. Mantener contexto es decidir qué se envía en cada turno, dónde se guarda la sesión y cuánto cuesta repetirla. La respuesta cambia según quién hace la consulta: un proceso del sistema o una persona.</p>
-    </div>
+    <div><p>Un LLM no recuerda nada entre llamadas: cada solicitud lleva todo lo que necesita saber. La pregunta es qué enviar en cada turno y dónde guardar la sesión, y la respuesta depende de quién consulta.</p></div>
   </div>
 
-  <div class="qt">
-    <div class="box" style="--t:#4c5563"><h3>Consultas de sistema <span class="tg">procesos automáticos</span></h3>
-      <p>Las genera un proceso: analizar una llamada, clasificar un correo, extraer datos de un documento. Cada solicitud es independiente y usa siempre las mismas instrucciones.</p>
-      <ul><li>No necesitan memoria entre solicitudes: cada caso trae su propio contexto</li><li>El prompt del sistema es largo y se repite idéntico miles de veces</li><li>Lo que se guarda es el resultado, no la conversación</li></ul>
-      <p class="rec"><b>Mejor opción:</b> solicitudes sin estado, con las instrucciones fijas al inicio para aprovechar la caché de prefijo, en la nube o en vLLM y llama.cpp.</p></div>
-    <div class="box" style="--t:#5f7f16"><h3>Consultas de usuario <span class="tg">personas conversando</span></h3>
-      <p>Las hace una persona en un chat: pregunta, repregunta y espera que el asistente recuerde lo que dijo antes, a veces días después.</p>
-      <ul><li>Necesitan historial de la conversación y, a veces, memoria de largo plazo</li><li>El contexto crece en cada turno y hay que acotarlo</li><li>Cada sesión pertenece a un usuario: aislamiento, permisos y retención</li></ul>
-      <p class="rec"><b>Mejor opción:</b> sesión guardada en un almacén propio, con ventana o resumen para acotarla y memoria con recuperación para lo importante.</p></div>
+  <div class="flows">
+    <div class="flow" style="--t:#4c5563"><h3>Consultas de sistema</h3><p class="sub">Un proceso: analizar llamadas, clasificar correos</p>
+      <div class="fl"><div class="fn" style="--c:#4c5563">Proceso<small>batch</small></div><span class="fa">→</span>
+        <div class="fstack"><div class="fn" style="--c:color-mix(in srgb,var(--acc) 45%,transparent)">Instrucciones fijas<small>desde la caché</small></div><div class="fn" style="--c:var(--acc)">Caso nuevo</div></div><span class="fa">→</span>
+        <div class="fn" style="--c:#c2187a">LLM</div><span class="fa">→</span><div class="fn" style="--c:#ea5b25">Resultado<small>se guarda</small></div></div>
+      <p class="loop">Sin memoria: cada caso empieza de cero</p>
+      <p class="best"><b>Mejor opción:</b> sin estado + caché de prefijo</p></div>
+    <div class="flow" style="--t:#5f7f16"><h3>Consultas de usuario</h3><p class="sub">Una persona conversando en un chat</p>
+      <div class="fl"><div class="fn" style="--c:#2f6fed">Persona</div><span class="fa">⇄</span>
+        <div class="fn" style="--c:var(--acc)">Sesión<small>historial + memoria</small></div><span class="fa">→</span>
+        <div class="fn" style="--c:#c2187a">LLM</div></div>
+      <p class="loop">Cada respuesta vuelve a la sesión: el contexto crece turno a turno</p>
+      <p class="best"><b>Mejor opción:</b> sesión propia + ventana o resumen + memoria</p></div>
   </div>
 
-  <div class="lbl" style="font-size:15px;color:var(--ink);margin-top:0">Formas de manejar el contexto</div>
-  <div class="tech">
-    <div class="tc"><h4>Historial completo</h4><p>La aplicación reenvía toda la conversación en cada solicitud. Es lo más simple y no pierde nada, pero crece en cada turno hasta chocar con el límite de contexto.</p><div class="wh"><span>Nube</span><span>On-premise</span></div></div>
-    <div class="tc"><h4>Ventana deslizante</h4><p>Se envían solo los últimos turnos. El costo queda acotado, pero se olvida lo que se dijo al principio.</p><div class="wh"><span>Nube</span><span>On-premise</span></div></div>
-    <div class="tc"><h4>Resumen acumulado</h4><p>Los turnos antiguos se condensan en un resumen. Ahorra tokens a cambio de una llamada extra y de perder detalles. Además, el resumen cambia el texto inicial y anula la caché de prefijo.</p><div class="wh"><span>Nube</span><span>On-premise</span></div></div>
-    <div class="tc"><h4>Memoria con recuperación</h4><p>Los datos importantes se guardan en una base vectorial y se recuperan solo cuando son relevantes, igual que un RAG sobre la propia conversación.</p><div class="wh"><span>Nube</span><span>On-premise</span></div></div>
-    <div class="tc"><h4>Estado en el proveedor</h4><p>La API guarda la conversación y basta con enviar un identificador, como <code>previous_response_id</code> o la Conversations API de OpenAI. Es cómodo, pero los datos quedan en el proveedor y los turnos anteriores se siguen cobrando como entrada.</p><div class="wh"><span>Nube</span></div></div>
-    <div class="tc"><h4>Caché de prefijo</h4><p>No es memoria: reutiliza el cálculo de un inicio de prompt idéntico para cobrar y tardar menos. En la nube: Anthropic, Gemini y OpenAI. On-premise: la caché automática de vLLM y los slots de llama.cpp.</p><div class="wh"><span>Nube</span><span>On-premise</span></div></div>
+  <div class="lbl" style="font-size:15px;color:var(--ink);margin-top:0">Qué se envía al modelo en el turno 6</div>
+  <div class="blg" style="margin:0 0 12px"><span style="--c:#4c5563">Instrucciones</span><span style="--c:var(--acc)">Turnos</span><span style="--c:#c27c0e">Resumen</span><span style="--c:#2f6fed">Recuerdo</span><span style="--c:color-mix(in srgb,var(--acc) 35%,transparent)">Desde la caché</span></div>
+  <div class="strips">
+    <div class="strip"><div><h4>Historial completo</h4><div class="wh"><span>Nube</span><span>On-premise</span></div></div><div class="bl"><i class="s">S</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></div><p>No olvida nada, pero crece sin límite</p></div>
+    <div class="strip"><div><h4>Ventana deslizante</h4><div class="wh"><span>Nube</span><span>On-premise</span></div></div><div class="bl"><i class="s">S</i><i class="x">1</i><i class="x">2</i><i>3</i><i>4</i><i>5</i><i>6</i></div><p>Costo fijo, olvida el inicio</p></div>
+    <div class="strip"><div><h4>Resumen acumulado</h4><div class="wh"><span>Nube</span><span>On-premise</span></div></div><div class="bl"><i class="s">S</i><i class="r">Resumen 1–2</i><i>3</i><i>4</i><i>5</i><i>6</i></div><p>Ahorra tokens, pierde detalles</p></div>
+    <div class="strip"><div><h4>Memoria con recuperación</h4><div class="wh"><span>Nube</span><span>On-premise</span></div></div><div class="bl"><i class="s">S</i><i class="m">Dato del turno 2</i><i>5</i><i>6</i></div><p>Solo lo relevante, desde una base vectorial</p></div>
+    <div class="strip"><div><h4>Estado en el proveedor</h4><div class="wh"><span>Nube</span></div></div><div class="bl"><i class="id">id de la sesión</i><span class="ar">→ el proveedor guarda</span><i class="s">S</i><i>1…5</i><i>6</i></div><p>Cómodo, pero los datos quedan fuera y se cobran igual</p></div>
+    <div class="strip"><div><h4>Caché de prefijo</h4><div class="wh"><span>Nube</span><span>On-premise</span></div></div><div class="bl"><i class="k">S</i><i class="k">1</i><i class="k">2</i><i class="k">3</i><i class="k">4</i><i class="k">5</i><i>6</i></div><p>No es memoria: abarata repetir el mismo inicio</p></div>
   </div>
 
   <div class="box">
     <h3>Simulador: cómo crece el contexto</h3>
-    <p class="note" style="margin:6px 0 0">Una conversación con un prompt de sistema de 1.500 tokens y unos 600 tokens por turno. Elige una estrategia y avanza los turnos.</p>
+    <p class="note" style="margin:6px 0 0">Prompt de sistema de 1.500 tokens y unos 600 tokens por turno.</p>
     <div class="ctl">
       <label class="lab">Estrategia<select id="cxS"><option value="full">Historial completo</option><option value="win">Ventana deslizante (4 turnos)</option><option value="sum">Resumen acumulado</option><option value="mem">Memoria con recuperación</option></select></label>
-      <label class="lab">Turnos de la conversación: <span id="cxTV">20</span><input type="range" id="cxT" min="2" max="40" value="20"></label>
+      <label class="lab">Turnos: <span id="cxTV">20</span><input type="range" id="cxT" min="2" max="40" value="20"></label>
       <label class="chk"><input type="checkbox" id="cxC" checked> Caché de prefijo</label>
     </div>
     <div class="cxlim"><div class="cxch" id="cxCh" role="img"></div></div>
-    <div class="cxax"><span>Turno 1</span><span>Tokens enviados en cada turno (límite de ejemplo: 16.000)</span><span id="cxTL">Turno 20</span></div>
-    <div class="blg" style="margin-top:8px"><span style="--c:var(--acc)">Tokens a precio completo</span><span style="--c:color-mix(in srgb,var(--acc) 35%,transparent)">Tokens desde la caché</span><span style="--c:var(--bad)">Se cortó el inicio por el límite</span></div>
-    <div class="stats"><div><b id="cxTot">–</b><span>tokens enviados en total</span></div><div><b id="cxCost">–</b><span>costo relativo (100 = historial completo sin caché)</span></div><div><b id="cxRec">–</b><span>¿recuerda un dato del turno 2?</span></div></div>
+    <div class="cxax"><span>Turno 1</span><span>Tokens por turno (límite de ejemplo: 16.000)</span><span id="cxTL">Turno 20</span></div>
+    <div class="blg" style="margin-top:8px"><span style="--c:var(--acc)">Precio completo</span><span style="--c:color-mix(in srgb,var(--acc) 35%,transparent)">Desde la caché</span><span style="--c:var(--bad)">Cortado por el límite</span></div>
+    <div class="stats"><div><b id="cxTot">–</b><span>tokens en total</span></div><div><b id="cxCost">–</b><span>costo relativo</span></div><div><b id="cxRec">–</b><span>¿recuerda el turno 2?</span></div></div>
     <p class="fsnote" id="cxMsg"></p>
-    <p class="note">Modelo simplificado. Los tokens desde la caché se cuentan al 10% del precio, como en las lecturas de caché de Anthropic o en el descuento de la caché implícita de Gemini. Cada proveedor tiene sus propias tarifas.</p>
+    <p class="note">Modelo simplificado: la caché se cobra al 10%; 100 es el historial completo sin caché.</p>
   </div>
 
   <div class="lbl" style="margin-top:clamp(28px,3.5vw,44px);font-size:15px;color:var(--ink)">Qué conviene según el caso de uso</div>
-  <div class="rm" id="cxRm"></div>
+  <div class="rmx" id="cxRm"></div>
 
   <div class="lbl" style="margin-top:clamp(28px,3.5vw,44px);font-size:15px;color:var(--ink)">Dónde vive la sesión también es gobernanza</div>
-  <ul class="pat">
-    <li><b>Estado en la nube</b><span>Con el estado en el proveedor, la conversación queda guardada fuera. Hay que revisar su retención y desactivarla cuando el dato es sensible.</span></li>
-    <li><b>Almacén propio</b><span>Guardar las sesiones en una base propia, como Postgres o Redis, permite aplicar permisos por usuario, borrar a pedido y auditar accesos.</span></li>
-    <li><b>Memoria por usuario</b><span>La memoria de largo plazo debe estar separada por usuario y por equipo: nadie debería recuperar recuerdos de otra persona.</span></li>
-    <li><b>Prompt estable al inicio</b><span>Las instrucciones y herramientas fijas van primero y lo variable al final. Así la caché de prefijo funciona en la nube y on-premise.</span></li>
-  </ul>
+  <div class="gov4">
+    <div><b>En la nube</b>Revisar la retención del proveedor</div>
+    <div><b>Almacén propio</b>Permisos, borrado y auditoría</div>
+    <div><b>Memoria por usuario</b>Nadie recupera recuerdos ajenos</div>
+    <div><b>Lo fijo primero</b>Así funciona la caché de prefijo</div>
+  </div>
 </div></section>
+
 
 
 <style>
@@ -1337,12 +1354,13 @@ function cxRun(){const st=$('cxS').value,T=+$('cxT').value,cache=$('cxC').checke
   mem:`Solo viajan los últimos turnos y los recuerdos relevantes recuperados de la base vectorial. Es la opción más barata en conversaciones largas, si la recuperación encuentra lo que importa.`};
  $('cxMsg').textContent=M[st]}
 ['cxS','cxT','cxC'].forEach(id=>$(id).addEventListener('input',cxRun));cxRun();
-const CXR=[['Análisis batch de llamadas','Sistema','#4c5563','Sin estado, con instrucciones fijas y caché de prefijo implícita o explícita','Sin estado en vLLM con caché automática de prefijos; se guardan solo los resultados'],
- ['Clasificación de correos','Sistema','#4c5563','Sin estado; un ejemplo de pocos tokens por solicitud','Sin estado en llama.cpp u Ollama; la caché de llama-server reutiliza las instrucciones'],
- ['Asistente interno con documentos','Usuario','#5f7f16','Ventana deslizante más RAG; estado del proveedor solo si el dato no es sensible','Sesión en una base propia, ventana deslizante y RAG local'],
- ['Chat de atención a clientes','Usuario','#5f7f16','Resumen acumulado con caché del prompt de sistema; retención acotada en el proveedor','Sesiones en Redis o Postgres con permisos por cliente y borrado a pedido'],
- ['Agente de larga duración','Usuario','#5f7f16','Memoria con recuperación más una ventana corta; caché de prefijo de 1 hora si se reanuda seguido','Memoria en una base vectorial local; slots de llama.cpp guardados en disco para retomar sesiones']];
-$('cxRm').innerHTML='<div><span>Caso de uso</span><span>Tipo</span><span>En la nube</span><span>On-premise</span></div>'+CXR.map(([c,t,col,n,o])=>`<div><b>${c}</b><em class="ty" style="--t:${col};font-style:normal">${t}</em><span>${n}</span><span>${o}</span></div>`).join('');
+const BK={none:'<i class="k">S</i><i>caso</i>',win:'<i class="s">S</i><i class="x">…</i><i>4</i><i>5</i><i>6</i>',sum:'<i class="s">S</i><i class="r">Res.</i><i>5</i><i>6</i>',mem:'<i class="s">S</i><i class="m">Dato</i><i>6</i>'};
+const CXR=[['Análisis batch de llamadas','Sistema','#4c5563',['none','Sin estado + caché'],['none','Sin estado + caché de vLLM']],
+ ['Clasificación de correos','Sistema','#4c5563',['none','Sin estado + caché'],['none','Sin estado + caché de llama.cpp']],
+ ['Asistente con documentos','Usuario','#5f7f16',['win','Ventana + RAG'],['win','Ventana + RAG local']],
+ ['Chat con clientes','Usuario','#5f7f16',['sum','Resumen + caché'],['sum','Resumen en Postgres o Redis']],
+ ['Agente de larga duración','Usuario','#5f7f16',['mem','Memoria + ventana corta'],['mem','Memoria local + slots guardados']]];
+$('cxRm').innerHTML='<div><span>Caso de uso</span><span>Tipo</span><span>En la nube</span><span>On-premise</span></div>'+CXR.map(([c,t,col,n,o])=>`<div><b>${c}</b><em class="ty" style="--t:${col}">${t}</em>${[n,o].map(([k,l])=>`<div><div class="bl">${BK[k]}</div><span class="note">${l}</span></div>`).join('')}</div>`).join('');
 
 /* ---------- Modo real: backend en el VPS ---------- */
 const API=(document.querySelector('meta[name="demo-api"]')?.content||'').replace(/\/$/,'');
