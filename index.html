@@ -39,6 +39,9 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 .live{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .pill{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--line);color:var(--mute)}.pill.on{background:var(--acc);color:#fff}
 .warn{color:var(--bad)!important;margin:10px 0 0}
+.rel{margin-top:clamp(22px,3vw,32px)}.relg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.relg a{display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--t);border-radius:14px;padding:14px 16px}
+.relg a b{font-family:"Space Grotesk",sans-serif;font-size:17px}.relg a span{font-size:14px;color:var(--mute)}.relg a:hover{border-color:var(--t)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2.2vw,24px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -57,6 +60,8 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 .grp a{display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:40px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}
 .grp a::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--d);flex:none}
 .grp a:hover{background:var(--mist)}
+.grp a.sub{margin-inline-start:18px;padding-inline-start:12px;font-size:14px;min-height:36px;border-inline-start:2px solid var(--line);border-radius:0 10px 10px 0}
+.grp a.sub::before{width:7px;height:7px}
 .grp a[aria-current=page]{background:color-mix(in srgb,var(--d) 15%,transparent);font-weight:600}
 .sfoot{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;padding-inline:10px;font-weight:600}
 .mbtn{display:none}
@@ -78,7 +83,7 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 <aside class="side">
   <a class="brand" href="#inicio"><span class="nm"><i></i>Andrés Gatica</span><span class="rl">Arquitecto de Soluciones · IA para empresas</span></a>
   <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="grps">Menú</button>
-  <div class="grps" id="grps"><nav class="grp" aria-label="Inicio"><a href="#inicio" style="--d:#00a862">Inicio</a></nav><nav class="grp" aria-label="Proyectos"><h4>Proyectos</h4><a href="#rag" style="--d:#2f6fed">Asistente RAG</a><a href="#automatizacion" style="--d:#ea5b25">Automatización con n8n</a><a href="#routing" style="--d:#c2187a">LLM routing con LiteLLM</a></nav><nav class="grp" aria-label="Conceptos"><h4>Conceptos</h4><a href="#gobernanza" style="--d:#0a8a8f">Gobernanza con gateway</a><a href="#hibrido" style="--d:#c27c0e">On-premise y nube</a><a href="#fs-vs-rag" style="--d:#4c5bd4">Filesystem vs RAG</a></nav><nav class="grp" aria-label="Perfil"><h4>Perfil</h4><a href="#sobre-mi" style="--d:#00a862">Sobre mí</a><a href="#certificaciones" style="--d:#76b900">Certificaciones</a><a href="#contacto" style="--d:#e0a100">Contacto</a></nav><div class="sfoot"><a href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn</a><a href="https://github.com/PizzaConPalta" rel="noopener">GitHub</a></div></div>
+  <div class="grps" id="grps"><nav class="grp" aria-label="Inicio"><a href="#inicio" style="--d:#00a862">Inicio</a></nav><nav class="grp" aria-label="Proyectos y conceptos"><h4>Proyectos y conceptos</h4><a href="#rag" style="--d:#2f6fed">Asistente RAG</a><a href="#fs-vs-rag" style="--d:#4c5bd4" class="sub">Filesystem vs RAG</a><a href="#automatizacion" style="--d:#ea5b25">Automatización con n8n</a><a href="#routing" style="--d:#c2187a">LLM routing con LiteLLM</a><a href="#gobernanza" style="--d:#0a8a8f" class="sub">Gobernanza con gateway</a><a href="#hibrido" style="--d:#c27c0e" class="sub">On-premise y nube</a></nav><nav class="grp" aria-label="Perfil"><h4>Perfil</h4><a href="#certificaciones" style="--d:#76b900">Certificaciones</a><a href="#contacto" style="--d:#e0a100">Contacto</a></nav><div class="sfoot"><a href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn</a><a href="https://github.com/PizzaConPalta" rel="noopener">GitHub</a></div></div>
 </aside>
 <main id="views">
 
@@ -101,17 +106,70 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 #arch a.k:hover rect,#arch a.k:focus rect{stroke:var(--ink)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="inicio"><div class="wrap hero">
+<section id="inicio">
+<style>
+.me .kick{margin:0 0 14px;font-weight:600;color:var(--accink)}
+.cta button{min-height:44px}
+.mecard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,28px);display:grid;gap:18px}
+.mehead{display:flex;gap:16px;align-items:center}
+.av{width:72px;height:72px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 26px "Space Grotesk",sans-serif;flex:none}
+.mehead b{display:block;font:700 19px/1.2 "Space Grotesk",sans-serif}.mehead span{font-size:14px;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.facts div{background:var(--mist);border-radius:14px;padding:12px}
+.facts b{display:block;font:700 26px/1 "Space Grotesk",sans-serif;color:var(--t,var(--ink))}.facts span{font-size:13px;color:var(--mute)}
+.ccerts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ccerts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.ccerts em{font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--t) 18%,transparent);color:color-mix(in srgb,var(--t) 70%,var(--ink))}
+.about2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+.about2 h2,.projh h2{font-size:clamp(26px,3vw,34px)}
+#proyectos-inicio{padding-block:clamp(32px,5vw,56px) clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.projh{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;align-items:end;margin-bottom:20px}.projh p{margin:0;color:var(--mute);max-width:38em}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--t);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pcard .pk{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
+.pcard h3 a{color:var(--ink);text-decoration:none}.pcard h3 a:hover{color:color-mix(in srgb,var(--t) 70%,var(--ink))}
+.pcard p{margin:0;font-size:15px;color:var(--mute)}
+.pcc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pcc span{width:100%;font-size:12px;font-weight:600;color:var(--mute)}
+.pcc a{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;text-decoration:none;background:color-mix(in srgb,var(--t) 15%,transparent);color:color-mix(in srgb,var(--t) 72%,var(--ink))}
+.pgo{margin-top:auto;font-weight:600;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
+.archbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,36px);align-items:center;margin-top:16px}
+.archbox p{color:var(--mute)}
+@media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.about2,.archbox{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap hero me">
   <div>
-    <p style="margin:0 0 14px;font-weight:600;color:var(--accink)">Andrés Gatica Hernández · Arquitecto de Soluciones en TIER1</p>
-    <h1>IA aplicada a empresas: RAG, automatización y LLMOps</h1>
-    <p class="lead">Ingeniero informático enfocado en soluciones de inteligencia artificial para empresas, con consumo privado de modelos on-premise o en la nube. Diseño las piezas que llevan los LLM a producción: asistentes que responden con documentos internos, flujos que automatizan el trabajo repetitivo y un proxy que controla costos, modelos y caídas.</p>
-    <ul class="tags"><li style="--t:#2f6fed">RAG</li><li style="--t:#ea5b25">n8n</li><li style="--t:#c2187a">LiteLLM</li><li style="--t:#0a8a8f">Gobernanza de IA</li><li style="--t:#c27c0e">On-prem y nube</li><li style="--t:#4c5bd4">Filesystem vs RAG</li><li style="--t:#0a9396">Bases vectoriales</li><li style="--t:#e0a100">Agentes</li></ul>
-    <div class="cta"><a class="pri" href="#rag">Probar los simuladores</a><a class="sec" href="#contacto">Contactar</a></div>
-    <p class="note" style="margin-top:22px">Santiago, Chile · Certificado por NVIDIA, Huawei Cloud y Hitachi Vantara</p>
+    <p class="kick">Arquitecto de Soluciones en TIER1 · Santiago, Chile</p>
+    <h1>Andrés Gatica Hernández</h1>
+    <p class="lead">Ingeniero informático enfocado en soluciones de inteligencia artificial para empresas, en especial el consumo privado de modelos, on-premise o en la nube. Diseño las piezas que llevan los LLM a producción: asistentes que responden con documentos internos, automatización de procesos y gateways que controlan costos, datos y modelos.</p>
+    <p class="lead" style="font-size:16px;margin-top:12px">Aprendo día a día sobre los avances tecnológicos que desbloquean nuevos casos de uso para nuestros clientes.</p>
+    <div class="cta"><button class="pri" id="goProj">Ver mis proyectos</button><a class="sec" href="#contacto">Contactar</a><a class="sec" href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn</a></div>
   </div>
-  <div class="box" aria-label="Arquitectura de referencia">
-    <svg id="arch" viewBox="0 0 520 416" role="img" aria-label="Diagrama: los canales entran a n8n, que consulta la base vectorial RAG y llama a los modelos a través del proxy LiteLLM">
+  <aside class="mecard" aria-label="Resumen del perfil">
+    <div class="mehead"><div class="av" aria-hidden="true">AG</div><div><b>Enterprise AI Solutions</b><span>IA generativa, infraestructura para IA, nube y datos</span></div></div>
+    <div class="facts"><div style="--t:#76b900"><b>7</b><span>certificaciones</span></div><div style="--t:#2f6fed"><b>C1</b><span>inglés, Cambridge</span></div><div style="--t:#00a862"><b>2025</b><span>egreso, Duoc UC</span></div></div>
+    <ul class="ccerts">
+      <li style="--t:#76b900"><em>NVIDIA</em>Generative AI LLMs</li>
+      <li style="--t:#76b900"><em>NVIDIA</em>AI Infrastructure and Operations</li>
+      <li style="--t:#e5484d"><em>Huawei</em>HCCDA Tech Essentials y Technical Professional</li>
+      <li style="--t:#0a9396"><em>Hitachi</em>Presales Data Operations</li>
+    </ul>
+    <a href="#certificaciones" style="font-weight:600">Ver las 7 certificaciones y qué aporta cada una</a>
+  </aside>
+</div>
+<div class="wrap about2">
+  <div><h2>Trayectoria</h2><ol class="tl">
+      <li><b>2026 – hoy</b><span><strong>Arquitecto de Soluciones</strong> · TIER1<br><span class="note">Santiago · presencial</span></span></li>
+      <li><b>2025 – 2026</b><span><strong>Ingeniero en Investigación</strong> · TIER1<br><span class="note">Santiago · híbrido</span></span></li>
+      <li><b>2025</b><span><strong>Práctica profesional</strong> · TIER1</span></li>
+      <li><b>2025</b><span><strong>Egreso de Ingeniería Informática</strong> · Duoc UC</span></li>
+    </ol></div>
+  <div><h2>Habilidades</h2><div class="skills" id="skills"></div></div>
+</div>
+<div class="wrap" id="proyectos-inicio">
+  <div class="projh"><h2>Proyectos</h2><p>Tres soluciones que las empresas piden hoy, cada una con un simulador que funciona en el navegador y con los conceptos que aplica.</p></div>
+  <div class="pgrid"><article class="pcard" style="--t:#2f6fed"><span class="pk">Proyecto 1</span><h3><a href="#rag">Asistente RAG sobre documentos internos</a></h3><p>Responde preguntas con los documentos de la empresa, cita sus fuentes y dice cuando no sabe.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#fs-vs-rag" style="--t:#4c5bd4">Filesystem vs RAG</a><a href="#hibrido" style="--t:#c27c0e">On-premise y nube</a></div><a class="pgo" href="#rag">Abrir el simulador</a></article><article class="pcard" style="--t:#ea5b25"><span class="pk">Proyecto 2</span><h3><a href="#automatizacion">Automatización de soporte con n8n</a></h3><p>Clasifica cada correo con un LLM y lo deriva solo: respuesta automática, ticket o lead.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#gobernanza" style="--t:#0a8a8f">Gobernanza con gateway</a></div><a class="pgo" href="#automatizacion">Abrir el simulador</a></article><article class="pcard" style="--t:#c2187a"><span class="pk">Proyecto 3</span><h3><a href="#routing">LLM routing con un proxy LiteLLM</a></h3><p>Un solo endpoint para todos los modelos, con balanceo, reintentos y respaldo entre proveedores.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#gobernanza" style="--t:#0a8a8f">Gobernanza con gateway</a><a href="#hibrido" style="--t:#c27c0e">On-premise y nube</a></div><a class="pgo" href="#routing">Abrir el simulador</a></article></div>
+  <div class="box archbox"><div><h3>Cómo se conectan</h3><p>Los tres proyectos forman una arquitectura: los canales entran a n8n, que consulta el RAG y llama a los modelos a través del proxy LiteLLM. Toca un bloque para abrir su simulador.</p></div><svg id="arch" viewBox="0 0 520 416" role="img" aria-label="Diagrama: los canales entran a n8n, que consulta la base vectorial RAG y llama a los modelos a través del proxy LiteLLM">
       <g id="archE"></g><g id="archD"></g>
       <g class="tn" style="--c:#e0a100"><rect x="140" y="6" width="240" height="60" rx="12"/><text class="t" x="260" y="32" text-anchor="middle">Canales</text><text class="s" x="260" y="52" text-anchor="middle">Correo · Slack · Web</text></g>
       <a href="#automatizacion" class="k" style="--c:#ea5b25"><rect x="140" y="118" width="240" height="60" rx="12"/><text class="t" x="260" y="144" text-anchor="middle">n8n</text><text class="s" x="260" y="164" text-anchor="middle">Orquesta el flujo</text></a>
@@ -121,19 +179,8 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
       <g class="tn" style="--c:#10a37f"><rect x="290" y="350" width="68" height="60" rx="12"/><text class="t" x="324" y="386" text-anchor="middle" style="font-size:16px">GPT</text></g>
       <g class="tn" style="--c:#d97757"><rect x="366" y="350" width="68" height="60" rx="12"/><text class="t" x="400" y="386" text-anchor="middle" style="font-size:16px">Claude</text></g>
       <g class="tn" style="--c:#7a8a99"><rect x="442" y="350" width="68" height="60" rx="12"/><text class="t" x="476" y="386" text-anchor="middle" style="font-size:16px">Llama</text></g>
-    </svg>
-    <p class="note" style="margin:10px 0 0">Arquitectura de referencia. Toca un bloque para ir a su simulador.</p>
-  </div>
+    </svg></div>
 </div>
-<style>
-.explore{padding-block:0 clamp(36px,5vw,64px)}
-.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
-.exc{display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;border-top:4px solid var(--t)}
-.exc span{font-size:12px;font-weight:600;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
-.exc b{font:700 18px/1.2 "Space Grotesk",sans-serif}.exc em{font-style:normal;font-size:14px;color:var(--mute)}
-.exc:hover{border-color:var(--t)}
-</style>
-<div class="wrap explore"><div class="lbl" style="font-size:15px;color:var(--ink);margin-top:0">Explora el portafolio</div><div class="exg"><a class="exc" href="#rag" style="--t:#2f6fed"><span>Proyecto</span><b>Asistente RAG</b><em>Responde con documentos internos y cita fuentes.</em></a><a class="exc" href="#automatizacion" style="--t:#ea5b25"><span>Proyecto</span><b>Automatización con n8n</b><em>Clasifica correos con IA y los deriva solo.</em></a><a class="exc" href="#routing" style="--t:#c2187a"><span>Proyecto</span><b>LLM routing con LiteLLM</b><em>Balanceo, reintentos y caídas entre proveedores.</em></a><a class="exc" href="#gobernanza" style="--t:#0a8a8f"><span>Concepto</span><b>Gobernanza con gateway</b><em>Llaves, presupuestos y guardrails por equipo.</em></a><a class="exc" href="#hibrido" style="--t:#c27c0e"><span>Concepto</span><b>On-premise y nube</b><em>Qué conviene en cada caso y cómo combinarlos.</em></a><a class="exc" href="#fs-vs-rag" style="--t:#4c5bd4"><span>Concepto</span><b>Filesystem vs RAG</b><em>Dos formas de dar contexto a un LLM.</em></a></div></div>
 </section>
 
 <style>
@@ -206,6 +253,90 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
       </div>
     </div>
   </div>
+<div class="rel"><div class="lbl" style="font-size:15px;color:var(--ink)">Conceptos que aplica este proyecto</div><div class="relg"><a href="#fs-vs-rag" style="--t:#4c5bd4"><b>Filesystem vs RAG</b><span>¿Por qué RAG y no un agente que lee archivos? Cuándo conviene cada estrategia.</span></a><a href="#hibrido" style="--t:#c27c0e"><b>On-premise y nube</b><span>Dónde dejar los documentos, los embeddings y el modelo cuando los datos son sensibles.</span></a></div></div>
+</div></section>
+
+<style>
+#fs-vs-rag{--acc:#4c5bd4;--accink:light-dark(#3442b0,#a3adff);--mist:light-dark(#eef0fc,#10132a);--line:light-dark(#d6daf4,#262c55);background:var(--mist)}
+.how2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:clamp(24px,3vw,36px)}
+.how2 .box h3{display:flex;gap:10px;align-items:center}.how2 .box h3 i{width:12px;height:12px;border-radius:50%;background:var(--t)}
+.how2 ol{margin:10px 0 0;padding-inline-start:20px;font-size:15px}.how2 li{margin:4px 0}
+.how2 .pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;font-size:14px}
+.how2 .pc b{display:block;margin-bottom:2px}.how2 .pc ul{margin:0;padding-inline-start:18px;color:var(--mute)}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.lane{border:2px solid var(--t);border-radius:16px;padding:16px;background:color-mix(in srgb,var(--t) 5%,var(--card));display:flex;flex-direction:column;gap:10px}
+.lane h3{font-size:18px;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
+.term{background:#0d1020;color:#d8dcf5;border-radius:12px;padding:12px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;min-height:150px;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .c{color:#9fe0b0}.term .d{color:#8b92b8}
+.rhit{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.rhit .bar{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line)}.rhit .bar i{display:block;height:100%;border-radius:9px;background:var(--t)}
+.rhit em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;color:var(--mute)}
+.fans{border-radius:12px;padding:12px;background:var(--bg);font-size:15px}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff;margin-bottom:6px}
+.st.ok{background:#00a862}.st.warn{background:#c27c0e}.st.bad{background:var(--bad)}
+.mets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mets div{font-size:12px;color:var(--mute)}.mets b{display:block;font:700 19px/1.15 "Space Grotesk",sans-serif;color:var(--ink)}
+.fsq{display:flex;flex-direction:column;gap:8px}
+.fsq button{text-align:start;font-weight:500;height:auto;padding:10px 14px}
+.fsq button[aria-current=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));font-weight:600}
+.fsnote{font-size:14px;color:var(--mute);margin:4px 0 0}
+.fsv{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--acc);color:#fff;font-size:16px}
+.vs{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.vs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:14px;padding:12px 16px;border-top:1px solid var(--line);font-size:15px;align-items:start}
+.vs>div:first-child{border-top:0;font-weight:700;background:var(--mist)}
+.vs .w{font-weight:600}.vs .w::after{content:" · mejor";font-size:12px;color:var(--accink)}
+.vs span{color:var(--mute)}.vs .w{color:var(--ink)}
+@media(max-width:860px){.how2,.lanes{grid-template-columns:minmax(0,1fr)}.vs>div{grid-template-columns:minmax(0,1fr)}.vs>div:first-child{display:none}.vs>div>b{font-size:16px}.vs>div>span:nth-of-type(1)::before{content:"RAG: ";font-weight:700;color:var(--ink)}.vs>div>span:nth-of-type(2)::before{content:"Filesystem: ";font-weight:700;color:var(--ink)}.mets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="proj" id="fs-vs-rag"><div class="wrap">
+  <div class="ph">
+    <div><div class="k">Concepto aplicado en <a href="#rag">Asistente RAG</a></div><h2>Filesystem vs RAG</h2></div>
+    <div>
+      <p>Hay dos formas de darle a un LLM los documentos de la empresa. Con RAG, los documentos se indexan antes como embeddings y en cada pregunta se recuperan los fragmentos más parecidos. Con filesystem, un agente recibe herramientas para listar, buscar y leer archivos, y navega los documentos en el momento, como lo haría una persona.</p>
+    </div>
+  </div>
+
+  <div class="how2">
+    <div class="box" style="--t:#2f6fed"><h3><i></i>RAG</h3>
+      <ol><li>Antes: dividir los documentos en fragmentos, generar embeddings y guardarlos en una base vectorial.</li><li>En cada pregunta: generar el embedding de la pregunta y traer los k fragmentos más cercanos.</li><li>Una sola llamada al LLM con esos fragmentos como contexto.</li></ol>
+      <div class="pc"><div><b>A favor</b><ul><li>Rápido y barato por pregunta</li><li>Entiende sinónimos y paráfrasis</li><li>Escala a millones de documentos</li></ul></div><div><b>En contra</b><ul><li>El índice queda desactualizado</li><li>Corta el texto en fragmentos</li><li>Falla con identificadores exactos y preguntas que abarcan muchos documentos</li></ul></div></div>
+    </div>
+    <div class="box" style="--t:#4c5bd4"><h3><i></i>Filesystem (búsqueda con agente)</h3>
+      <ol><li>Sin preparación: los documentos quedan donde están (disco, repositorio, Drive o SharePoint vía MCP).</li><li>El agente decide qué hacer: listar carpetas, buscar con <code>grep</code> y leer archivos completos.</li><li>Itera hasta tener la respuesta, con varias llamadas al LLM.</li></ol>
+      <div class="pc"><div><b>A favor</b><ul><li>Siempre lee la versión actual</li><li>Preciso con códigos, cláusulas y nombres</li><li>Lee documentos completos y respeta los permisos de archivo</li></ul></div><div><b>En contra</b><ul><li>Más lento y con más tokens</li><li>Depende de las palabras exactas</li><li>Se complica con bases enormes</li></ul></div></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>Simulador: la misma pregunta, dos estrategias</h3>
+    <p class="note" style="margin:6px 0 14px">Base de conocimiento de Nortia, una empresa de ejemplo. Elige una pregunta y el tamaño de la base.</p>
+    <div class="two">
+      <div class="fsq" id="fsQ"></div>
+      <div>
+        <label class="lab">Tamaño de la base de documentos<select id="fsSize"><option value="0">50 documentos</option><option value="1">5.000 documentos</option><option value="2">500.000 documentos</option></select></label>
+        <p class="fsnote" id="fsCtx"></p>
+        <div class="ctl"><button class="pri" id="fsGo">Comparar</button></div>
+      </div>
+    </div>
+    <div class="lanes">
+      <div class="lane" style="--t:#2f6fed"><h3>RAG</h3><div id="fsRag"></div><div class="fans" id="fsRagA">–</div><div class="mets" id="fsRagM"></div></div>
+      <div class="lane" style="--t:#4c5bd4"><h3>Filesystem</h3><div class="term" id="fsTerm"></div><div class="fans" id="fsFsA">–</div><div class="mets" id="fsFsM"></div></div>
+    </div>
+    <div class="fsv" id="fsV">–</div>
+    <p class="note">Documentos, puntajes, tokens y tiempos de ejemplo, estimados para ilustrar el comportamiento de cada estrategia.</p>
+  </div>
+
+  <div class="lbl" style="margin-top:clamp(28px,3.5vw,44px);font-size:15px;color:var(--ink)">Comparación punto por punto</div>
+  <div class="vs" id="fsVs"></div>
+
+  <div class="lbl" style="margin-top:clamp(28px,3.5vw,44px);font-size:15px;color:var(--ink)">Lo mejor de ambos: arquitectura combinada</div>
+  <ul class="pat">
+    <li><b>RAG para preseleccionar, agente para leer</b><span>La búsqueda vectorial trae candidatos y el agente abre los archivos completos para confirmar.</span></li>
+    <li><b>Búsqueda híbrida</b><span>Combinar palabras clave (BM25) con embeddings para no perder códigos ni nombres exactos.</span></li>
+    <li><b>Reindexado por eventos</b><span>Actualizar el índice cuando un archivo cambia, en vez de hacerlo cada cierto tiempo.</span></li>
+    <li><b>Herramientas vía MCP</b><span>Exponer el filesystem, Drive o SharePoint como herramientas del agente, con los permisos del usuario.</span></li>
+    <li><b>Elegir según la pregunta</b><span>Un router manda las preguntas de identificador exacto al agente y las conceptuales a RAG.</span></li>
+  </ul>
 </div></section>
 
 <style>
@@ -261,6 +392,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
       </div>
     </div>
   </div>
+<div class="rel"><div class="lbl" style="font-size:15px;color:var(--ink)">Conceptos que aplica este proyecto</div><div class="relg"><a href="#gobernanza" style="--t:#0a8a8f"><b>Gobernanza con gateway</b><span>Los correos traen datos personales: el flujo llama al LLM con la llave, el presupuesto y los guardrails del equipo de soporte.</span></a></div></div>
 </div></section>
 
 <style>
@@ -311,6 +443,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
       <div class="ans" id="rtOut" style="margin-top:12px">La respuesta mostrará qué modelo atendió la solicitud, su latencia y su costo.</div>
     </div>
   </div>
+<div class="rel"><div class="lbl" style="font-size:15px;color:var(--ink)">Conceptos que aplica este proyecto</div><div class="relg"><a href="#gobernanza" style="--t:#0a8a8f"><b>Gobernanza con gateway</b><span>El mismo proxy aplica llaves por equipo, presupuestos y guardrails.</span></a><a href="#hibrido" style="--t:#c27c0e"><b>On-premise y nube</b><span>El router combina modelos locales y en la nube detrás de una sola API.</span></a></div></div>
 </div></section>
 
 <style>
@@ -355,7 +488,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 </style>
 <section class="proj" id="gobernanza"><div class="wrap">
   <div class="ph">
-    <div><div class="k">Concepto 1</div><h2>Gobernanza de IA con un gateway</h2></div>
+    <div><div class="k">Concepto aplicado en <a href="#routing">LLM routing</a> y <a href="#automatizacion">automatización</a></div><h2>Gobernanza de IA con un gateway</h2></div>
     <div>
       <p>Cuando cada equipo llama directo a OpenAI, Anthropic o Google, nadie sabe cuánto se gasta, qué datos salen de la empresa ni qué modelos se usan. Un gateway como LiteLLM pone un único punto de entrada: cada solicitud pasa por las mismas políticas antes de llegar a un modelo, y queda registrada.</p>
     </div>
@@ -443,7 +576,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 </style>
 <section class="proj" id="hibrido"><div class="wrap">
   <div class="ph">
-    <div><div class="k">Concepto 2</div><h2>On-premise, nube y sistemas híbridos</h2></div>
+    <div><div class="k">Concepto aplicado en <a href="#routing">LLM routing</a> y <a href="#rag">RAG</a></div><h2>On-premise, nube y sistemas híbridos</h2></div>
     <div>
       <p>On-premise significa que los modelos corren en servidores propios, con GPUs en el data center de la empresa. En la nube se consumen modelos y cómputo de un proveedor y se paga por uso. La mayoría de las empresas termina con una mezcla: lo sensible en casa y lo flexible en la nube, unidos por un gateway.</p>
     </div>
@@ -488,106 +621,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
   <p class="note" style="margin-top:16px">Mis certificaciones NVIDIA AI Infrastructure and Operations y Huawei Cloud cubren los dos lados de esta arquitectura.</p>
 </div></section>
 
-<style>
-#fs-vs-rag{--acc:#4c5bd4;--accink:light-dark(#3442b0,#a3adff);--mist:light-dark(#eef0fc,#10132a);--line:light-dark(#d6daf4,#262c55);background:var(--mist)}
-.how2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:clamp(24px,3vw,36px)}
-.how2 .box h3{display:flex;gap:10px;align-items:center}.how2 .box h3 i{width:12px;height:12px;border-radius:50%;background:var(--t)}
-.how2 ol{margin:10px 0 0;padding-inline-start:20px;font-size:15px}.how2 li{margin:4px 0}
-.how2 .pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;font-size:14px}
-.how2 .pc b{display:block;margin-bottom:2px}.how2 .pc ul{margin:0;padding-inline-start:18px;color:var(--mute)}
-.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
-.lane{border:2px solid var(--t);border-radius:16px;padding:16px;background:color-mix(in srgb,var(--t) 5%,var(--card));display:flex;flex-direction:column;gap:10px}
-.lane h3{font-size:18px;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
-.term{background:#0d1020;color:#d8dcf5;border-radius:12px;padding:12px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;min-height:150px;white-space:pre-wrap;overflow-wrap:anywhere}
-.term .c{color:#9fe0b0}.term .d{color:#8b92b8}
-.rhit{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
-.rhit .bar{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line)}.rhit .bar i{display:block;height:100%;border-radius:9px;background:var(--t)}
-.rhit em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;color:var(--mute)}
-.fans{border-radius:12px;padding:12px;background:var(--bg);font-size:15px}
-.st{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff;margin-bottom:6px}
-.st.ok{background:#00a862}.st.warn{background:#c27c0e}.st.bad{background:var(--bad)}
-.mets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.mets div{font-size:12px;color:var(--mute)}.mets b{display:block;font:700 19px/1.15 "Space Grotesk",sans-serif;color:var(--ink)}
-.fsq{display:flex;flex-direction:column;gap:8px}
-.fsq button{text-align:start;font-weight:500;height:auto;padding:10px 14px}
-.fsq button[aria-current=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));font-weight:600}
-.fsnote{font-size:14px;color:var(--mute);margin:4px 0 0}
-.fsv{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--acc);color:#fff;font-size:16px}
-.vs{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
-.vs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:14px;padding:12px 16px;border-top:1px solid var(--line);font-size:15px;align-items:start}
-.vs>div:first-child{border-top:0;font-weight:700;background:var(--mist)}
-.vs .w{font-weight:600}.vs .w::after{content:" · mejor";font-size:12px;color:var(--accink)}
-.vs span{color:var(--mute)}.vs .w{color:var(--ink)}
-@media(max-width:860px){.how2,.lanes{grid-template-columns:minmax(0,1fr)}.vs>div{grid-template-columns:minmax(0,1fr)}.vs>div:first-child{display:none}.vs>div>b{font-size:16px}.vs>div>span:nth-of-type(1)::before{content:"RAG: ";font-weight:700;color:var(--ink)}.vs>div>span:nth-of-type(2)::before{content:"Filesystem: ";font-weight:700;color:var(--ink)}.mets{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="proj" id="fs-vs-rag"><div class="wrap">
-  <div class="ph">
-    <div><div class="k">Concepto 3</div><h2>Filesystem vs RAG</h2></div>
-    <div>
-      <p>Hay dos formas de darle a un LLM los documentos de la empresa. Con RAG, los documentos se indexan antes como embeddings y en cada pregunta se recuperan los fragmentos más parecidos. Con filesystem, un agente recibe herramientas para listar, buscar y leer archivos, y navega los documentos en el momento, como lo haría una persona.</p>
-    </div>
-  </div>
 
-  <div class="how2">
-    <div class="box" style="--t:#2f6fed"><h3><i></i>RAG</h3>
-      <ol><li>Antes: dividir los documentos en fragmentos, generar embeddings y guardarlos en una base vectorial.</li><li>En cada pregunta: generar el embedding de la pregunta y traer los k fragmentos más cercanos.</li><li>Una sola llamada al LLM con esos fragmentos como contexto.</li></ol>
-      <div class="pc"><div><b>A favor</b><ul><li>Rápido y barato por pregunta</li><li>Entiende sinónimos y paráfrasis</li><li>Escala a millones de documentos</li></ul></div><div><b>En contra</b><ul><li>El índice queda desactualizado</li><li>Corta el texto en fragmentos</li><li>Falla con identificadores exactos y preguntas que abarcan muchos documentos</li></ul></div></div>
-    </div>
-    <div class="box" style="--t:#4c5bd4"><h3><i></i>Filesystem (búsqueda con agente)</h3>
-      <ol><li>Sin preparación: los documentos quedan donde están (disco, repositorio, Drive o SharePoint vía MCP).</li><li>El agente decide qué hacer: listar carpetas, buscar con <code>grep</code> y leer archivos completos.</li><li>Itera hasta tener la respuesta, con varias llamadas al LLM.</li></ol>
-      <div class="pc"><div><b>A favor</b><ul><li>Siempre lee la versión actual</li><li>Preciso con códigos, cláusulas y nombres</li><li>Lee documentos completos y respeta los permisos de archivo</li></ul></div><div><b>En contra</b><ul><li>Más lento y con más tokens</li><li>Depende de las palabras exactas</li><li>Se complica con bases enormes</li></ul></div></div>
-    </div>
-  </div>
-
-  <div class="box">
-    <h3>Simulador: la misma pregunta, dos estrategias</h3>
-    <p class="note" style="margin:6px 0 14px">Base de conocimiento de Nortia, una empresa de ejemplo. Elige una pregunta y el tamaño de la base.</p>
-    <div class="two">
-      <div class="fsq" id="fsQ"></div>
-      <div>
-        <label class="lab">Tamaño de la base de documentos<select id="fsSize"><option value="0">50 documentos</option><option value="1">5.000 documentos</option><option value="2">500.000 documentos</option></select></label>
-        <p class="fsnote" id="fsCtx"></p>
-        <div class="ctl"><button class="pri" id="fsGo">Comparar</button></div>
-      </div>
-    </div>
-    <div class="lanes">
-      <div class="lane" style="--t:#2f6fed"><h3>RAG</h3><div id="fsRag"></div><div class="fans" id="fsRagA">–</div><div class="mets" id="fsRagM"></div></div>
-      <div class="lane" style="--t:#4c5bd4"><h3>Filesystem</h3><div class="term" id="fsTerm"></div><div class="fans" id="fsFsA">–</div><div class="mets" id="fsFsM"></div></div>
-    </div>
-    <div class="fsv" id="fsV">–</div>
-    <p class="note">Documentos, puntajes, tokens y tiempos de ejemplo, estimados para ilustrar el comportamiento de cada estrategia.</p>
-  </div>
-
-  <div class="lbl" style="margin-top:clamp(28px,3.5vw,44px);font-size:15px;color:var(--ink)">Comparación punto por punto</div>
-  <div class="vs" id="fsVs"></div>
-
-  <div class="lbl" style="margin-top:clamp(28px,3.5vw,44px);font-size:15px;color:var(--ink)">Lo mejor de ambos: arquitectura combinada</div>
-  <ul class="pat">
-    <li><b>RAG para preseleccionar, agente para leer</b><span>La búsqueda vectorial trae candidatos y el agente abre los archivos completos para confirmar.</span></li>
-    <li><b>Búsqueda híbrida</b><span>Combinar palabras clave (BM25) con embeddings para no perder códigos ni nombres exactos.</span></li>
-    <li><b>Reindexado por eventos</b><span>Actualizar el índice cuando un archivo cambia, en vez de hacerlo cada cierto tiempo.</span></li>
-    <li><b>Herramientas vía MCP</b><span>Exponer el filesystem, Drive o SharePoint como herramientas del agente, con los permisos del usuario.</span></li>
-    <li><b>Elegir según la pregunta</b><span>Un router manda las preguntas de identificador exacto al agente y las conceptuales a RAG.</span></li>
-  </ul>
-</div></section>
-
-<section id="sobre-mi"><div class="wrap about">
-  <div>
-    <h2>Sobre mí</h2>
-    <p>Soy egresado de Ingeniería Informática de Duoc UC y hoy trabajo como arquitecto de soluciones en TIER1. Mi foco son las soluciones con inteligencia artificial, en especial el consumo privado de modelos, on-premise o en la nube.</p>
-    <p>Aprendo día a día sobre los avances tecnológicos que desbloquean nuevos casos de uso para nuestros clientes.</p>
-    <ol class="tl">
-      <li><b>2026 – hoy</b><span><strong>Arquitecto de Soluciones</strong> · TIER1<br><span class="note">Santiago · presencial</span></span></li>
-      <li><b>2025 – 2026</b><span><strong>Ingeniero en Investigación</strong> · TIER1<br><span class="note">Santiago · híbrido</span></span></li>
-      <li><b>2025</b><span><strong>Práctica profesional</strong> · TIER1</span></li>
-      <li><b>2025</b><span><strong>Egreso de Ingeniería Informática</strong> · Duoc UC</span></li>
-    </ol>
-  </div>
-  <div>
-    <h3>Habilidades</h3>
-    <div class="skills" id="skills"></div>
-  </div>
-</div></section>
 
 <style>
 #contacto{padding-block:clamp(48px,7vw,88px)}
@@ -1020,6 +1054,7 @@ function showView(){let id=location.hash.slice(1);if(!ORDER.includes(id))id='ini
   document.body.classList.remove('menu');$('mbtn').setAttribute('aria-expanded','false');window.scrollTo(0,0);
   requestAnimationFrame(()=>{wfDraw();rtDraw()})}
 addEventListener('hashchange',showView);showView();
+$('goProj').onclick=()=>$('proyectos-inicio').scrollIntoView({behavior:reduce?'auto':'smooth'});
 $('mbtn').onclick=()=>{const o=document.body.classList.toggle('menu');$('mbtn').setAttribute('aria-expanded',o);$('mbtn').textContent=o?'Cerrar':'Menú'};
 addEventListener('hashchange',()=>{$('mbtn').textContent='Menú'});
 const ro=new ResizeObserver(()=>{wfDraw();rtDraw()});ro.observe($('wfWrap'));ro.observe(rt);
