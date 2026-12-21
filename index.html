@@ -517,6 +517,15 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .c4ax .sc{position:relative}.c4ax em{position:absolute;top:6px;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:600;color:#c27c0e;white-space:nowrap}.c4ax em:last-child{transform:translateX(-100%);color:var(--bad)}
 @media(max-width:900px){.c4h{display:none}.c4ax{display:none}.c4r{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.c4r .nm,.c4r .c4bar{grid-column:1/-1}.c4r>span{display:grid;font-size:13px}.c4r>span small{font-size:11px;color:var(--mute)}}
 @media(min-width:901px){.c4r>span small{display:none}}
+.ux{border:1px solid var(--line);border-radius:16px;overflow:auto;background:var(--card)}
+.uh,.ur{display:grid;grid-template-columns:minmax(9.5em,1.4fr) repeat(7,minmax(5.6em,1fr)) minmax(10em,1.5fr);min-width:880px;align-items:center}
+.uh{background:var(--mist);font-size:12px;font-weight:700}.uh span{padding:10px 6px;text-align:center}.uh span:first-child,.uh span:last-child{text-align:start;padding-inline:12px}
+.ur{border-top:1px solid var(--line)}.un{padding:10px 12px;display:grid;gap:4px}.un b{font-size:14px}
+.un .ty{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;justify-self:start;color:#fff;background:var(--t);font-style:normal}
+.uc{margin:6px 3px;padding:8px 4px;border-radius:8px;font-size:12px;font-weight:700;text-align:center}
+.uc.r{background:#00a862;color:#fff}.uc.u{background:color-mix(in srgb,#00a862 18%,transparent);color:light-dark(#00703f,#7fe0b0)}
+.uc.n{background:color-mix(in srgb,var(--bad) 14%,transparent);color:light-dark(#b42328,#ff9a9e)}.uc.x{color:var(--mute);border:2px dashed var(--line);font-weight:600}
+.ui{font-size:13px;color:var(--mute);padding:8px 12px}
 .gov4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .gov4 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute)}
 .gov4 b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
@@ -573,7 +582,8 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
   </div>
 
   <div class="lbl" style="margin-top:clamp(28px,3.5vw,44px);font-size:15px;color:var(--ink)">Qué conviene según el caso de uso</div>
-  <div class="rmx" id="cxRm"></div>
+  <div class="blg" style="margin:0 0 10px"><span style="--c:#00a862">Recomendado: la opción principal</span><span style="--c:color-mix(in srgb,#00a862 35%,transparent)">Útil: como complemento</span><span style="--c:var(--bad)">No conviene</span><span style="--c:var(--line)">No aplica: no hay conversación</span></div>
+  <div class="ux" id="cxRm"></div>
 
   <div class="lbl" style="margin-top:clamp(28px,3.5vw,44px);font-size:15px;color:var(--ink)">Dónde vive la sesión también es gobernanza</div>
   <div class="gov4">
@@ -1389,13 +1399,15 @@ function cxRun(){const T=+$('cxT').value,cache=$('cxC').checked;$('cxTV').textCo
 ['cxT','cxC'].forEach(id=>$(id).addEventListener('input',cxRun));cxRun();
 const NOL=[['1K',98.1],['2K',98.0],['4K',95.7],['8K',89.2],['16K',81.6],['32K',69.7]];
 $('degB').innerHTML=NOL.map(([k,v])=>`<div><span>${k}</span><b><i style="width:${v}%;background:${v>=85?'#00a862':v>=75?'#c27c0e':'var(--bad)'}"></i></b><em>${v.toFixed(1).replace('.',',')}%</em></div>`).join('');
-const BK={none:'<i class="k">S</i><i>caso</i>',win:'<i class="s">S</i><i class="x">…</i><i>4</i><i>5</i><i>6</i>',sum:'<i class="s">S</i><i class="r">Res.</i><i>5</i><i>6</i>',mem:'<i class="s">S</i><i class="m">Dato</i><i>6</i>'};
-const CXR=[['Análisis batch de llamadas','Sistema','#4c5563',['none','Sin estado + caché'],['none','Sin estado + caché de vLLM']],
- ['Clasificación de correos','Sistema','#4c5563',['none','Sin estado + caché'],['none','Sin estado + caché de llama.cpp']],
- ['Asistente con documentos','Usuario','#5f7f16',['win','Ventana + RAG'],['win','Ventana + RAG local']],
- ['Chat con clientes','Usuario','#5f7f16',['sum','Resumen + caché'],['sum','Resumen en Postgres o Redis']],
- ['Agente de larga duración','Usuario','#5f7f16',['mem','Memoria + ventana corta'],['mem','Memoria local + slots guardados']]];
-$('cxRm').innerHTML='<div><span>Caso de uso</span><span>Tipo</span><span>En la nube</span><span>On-premise</span></div>'+CXR.map(([c,t,col,n,o])=>`<div><b>${c}</b><em class="ty" style="--t:${col}">${t}</em>${[n,o].map(([k,l])=>`<div><div class="bl">${BK[k]}</div><span class="note">${l}</span></div>`).join('')}</div>`).join('');
+const UV={r:['Recomendado','r'],u:['Útil','u'],n:['No conviene','n'],x:['No aplica','x']};
+const UC=['Sin estado','Historial completo','Ventana','Resumen','Memoria','Estado en el proveedor','Caché de prefijo'];
+const UR=[['Análisis batch de llamadas','Sistema','#4c5563','rxxxxnr','vLLM local o API con caché de prefijo'],
+ ['Clasificación de correos','Sistema','#4c5563','rxxxxnr','llama.cpp u Ollama, o cualquier API'],
+ ['Asistente con documentos','Usuario','#5f7f16','nuruuur','Sesión en una base propia y RAG'],
+ ['Chat con clientes','Usuario','#5f7f16','nnurunr','Postgres o Redis, con permisos por cliente'],
+ ['Agente de larga duración','Usuario','#5f7f16','nnuurur','Base vectorial; en local, slots de llama.cpp guardados']];
+$('cxRm').innerHTML='<div class="uh"><span>Caso de uso</span>'+UC.map(c=>`<span>${c}</span>`).join('')+'<span>Cómo implementarlo</span></div>'+
+ UR.map(([c,t,col,v,im])=>`<div class="ur"><span class="un"><b>${c}</b><em class="ty" style="--t:${col}">Consulta de ${t.toLowerCase()}</em></span>${[...v].map((k,i)=>`<span class="uc ${UV[k][1]}" title="${UC[i]}">${UV[k][0]}</span>`).join('')}<span class="ui">${im}</span></div>`).join('');
 
 /* ---------- Modo real: backend en el VPS ---------- */
 const API=(document.querySelector('meta[name="demo-api"]')?.content||'').replace(/\/$/,'');
