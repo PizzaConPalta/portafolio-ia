@@ -46,20 +46,41 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
-.logo{font:700 19px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:8px}
-.logo i{width:12px;height:12px;border-radius:3px;background:var(--acc)}
-nav{display:flex;gap:2px;overflow-x:auto}
-nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px;font-weight:500;font-size:15px;white-space:nowrap}
-nav a:hover{color:var(--accink)}
-nav a::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:var(--d)}
-nav a:nth-child(1){--d:#2f6fed}nav a:nth-child(2){--d:#ea5b25}nav a:nth-child(3){--d:#c2187a}nav a:nth-child(4){--d:#0a8a8f}nav a:nth-child(5){--d:#c27c0e}nav a:nth-child(6){--d:#4c5bd4}nav a:nth-child(7){--d:#00a862}nav a:nth-child(8){--d:#76b900}nav a:nth-child(9){--d:#e0a100}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-inline-end:1px solid var(--line);background:var(--bg);padding:26px 16px 20px;display:flex;flex-direction:column;gap:22px;z-index:20}
+.brand{text-decoration:none;color:var(--ink);display:grid;gap:4px;padding-inline:10px}
+.brand .nm{font:700 21px/1.1 "Space Grotesk",sans-serif;display:flex;align-items:center;gap:10px}
+.brand .nm i{width:14px;height:14px;border-radius:4px;background:var(--acc);flex:none}
+.brand .rl{font-size:13px;color:var(--mute)}
+.grps{display:flex;flex-direction:column;gap:18px;flex:1}
+.grp h4{font-size:12px;font-weight:600;color:var(--mute);margin:0 0 4px;padding-inline-start:10px}
+.grp a{display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:40px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}
+.grp a::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--d);flex:none}
+.grp a:hover{background:var(--mist)}
+.grp a[aria-current=page]{background:color-mix(in srgb,var(--d) 15%,transparent);font-weight:600}
+.sfoot{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;padding-inline:10px;font-weight:600}
+.mbtn{display:none}
+#views>section{min-height:calc(100vh - 70px)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px);padding-top:20px;border-top:1px solid var(--line)}
+.pn a{display:grid;gap:2px;text-decoration:none;color:var(--ink);font-weight:600;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:min(100%,220px)}
+.pn a span{font-size:12px;font-weight:500;color:var(--mute)}.pn a.nx{text-align:end;margin-inline-start:auto}
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:10px 16px;border-inline-end:0;border-bottom:1px solid var(--line);gap:12px}
+ .brand .rl{display:none}.brand{padding:0}
+ .mbtn{display:inline-flex;align-items:center}
+ .grps{display:none;position:fixed;inset:61px 0 0 0;background:var(--bg);padding:18px 16px 28px;overflow-y:auto}
+ body.menu .grps{display:flex}body.menu{overflow:hidden}
+ .sfoot{margin-top:8px}
+}
 </style>
-<header><div class="wrap">
-  <a class="logo" href="#inicio"><i></i>Andrés Gatica</a>
-  <nav><a href="#rag">RAG</a><a href="#automatizacion">Automatización</a><a href="#routing">LLM routing</a><a href="#gobernanza">Gobernanza</a><a href="#hibrido">On-prem y nube</a><a href="#fs-vs-rag">Filesystem vs RAG</a><a href="#sobre-mi">Sobre mí</a><a href="#certificaciones">Certificaciones</a><a href="#contacto">Contacto</a></nav>
-</div></header>
+<div class="app">
+<aside class="side">
+  <a class="brand" href="#inicio"><span class="nm"><i></i>Andrés Gatica</span><span class="rl">Arquitecto de Soluciones · IA para empresas</span></a>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="grps">Menú</button>
+  <div class="grps" id="grps"><nav class="grp" aria-label="Inicio"><a href="#inicio" style="--d:#00a862">Inicio</a></nav><nav class="grp" aria-label="Proyectos"><h4>Proyectos</h4><a href="#rag" style="--d:#2f6fed">Asistente RAG</a><a href="#automatizacion" style="--d:#ea5b25">Automatización con n8n</a><a href="#routing" style="--d:#c2187a">LLM routing con LiteLLM</a></nav><nav class="grp" aria-label="Conceptos"><h4>Conceptos</h4><a href="#gobernanza" style="--d:#0a8a8f">Gobernanza con gateway</a><a href="#hibrido" style="--d:#c27c0e">On-premise y nube</a><a href="#fs-vs-rag" style="--d:#4c5bd4">Filesystem vs RAG</a></nav><nav class="grp" aria-label="Perfil"><h4>Perfil</h4><a href="#sobre-mi" style="--d:#00a862">Sobre mí</a><a href="#certificaciones" style="--d:#76b900">Certificaciones</a><a href="#contacto" style="--d:#e0a100">Contacto</a></nav><div class="sfoot"><a href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn</a><a href="https://github.com/PizzaConPalta" rel="noopener">GitHub</a></div></div>
+</aside>
+<main id="views">
 
 <style>
 #inicio{background:var(--mist);border-bottom:1px solid var(--line)}
@@ -103,7 +124,17 @@ nav a:nth-child(1){--d:#2f6fed}nav a:nth-child(2){--d:#ea5b25}nav a:nth-child(3)
     </svg>
     <p class="note" style="margin:10px 0 0">Arquitectura de referencia. Toca un bloque para ir a su simulador.</p>
   </div>
-</div></section>
+</div>
+<style>
+.explore{padding-block:0 clamp(36px,5vw,64px)}
+.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.exc{display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;border-top:4px solid var(--t)}
+.exc span{font-size:12px;font-weight:600;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
+.exc b{font:700 18px/1.2 "Space Grotesk",sans-serif}.exc em{font-style:normal;font-size:14px;color:var(--mute)}
+.exc:hover{border-color:var(--t)}
+</style>
+<div class="wrap explore"><div class="lbl" style="font-size:15px;color:var(--ink);margin-top:0">Explora el portafolio</div><div class="exg"><a class="exc" href="#rag" style="--t:#2f6fed"><span>Proyecto</span><b>Asistente RAG</b><em>Responde con documentos internos y cita fuentes.</em></a><a class="exc" href="#automatizacion" style="--t:#ea5b25"><span>Proyecto</span><b>Automatización con n8n</b><em>Clasifica correos con IA y los deriva solo.</em></a><a class="exc" href="#routing" style="--t:#c2187a"><span>Proyecto</span><b>LLM routing con LiteLLM</b><em>Balanceo, reintentos y caídas entre proveedores.</em></a><a class="exc" href="#gobernanza" style="--t:#0a8a8f"><span>Concepto</span><b>Gobernanza con gateway</b><em>Llaves, presupuestos y guardrails por equipo.</em></a><a class="exc" href="#hibrido" style="--t:#c27c0e"><span>Concepto</span><b>On-premise y nube</b><em>Qué conviene en cada caso y cómo combinarlos.</em></a><a class="exc" href="#fs-vs-rag" style="--t:#4c5bd4"><span>Concepto</span><b>Filesystem vs RAG</b><em>Dos formas de dar contexto a un LLM.</em></a></div></div>
+</section>
 
 <style>
 .proj{padding-block:clamp(48px,7vw,88px);border-bottom:1px solid var(--line)}
@@ -599,13 +630,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a href="mailto:andresgatica3@gmail.com">Correo<span>andresgatica3@gmail.com</span></a>
     <a href="https://github.com/PizzaConPalta" rel="noopener">GitHub<span>github.com/PizzaConPalta</span></a>
   </div>
-</div></section>
+</div>
+</section>
 <footer><div class="wrap"><span>© 2026 Andrés Gatica Hernández</span><span>Simuladores hechos en JavaScript puro</span></div></footer>
+</main>
+</div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const cv=(n,el=document.documentElement)=>getComputedStyle(el).getPropertyValue(n).trim();
+const cv=(n,el=document.body)=>{const d=document.createElement('i');d.style.cssText='position:absolute;display:none;color:var('+n+')';el.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
@@ -739,10 +773,10 @@ function route(r){const d=pick(r.tried);if(!d){S.fail++;finish(r,false);return}
       if(fail){const t=now();d.fails=d.fails.filter(x=>t-x<10000);d.fails.push(t);if(d.fails.length>=3){d.cool=t+8000;d.fails=[]}
         r.tried.add(d);if(r.tries<+$('rtRetry').value){r.tries++;r.col='warn';leg(r,P('d',d.i),P('p'),280,()=>route(r))}else{S.fail++;leg(r,P('d',d.i),P('p'),280,()=>finish(r,false))}}
       else{d.ew=d.ew*.8+dur*.2;S.ok++;if(r.tries)S.rec++;S.cost+=d.cost*1500/1e6;leg(r,P('d',d.i),P('p'),280,()=>{S.lat.push(now()-r.start);if(S.lat.length>200)S.lat.shift();finish(r,true)})}})})}
-const rt=$('rt');
+const rt=$('rt');let rtC=null,rtCn=0;
 function rbox(x,X,Y,W,H,f,s){x.beginPath();x.roundRect(X,Y,W,H,10);x.fillStyle=f;x.fill();x.lineWidth=1.5;x.strokeStyle=s;x.stroke()}
 function rtDraw(){const r=rt.getBoundingClientRect(),dp=devicePixelRatio||1,w=r.width,h=r.height;if(rt.width!==Math.round(w*dp)){rt.width=Math.round(w*dp);rt.height=Math.round(h*dp)}
-  const x=rt.getContext('2d');x.setTransform(dp,0,0,dp,0,0);const sec=$('routing'),C={ok:'#00a862',ink:cv('--ink'),acc:cv('--acc',sec),bad:cv('--bad'),warn:cv('--warn'),mute:cv('--mute'),line:cv('--line',sec),card:cv('--card'),bg:cv('--bg')};
+  const x=rt.getContext('2d');x.setTransform(dp,0,0,dp,0,0);if(!rtC||++rtCn%40===0){const sec=$('routing');rtC={ok:'#00a862',ink:cv('--ink'),acc:cv('--acc',sec),bad:cv('--bad'),warn:cv('--warn'),mute:cv('--mute'),line:cv('--line',sec),card:cv('--card'),bg:cv('--bg')}}const C=rtC;
   x.clearRect(0,0,w,h);const fs=Math.max(11,Math.min(15,w/48)),t=now();
   x.strokeStyle=C.line;x.lineWidth=1.5;
   x.lineWidth=2;x.globalAlpha=.4;CY.forEach((y,i)=>{x.strokeStyle=CC[i];x.beginPath();x.moveTo(CX*w,y*h);x.lineTo(PX*w,.5*h);x.stroke()});DY.forEach((y,i)=>{x.strokeStyle=DEP[i].col;x.beginPath();x.moveTo(PX*w,.5*h);x.lineTo(DXp*w,y*h);x.stroke()});x.globalAlpha=1;
@@ -974,6 +1008,20 @@ ragRun();wfDraw();rtDeps();rtCfg();rtDraw();
 let last=now();
 function loop(t){const dt=Math.min(100,t-last);last=t;if(!reduce)archTick(t);rtTick(t,dt);rtDraw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+
+/* ---------- Vistas: una sección a la vez ---------- */
+const VIEWS=[...document.querySelectorAll('#views>section')],ORDER=VIEWS.map(v=>v.id);
+const TITLE=Object.fromEntries([...document.querySelectorAll('.grp a')].map(a=>[a.getAttribute('href').slice(1),a.textContent]));
+VIEWS.forEach((v,i)=>{const w=v.querySelector('.wrap:last-of-type')||v;const pv=ORDER[i-1],nx=ORDER[i+1];if(!pv&&!nx)return;
+  w.insertAdjacentHTML('beforeend',`<nav class="pn" aria-label="Anterior y siguiente">${pv?`<a href="#${pv}"><span>Anterior</span>${TITLE[pv]}</a>`:''}${nx?`<a class="nx" href="#${nx}"><span>Siguiente</span>${TITLE[nx]}</a>`:''}</nav>`)});
+function showView(){let id=location.hash.slice(1);if(!ORDER.includes(id))id='inicio';
+  VIEWS.forEach(v=>v.hidden=v.id!==id);
+  document.querySelectorAll('.grp a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'page':'false'));
+  document.body.classList.remove('menu');$('mbtn').setAttribute('aria-expanded','false');window.scrollTo(0,0);
+  requestAnimationFrame(()=>{wfDraw();rtDraw()})}
+addEventListener('hashchange',showView);showView();
+$('mbtn').onclick=()=>{const o=document.body.classList.toggle('menu');$('mbtn').setAttribute('aria-expanded',o);$('mbtn').textContent=o?'Cerrar':'Menú'};
+addEventListener('hashchange',()=>{$('mbtn').textContent='Menú'});
 const ro=new ResizeObserver(()=>{wfDraw();rtDraw()});ro.observe($('wfWrap'));ro.observe(rt);
 }
 </script>
