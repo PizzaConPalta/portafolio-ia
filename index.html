@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrés Gatica · Portafolio de IA</title>
 <meta name="demo-api" content="">
-<meta name="claude:search" content="Portafolio de IA aplicada a empresas con tres simuladores que corren en el navegador: un asistente RAG que busca en documentos internos y cita fuentes, un flujo de automatización tipo n8n que clasifica correos y crea tickets o leads, y un proxy de routing de LLMs tipo LiteLLM con balanceo, reintentos y caídas simuladas. Diseño blanco y verde con diagramas animados, estilo playground de LLMOps.">
+<meta name="claude:search" content="Portafolio de IA aplicada a empresas con simuladores que corren en el navegador: un asistente RAG que busca en documentos internos y cita fuentes, un flujo de automatización tipo n8n que clasifica correos y crea tickets o leads, y un proxy de routing de LLMs tipo LiteLLM con balanceo, reintentos y caídas simuladas. Diseño blanco y verde con diagramas animados, estilo playground de LLMOps.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,11 +54,11 @@ nav{display:flex;gap:2px;overflow-x:auto}
 nav a{color:var(--ink);text-decoration:none;padding:10px;font-weight:500;font-size:15px;white-space:nowrap}
 nav a:hover{color:var(--accink)}
 nav a::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:var(--d)}
-nav a:nth-child(1){--d:#2f6fed}nav a:nth-child(2){--d:#ea5b25}nav a:nth-child(3){--d:#c2187a}nav a:nth-child(4){--d:#00a862}nav a:nth-child(5){--d:#76b900}nav a:nth-child(6){--d:#e0a100}
+nav a:nth-child(1){--d:#2f6fed}nav a:nth-child(2){--d:#ea5b25}nav a:nth-child(3){--d:#c2187a}nav a:nth-child(4){--d:#0a8a8f}nav a:nth-child(5){--d:#c27c0e}nav a:nth-child(6){--d:#00a862}nav a:nth-child(7){--d:#76b900}nav a:nth-child(8){--d:#e0a100}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#inicio"><i></i>Andrés Gatica</a>
-  <nav><a href="#rag">RAG</a><a href="#automatizacion">Automatización</a><a href="#routing">LLM routing</a><a href="#sobre-mi">Sobre mí</a><a href="#certificaciones">Certificaciones</a><a href="#contacto">Contacto</a></nav>
+  <nav><a href="#rag">RAG</a><a href="#automatizacion">Automatización</a><a href="#routing">LLM routing</a><a href="#gobernanza">Gobernanza</a><a href="#hibrido">On-prem y nube</a><a href="#sobre-mi">Sobre mí</a><a href="#certificaciones">Certificaciones</a><a href="#contacto">Contacto</a></nav>
 </div></header>
 
 <style>
@@ -85,7 +85,7 @@ nav a:nth-child(1){--d:#2f6fed}nav a:nth-child(2){--d:#ea5b25}nav a:nth-child(3)
     <p style="margin:0 0 14px;font-weight:600;color:var(--accink)">Andrés Gatica Hernández · Arquitecto de Soluciones en TIER1</p>
     <h1>IA aplicada a empresas: RAG, automatización y LLMOps</h1>
     <p class="lead">Ingeniero informático enfocado en soluciones de inteligencia artificial para empresas, con consumo privado de modelos on-premise o en la nube. Diseño las piezas que llevan los LLM a producción: asistentes que responden con documentos internos, flujos que automatizan el trabajo repetitivo y un proxy que controla costos, modelos y caídas.</p>
-    <ul class="tags"><li style="--t:#2f6fed">RAG</li><li style="--t:#ea5b25">n8n</li><li style="--t:#c2187a">LiteLLM</li><li style="--t:#0a9396">Bases vectoriales</li><li style="--t:#e0a100">Agentes</li></ul>
+    <ul class="tags"><li style="--t:#2f6fed">RAG</li><li style="--t:#ea5b25">n8n</li><li style="--t:#c2187a">LiteLLM</li><li style="--t:#0a8a8f">Gobernanza de IA</li><li style="--t:#c27c0e">On-prem y nube</li><li style="--t:#0a9396">Bases vectoriales</li><li style="--t:#e0a100">Agentes</li></ul>
     <div class="cta"><a class="pri" href="#rag">Probar los simuladores</a><a class="sec" href="#contacto">Contactar</a></div>
     <p class="note" style="margin-top:22px">Santiago, Chile · Certificado por NVIDIA, Huawei Cloud y Hitachi Vantara</p>
   </div>
@@ -294,6 +294,169 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .tl b{font-family:"Space Grotesk",sans-serif;color:var(--accink)}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+#gobernanza{--acc:#0a8a8f;--accink:light-dark(#06676b,#5fd4d8);--mist:light-dark(#e8f7f7,#0a1f20);--line:light-dark(#cde7e7,#1c3d3e);background:var(--mist)}
+#hibrido{--acc:#c27c0e;--accink:light-dark(#8a5500,#f5b94a);--mist:light-dark(#fdf5e6,#241a08);--line:light-dark(#efdfc0,#45361a);background:var(--mist)}
+.pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:clamp(24px,3vw,36px)}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pillar h3{font-size:17px;display:flex;gap:10px;align-items:center}
+.pillar h3 i{width:12px;height:12px;border-radius:50%;background:var(--t);flex:none}
+.pillar p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.pillar code{font-size:13px;color:var(--ink)}
+.gsteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:16px 0}
+.gs{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);font-size:13px;transition:background .2s,border-color .2s}
+.gs b{display:block;font-size:14px;margin-bottom:4px}.gs span{color:var(--mute)}
+.gs.ok{border-color:#00a862;background:color-mix(in srgb,#00a862 12%,var(--card))}
+.gs.warn{border-color:#e0a100;background:color-mix(in srgb,#e0a100 14%,var(--card))}
+.gs.block{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.gs.skip{opacity:.4}.gs.run{border-color:var(--acc);border-width:2px}
+.verdict{font:700 22px/1.2 "Space Grotesk",sans-serif;margin:4px 0 8px}
+.budg{display:grid;gap:10px}
+.budg div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 9.5em;gap:10px;align-items:center;font-size:14px}
+.budg b{display:block;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.budg i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.budg em{font-style:normal;text-align:end;color:var(--mute);font-variant-numeric:tabular-nums}
+.roll{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;counter-reset:r}
+.roll li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:15px;counter-increment:r}
+.roll li::before{content:counter(r);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:13px;margin-bottom:8px}
+.roll li b{display:block}.roll li span{color:var(--mute);font-size:14px}
+@media(max-width:900px){.gsteps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.gsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="proj" id="gobernanza"><div class="wrap">
+  <div class="ph">
+    <div><div class="k">Concepto 1</div><h2>Gobernanza de IA con un gateway</h2></div>
+    <div>
+      <p>Cuando cada equipo llama directo a OpenAI, Anthropic o Google, nadie sabe cuánto se gasta, qué datos salen de la empresa ni qué modelos se usan. Un gateway como LiteLLM pone un único punto de entrada: cada solicitud pasa por las mismas políticas antes de llegar a un modelo, y queda registrada.</p>
+    </div>
+  </div>
+  <div class="pillars">
+    <div class="pillar" style="--t:#2f6fed"><h3><i></i>Identidad y acceso</h3><p>Una llave virtual por equipo o aplicación, con su lista de modelos permitidos. Nadie usa la clave real del proveedor.</p></div>
+    <div class="pillar" style="--t:#00a862"><h3><i></i>Costos bajo control</h3><p>Presupuesto por llave, equipo o usuario, con reinicio periódico (<code>max_budget</code>, <code>budget_duration</code>) y límites de solicitudes por minuto.</p></div>
+    <div class="pillar" style="--t:#e5484d"><h3><i></i>Protección de datos</h3><p>Guardrails antes de la llamada: enmascarar datos personales con Presidio, ocultar secretos o filtrar contenido.</p></div>
+    <div class="pillar" style="--t:#c27c0e"><h3><i></i>Enrutamiento por política</h3><p>Lo confidencial va a un modelo on-premise y lo público a la nube, con un hook propio o enrutamiento por etiquetas.</p></div>
+    <div class="pillar" style="--t:#c2187a"><h3><i></i>Trazabilidad</h3><p>Gasto registrado por llave, equipo y usuario final, más integración con herramientas de observabilidad para auditar cada llamada.</p></div>
+    <div class="pillar" style="--t:#0a8a8f"><h3><i></i>Continuidad</h3><p>Reintentos, pausa de modelos que fallan y proveedor de respaldo: una caída no detiene a la empresa.</p></div>
+  </div>
+
+  <div class="box">
+    <h3>Simulador de políticas del gateway</h3>
+    <p class="note" style="margin:6px 0 0">Elige un equipo, un modelo y escribe una solicitud. Prueba incluir un RUT o un correo, o pedir un modelo que el equipo no tiene permitido.</p>
+    <div class="ctl">
+      <label class="lab">Equipo<select id="gvTeam"><option value="mkt">Marketing</option><option value="fin">Finanzas</option><option value="per">Personas (RR.HH.)</option><option value="eng">Ingeniería</option></select></label>
+      <label class="lab">Modelo solicitado<select id="gvModel"><option value="gpt-4o-mini">gpt-4o-mini (nube)</option><option value="claude-sonnet">claude-sonnet (nube)</option><option value="llama-local">llama-local (on-premise)</option></select></label>
+    </div>
+    <label class="lab" for="gvText" style="margin-top:12px;font-size:14px">Solicitud</label>
+    <textarea id="gvText" rows="3">Resume el caso del cliente Juan Pérez, RUT 12.345.678-5, correo juan.perez@correo.cl, que reclama por un cobro duplicado.</textarea>
+    <div class="chips" id="gvEx"></div>
+    <div class="ctl"><button class="pri" id="gvGo">Enviar por el gateway</button></div>
+    <div class="gsteps" id="gvSteps"></div>
+    <div class="two">
+      <div>
+        <div class="verdict" id="gvVerdict">–</div>
+        <div class="lbl" style="margin-top:6px">Lo que recibe el modelo</div>
+        <pre id="gvMasked">–</pre>
+        <div class="lbl">Registro de auditoría</div>
+        <pre id="gvLog">–</pre>
+      </div>
+      <div>
+        <div class="lbl" style="margin-top:0">Presupuesto mensual por equipo</div>
+        <div class="budg" id="gvBudg"></div>
+        <details><summary>Cómo se configura en LiteLLM</summary><pre id="gvCfg"></pre></details>
+        <p class="note">Equipos, presupuestos y gastos de ejemplo. Los guardrails por llave o por equipo son de la edición Enterprise de LiteLLM; con <code>default_on</code> se aplican a todo el proxy.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lbl" style="margin-top:clamp(24px,3vw,36px);font-size:15px;color:var(--ink)">Cómo aplicarlo en una empresa</div>
+  <ol class="roll">
+    <li><b>Inventario</b><span>Detectar qué equipos ya usan IA y con qué cuentas: la «IA en la sombra».</span></li>
+    <li><b>Clasificar datos</b><span>Definir qué es público, interno y confidencial, y qué puede salir a la nube.</span></li>
+    <li><b>Gateway único</b><span>Llaves virtuales por equipo y bloquear el acceso directo a los proveedores.</span></li>
+    <li><b>Presupuestos</b><span>Topes y límites por equipo, con alertas antes de llegar al máximo.</span></li>
+    <li><b>Guardrails</b><span>Enmascarar datos personales y secretos, y desviar lo confidencial a on-premise.</span></li>
+    <li><b>Revisión mensual</b><span>Gasto, uso por modelo, incidentes y ajuste de políticas.</span></li>
+  </ol>
+</div></section>
+
+<style>
+.cmp{display:grid;gap:14px}
+.cmp>div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 18px;align-items:center}
+.cmp .bars{display:grid;gap:4px}
+.cmp .bars div{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.cmp .bars b{display:block;height:12px;border-radius:9px;background:var(--line)}
+.cmp .bars i{display:block;height:100%;border-radius:9px}
+.cmp strong{font-size:15px}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.case h3{font-size:17px}.case p{margin:0;font-size:15px;color:var(--mute)}
+.badge{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff;background:var(--t)}
+.case .int{color:var(--ink);font-size:14px;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:0;align-items:stretch}
+.zone{border-radius:18px;padding:18px;border:2px solid var(--t);background:color-mix(in srgb,var(--t) 8%,var(--card))}
+.zone h3{font-size:18px;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
+.zone ul{margin:10px 0 0;padding-inline-start:18px;font-size:14px}.zone li{margin:4px 0}
+.bridge{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:14px;position:relative}
+.bridge::before{content:"";position:absolute;inset-inline:0;top:50%;border-top:3px dashed var(--acc)}
+.bridge .gw{position:relative;background:var(--acc);color:#fff;border-radius:14px;padding:12px 14px;text-align:center;font-weight:700;font-family:"Space Grotesk",sans-serif}
+.bridge .gw span{display:block;font:500 13px Inter,sans-serif;opacity:.9}
+.bridge small{position:relative;background:var(--mist);padding:2px 8px;border-radius:8px;font-size:12px;color:var(--mute);text-align:center}
+.pat{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.pat li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:15px}
+.pat b{display:block;margin-bottom:4px}.pat span{color:var(--mute);font-size:14px}
+.hyout{display:grid;gap:10px;margin-top:8px}
+.hyout .row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.hyout .row b{display:block;height:14px;border-radius:9px;background:var(--line);overflow:hidden}.hyout .row i{display:block;height:100%;transition:width .3s}
+.hyout .row em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:4px 18px}
+@media(max-width:860px){.arch{grid-template-columns:minmax(0,1fr)}.bridge::before{inset-inline:auto;left:50%;top:0;bottom:0;border-top:0;border-left:3px dashed var(--acc)}.cmp>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="proj" id="hibrido"><div class="wrap">
+  <div class="ph">
+    <div><div class="k">Concepto 2</div><h2>On-premise, nube y sistemas híbridos</h2></div>
+    <div>
+      <p>On-premise significa que los modelos corren en servidores propios, con GPUs en el data center de la empresa. En la nube se consumen modelos y cómputo de un proveedor y se paga por uso. La mayoría de las empresas termina con una mezcla: lo sensible en casa y lo flexible en la nube, unidos por un gateway.</p>
+    </div>
+  </div>
+
+  <div class="two" style="margin-bottom:clamp(24px,3vw,36px)">
+    <div class="box">
+      <h3>Comparación</h3>
+      <p class="note" style="margin:6px 0 14px">Evaluación cualitativa de 1 a 5: más largo es mejor en ese aspecto.</p>
+      <div class="cmp" id="hyCmp"></div>
+    </div>
+    <div class="box">
+      <h3>¿Qué conviene en tu caso?</h3>
+      <p class="note" style="margin:6px 0 10px">Mueve los factores o elige un ejemplo.</p>
+      <div class="chips" id="hyPre" style="margin:0 0 10px"></div>
+      <div class="sl" id="hySl"></div>
+      <div class="verdict" id="hyV" style="margin-top:14px">–</div>
+      <div class="hyout" id="hyOut"></div>
+      <ul id="hyWhy" style="margin:12px 0 0;padding-inline-start:20px;font-size:15px"></ul>
+      <p id="hyArch" style="margin:10px 0 0;font-size:15px"></p>
+    </div>
+  </div>
+
+  <div class="lbl" style="font-size:15px;color:var(--ink)">Casos de uso</div>
+  <div class="cases" id="hyCases"></div>
+
+  <div class="lbl" style="margin-top:clamp(28px,3.5vw,44px);font-size:15px;color:var(--ink)">Cómo se integra un sistema mixto</div>
+  <div class="arch">
+    <div class="zone" style="--t:#4c5563"><h3>On-premise</h3><ul><li>Servidores con GPUs NVIDIA</li><li>Modelos abiertos servidos con vLLM u Ollama</li><li>Datos sensibles y base vectorial</li><li>Directorio de usuarios y SSO</li></ul></div>
+    <div class="bridge"><div class="gw">Gateway LiteLLM<span>una API para todo</span></div><small>VPN o enlace privado</small></div>
+    <div class="zone" style="--t:#2f6fed"><h3>Nube</h3><ul><li>Modelos de frontera por API</li><li>Cómputo elástico para picos</li><li>Almacenamiento y servicios gestionados</li><li>Huawei Cloud, AWS, Azure o GCP</li></ul></div>
+  </div>
+  <ul class="pat">
+    <li><b>Enrutamiento por clasificación</b><span>El gateway decide el destino según el tipo de dato: confidencial a on-premise, el resto a la nube.</span></li>
+    <li><b>RAG con los datos en casa</b><span>Documentos, embeddings y base vectorial on-premise. Solo los fragmentos permitidos viajan al modelo en la nube.</span></li>
+    <li><b>Desborde a la nube</b><span>La carga base corre en las GPUs propias. Cuando hay un pico, el excedente se envía a la nube.</span></li>
+    <li><b>Identidad unificada</b><span>Mismo SSO y llaves por equipo en ambos lados: los permisos no dependen de dónde corre el modelo.</span></li>
+    <li><b>Conectividad privada</b><span>VPN o interconexión dedicada entre el data center y la nube, sin exponer servicios a internet.</span></li>
+    <li><b>Misma plataforma en ambos lados</b><span>Contenedores y Kubernetes para mover una carga de on-premise a la nube sin reescribirla.</span></li>
+    <li><b>Observabilidad central</b><span>Costos, latencia y registros de los dos mundos en un solo panel.</span></li>
+  </ul>
+  <p class="note" style="margin-top:16px">Mis certificaciones NVIDIA AI Infrastructure and Operations y Huawei Cloud cubren los dos lados de esta arquitectura.</p>
+</div></section>
+
 <section id="sobre-mi"><div class="wrap about">
   <div>
     <h2>Sobre mí</h2>
@@ -524,6 +687,97 @@ $('rtStrat').onchange=()=>{DEP.forEach(d=>d.count=0);rtCfg()};
 $('rtRate').oninput=()=>{$('rtRateV').textContent=$('rtRate').value};
 $('rtRetry').oninput=()=>{$('rtRetryV').textContent=$('rtRetry').value;rtCfg()};
 $('rtCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('rtCfg').textContent);$('rtCopy').textContent='Copiado'}catch(e){$('rtCopy').textContent='No se pudo copiar'}setTimeout(()=>$('rtCopy').textContent='Copiar',1600)};
+
+/* ---------- Gobernanza ---------- */
+const TEAMS={mkt:{n:'Marketing',id:'marketing',models:['gpt-4o-mini','claude-sonnet'],max:50,spent:49.995,rpm:60,piiLocal:false,local:false},
+ fin:{n:'Finanzas',id:'finanzas',models:['llama-local','claude-sonnet'],max:200,spent:82.4,rpm:60,piiLocal:true,local:false},
+ per:{n:'Personas',id:'personas',models:['llama-local'],max:80,spent:21.7,rpm:30,piiLocal:true,local:true},
+ eng:{n:'Ingeniería',id:'ingenieria',models:['gpt-4o-mini','claude-sonnet','llama-local'],max:300,spent:141.2,rpm:120,piiLocal:true,local:false}};
+const PRICE={'gpt-4o-mini':0.6,'claude-sonnet':9,'llama-local':0};
+const PII=[['EMAIL',/[\w.+-]+@[\w-]+\.[\w.]+/g],['RUT',/\b\d{1,2}\.?\d{3}\.?\d{3}-[\dkK]\b/g],['TARJETA',/\b(?:\d[ -]?){15}\d\b/g],['TELEFONO',/(?:\+?56\s?)?\b9\s?\d{4}\s?\d{4}\b/g],['SECRETO',/\bsk-[A-Za-z0-9_-]{16,}/g]];
+const GSTEP=['Autenticación','Modelo permitido','Guardrail de datos','Enrutamiento','Presupuesto','Auditoría'];
+const fmt=n=>n.toLocaleString('es-CL',{minimumFractionDigits:2,maximumFractionDigits:3});
+function gvBudg(){$('gvBudg').innerHTML=Object.values(TEAMS).map(t=>`<div><span>${t.n}</span><b><i style="width:${Math.min(100,t.spent/t.max*100)}%;${t.spent/t.max>.95?'background:var(--bad)':''}"></i></b><em>${fmt(t.spent)} / ${t.max} USD</em></div>`).join('')}
+function gvCfg(){const t=TEAMS[$('gvTeam').value];
+ $('gvCfg').textContent=`# config.yaml: guardrails para todo el proxy
+guardrails:
+  - guardrail_name: "pii-enmascarar"
+    litellm_params:
+      guardrail: presidio
+      mode: "pre_call"
+      default_on: true
+  - guardrail_name: "ocultar-secretos"
+    litellm_params:
+      guardrail: hide-secrets
+      mode: "pre_call"
+      default_on: true
+
+# Llave virtual del equipo ${t.n}
+curl -X POST http://litellm:4000/key/generate \\
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '${JSON.stringify({team_id:t.id,models:t.models,max_budget:t.max,budget_duration:'30d',rpm_limit:t.rpm,metadata:{datos:t.piiLocal?'confidencial':'publico'}})}'`}
+function gvDraw(st){$('gvSteps').innerHTML=GSTEP.map((n,i)=>{const s=st[i]||{c:'',m:'Pendiente'};return `<div class="gs ${s.c}"><b>${i+1}. ${n}</b><span>${esc(s.m)}</span></div>`}).join('')}
+let gvBusy=false;
+async function gvRun(){if(gvBusy)return;gvBusy=true;const t=TEAMS[$('gvTeam').value],model=$('gvModel').value,text=$('gvText').value.trim()||'(vacío)';
+ const st=[],steps=[];let decision='permitida',dest=model,masked=text,found=[];
+ const push=async(c,m)=>{st.push({c:'run',m:'Evaluando…'});gvDraw(st);await wait(330);st[st.length-1]={c,m};gvDraw(st)};
+ const key='sk-…'+t.id.slice(0,4);
+ await push('ok',`Llave virtual ${key} válida, equipo ${t.n}`);
+ if(!t.models.includes(model)){await push('block',`${model} no está permitido. Puede usar: ${t.models.join(', ')}`);decision='bloqueada: modelo no permitido';dest=null}
+ else{await push('ok',`${model} está en la lista del equipo`);
+  for(const [lab,re] of PII){const m=masked.match(re);if(m){found.push(`${m.length} ${lab}`);masked=masked.replace(re,`<${lab}>`)}}
+  await push(found.length?'warn':'ok',found.length?`Presidio enmascaró: ${found.join(', ')}`:'Sin datos personales ni secretos');
+  let why='destino solicitado';
+  if(t.local){dest='llama-local';why='política del equipo: todo queda on-premise'}
+  else if(found.length&&t.piiLocal&&model!=='llama-local'){dest='llama-local';why='datos confidenciales: se desvía a on-premise'}
+  await push(dest!==model?'warn':'ok',`${dest} (${dest==='llama-local'?'on-premise':'nube'}): ${why}`);
+  const tokens=Math.round(text.length/4)+600,cost=tokens*PRICE[dest]/1e6;
+  if(t.spent+cost>t.max){await push('block',`Gastado ${fmt(t.spent)} de ${t.max} USD; esta llamada (~${cost.toFixed(4)} USD) lo supera`);decision='bloqueada: presupuesto agotado';dest=null}
+  else{await push('ok',`~${cost.toFixed(4)} USD. Quedan ${fmt(t.max-t.spent-cost)} USD`);t.spent+=cost;gvBudg()}
+  steps.cost=cost;steps.tokens=tokens}
+ while(st.length<5)st.push({c:'skip',m:'No se ejecutó'});
+ await push('ok','Solicitud registrada con su decisión');
+ $('gvVerdict').textContent=dest?`Permitida → ${dest}${dest!==model?' (desviada)':''}`:`Bloqueada por el gateway`;
+ $('gvVerdict').style.color=dest?'':'var(--bad)';
+ $('gvMasked').textContent=dest?masked:'Nada: la solicitud no salió del gateway.';
+ $('gvLog').textContent=JSON.stringify({fecha:new Date().toLocaleString('es-CL'),equipo:t.id,llave:key,modelo_solicitado:model,modelo_usado:dest,datos_enmascarados:found,costo_usd:steps.cost!=null&&dest?+steps.cost.toFixed(5):0,decision},null,2);
+ gvBusy=false}
+const GVX=[['Con datos personales','Resume el caso del cliente Juan Pérez, RUT 12.345.678-5, correo juan.perez@correo.cl, que reclama por un cobro duplicado.'],['Sin datos sensibles','Escribe tres ideas de títulos para una campaña de verano de la tienda.'],['Con una clave filtrada','Revisa por qué falla este código: client = OpenAI(api_key="sk-proj-AbCdEf1234567890XyZ")']];
+$('gvEx').innerHTML=GVX.map(([l],i)=>`<button data-i="${i}">${l}</button>`).join('');
+$('gvEx').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('gvText').value=GVX[b.dataset.i][1];gvRun()};
+$('gvGo').onclick=gvRun;$('gvTeam').onchange=gvCfg;
+gvBudg();gvCfg();gvDraw([]);
+
+/* ---------- On-premise vs nube ---------- */
+const CMP=[['Control y residencia de los datos',5,3,'Los datos nunca salen del data center propio.'],['Inversión inicial baja',1,5,'On-premise exige comprar GPUs y servidores por adelantado.'],['Costo con uso alto y constante',4,2,'Con carga estable, el hardware propio se amortiza; en la nube se paga cada llamada.'],['Escalar ante picos',2,5,'La nube agrega capacidad en minutos; on-premise está limitado a lo comprado.'],['Acceso a modelos de frontera',2,5,'Los modelos más capaces suelen estar disponibles solo por API.'],['Latencia y operación sin internet',5,3,'En sitio no hay viaje a otra región ni dependencia del enlace.'],['Operación y mantenimiento simples',2,4,'On-premise requiere un equipo que opere hardware, drivers y modelos.'],['Velocidad para empezar',2,5,'En la nube se empieza con una clave de API; on-premise toma semanas o meses.']];
+$('hyCmp').innerHTML=CMP.map(([n,o,c,d])=>`<div><div><strong>${n}</strong><div class="note">${d}</div></div><div class="bars"><div>On-premise<b><i style="width:${o*20}%;background:#4c5563"></i></b></div><div>Nube<b><i style="width:${c*20}%;background:#2f6fed"></i></b></div></div></div>`).join('');
+const HF=[['hySens','Sensibilidad de los datos'],['hyVol','Volumen de uso estable'],['hyFront','Necesidad de modelos de frontera'],['hyPeak','Picos de demanda'],['hyLat','Latencia u operación sin internet'],['hyOps','Equipo para operar infraestructura'],['hyCapex','Presupuesto para invertir en hardware']];
+$('hySl').innerHTML=HF.map(([id,l])=>`<label class="lab">${l}: <span id="${id}V">3</span><input type="range" id="${id}" min="1" max="5" value="3"></label>`).join('');
+const HP={Banco:[5,4,3,2,3,4,4],Startup:[2,2,5,4,2,1,1],'Retail con picos':[4,3,3,5,2,3,3],Manufactura:[4,4,2,2,5,3,4]};
+$('hyPre').innerHTML=Object.keys(HP).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+$('hyPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;HP[b.dataset.k].forEach((v,i)=>$(HF[i][0]).value=v);hyRun()};
+function hyRun(){const v=Object.fromEntries(HF.map(([id])=>[id,+$(id).value]));HF.forEach(([id])=>$(id+'V').textContent=v[id]);
+ const {hySens:s,hyVol:vol,hyFront:f,hyPeak:p,hyLat:l,hyOps:o,hyCapex:c}=v;
+ const OP=[[s*3,'Los datos sensibles se quedan en casa'],[vol*2,'Con uso estable, las GPUs propias se amortizan'],[l*2,'Latencia baja y operación aunque se corte internet'],[o*1.5,'Tienes equipo para operar la infraestructura'],[c*1.5,'Hay presupuesto para invertir en hardware']];
+ const CL=[[f*3,'Acceso a los modelos más capaces por API'],[p*2,'La nube absorbe los picos sin comprar hardware'],[(6-o)*1.5,'Sin un equipo de infraestructura, conviene un servicio gestionado'],[(6-c)*1.5,'Se paga por uso, sin inversión inicial'],[(6-vol)*1,'Con poco volumen, pagar por llamada es más barato'],[(6-s)*1,'Los datos admiten salir a un proveedor']];
+ const op=Math.round(OP.reduce((a,x)=>a+x[0],0)/50*100),cl=Math.round(CL.reduce((a,x)=>a+x[0],0)/50*100);
+ let verd=op>cl?'On-premise':'Nube';if((s>=4&&(f>=4||p>=4))||Math.abs(op-cl)<=10)verd='Híbrido';
+ $('hyV').textContent='Recomendación: '+verd;
+ $('hyOut').innerHTML=[['On-premise',op,'#4c5563'],['Nube',cl,'#2f6fed']].map(([n,x,col])=>`<div class="row"><span>${n}</span><b><i style="width:${x}%;background:${col}"></i></b><em>${x}%</em></div>`).join('');
+ const top=a=>a.slice().sort((x,y)=>y[0]-x[0]).slice(0,2).map(x=>x[1]);
+ const why=verd==='On-premise'?top(OP):verd==='Nube'?top(CL):[...top(OP).slice(0,1),...top(CL).slice(0,1),'Las dos opciones pesan parecido: conviene combinarlas'];
+ $('hyWhy').innerHTML=why.map(w=>`<li>${w}</li>`).join('');
+ $('hyArch').innerHTML='<b>Arquitectura sugerida:</b> '+(verd==='On-premise'?'modelos abiertos en GPUs propias servidos con vLLM, base vectorial local y LiteLLM como gateway interno, con un proveedor en la nube solo como respaldo para datos no sensibles.':verd==='Nube'?'modelos por API detrás de LiteLLM, con llaves por equipo, presupuestos y guardrails. Empezar rápido y revisar los costos cada mes.':'datos, embeddings y modelo para lo confidencial on-premise; modelos de frontera en la nube para el resto. LiteLLM enruta según la clasificación del dato y desborda a la nube en los picos.')}
+HF.forEach(([id])=>$(id).addEventListener('input',hyRun));hyRun();
+const CASES=[['Asistente con datos de clientes en banca o salud','On-premise o híbrido','#4c5563','La regulación y el riesgo reputacional exigen que los datos personales no salgan.','Modelo y base vectorial en casa; la nube solo para tareas sin datos personales, pasando por el gateway.'],
+ ['Chatbot público de marketing','Nube','#2f6fed','Información pública, tráfico variable y necesidad de buena redacción.','Modelo por API detrás de LiteLLM con presupuesto propio y filtro de contenido.'],
+ ['RAG sobre documentos internos','Híbrido','#c27c0e','Los documentos son internos, pero se quiere la calidad de un modelo de frontera.','Embeddings y base vectorial on-premise; solo los fragmentos autorizados viajan al LLM en la nube.'],
+ ['Visión o control en planta','On-premise o borde','#4c5563','Se necesitan milisegundos de respuesta y seguir operando aunque caiga internet.','Inferencia en el borde; la nube recibe métricas para análisis y reentrenamiento.'],
+ ['Prototipos y pilotos','Nube','#2f6fed','Validar el caso de uso antes de invertir en hardware.','Empezar por API y, si el volumen lo justifica, migrar a on-premise detrás del mismo gateway.'],
+ ['Procesamiento masivo y constante','On-premise','#4c5563','Clasificar o resumir millones de documentos al mes con carga estable.','GPUs propias amortizadas; la nube como desborde cuando la cola crece.'],
+ ['Campañas con picos estacionales','Híbrido','#c27c0e','Capacidad base todo el año y picos fuertes en fechas puntuales.','La carga base corre on-premise y el gateway desborda a la nube durante el pico.']];
+$('hyCases').innerHTML=CASES.map(([t,b,c,w,i])=>`<article class="case"><span class="badge" style="--t:${c}">${b}</span><h3>${t}</h3><p>${w}</p><p class="int"><b>Integración:</b> ${i}</p></article>`).join('');
 
 /* ---------- Modo real: backend en el VPS ---------- */
 const API=(document.querySelector('meta[name="demo-api"]')?.content||'').replace(/\/$/,'');
