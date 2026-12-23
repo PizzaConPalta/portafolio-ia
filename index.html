@@ -5,36 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrés Gatica · Portafolio de IA</title>
 <meta name="demo-api" content="https://api.143-95-2-67.sslip.io">
-<meta name="claude:search" content="Portafolio de IA aplicada a empresas con simuladores que corren en el navegador: un asistente RAG que busca en documentos internos y cita fuentes, un flujo de automatización tipo n8n que clasifica correos y crea tickets o leads, y un proxy de routing de LLMs tipo LiteLLM con balanceo, reintentos y caídas simuladas. Diseño blanco y verde con diagramas animados, estilo playground de LLMOps.">
+<meta name="claude:search" content="Portafolio de IA aplicada a empresas con simuladores que corren en el navegador: un asistente RAG que busca en documentos internos y cita fuentes, un flujo de automatización tipo n8n que clasifica correos y crea tickets o leads, y un proxy de routing de LLMs tipo LiteLLM con balanceo, reintentos y caídas simuladas. La portada es un plano de metro: cada proyecto es una línea de color y los conceptos compartidos son estaciones de combinación.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e6f4ec);--mute:light-dark(#4b5651,#9db3a7);--mist:light-dark(#eafaf2,#0d2219);--line:light-dark(#d3e3da,#1e3a2c);--acc:#00a862;--accink:light-dark(#007a47,#3ddc97);--bad:#e5484d;--warn:#e08a00;--card:light-dark(#fff,#0a1a12)}
+/* Overpass junta el punto medio con la palabra siguiente: ese signo sale de una fuente del sistema */
+@font-face{font-family:Punto;src:local("Arial"),local("Roboto"),local("Liberation Sans"),local("DejaVu Sans");unicode-range:U+B7}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121317);--ink:light-dark(#15161a,#f1f1ee);--mute:light-dark(#53565f,#a9adb8);--mist:light-dark(#f1f1ee,#1b1d23);--line:light-dark(#d8d8d3,#33363f);--acc:#0a5cff;--accink:light-dark(#0048d6,#8db2ff);--bad:#d81e18;--warn:#b86200;--card:light-dark(#fff,#181a1f);
+ --l-sigs:#d81e18;--l-call:#00804a;--l-rag:#0a5cff;--l-n8n:#ffb400;--l-rt:#c2187a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Punto,Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Overpass,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px;line-height:1.2}
-a{color:var(--accink)}html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--accink)}html{scroll-padding-top:60px;scroll-behavior:smooth}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 button,select,input,textarea{font:inherit;font-size:16px}
-button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+button{min-height:44px;padding:0 16px;border-radius:5px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
 button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 button[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-select,input[type=text],textarea{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;width:100%}
+select,input[type=text],textarea{min-height:44px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;width:100%}
 input[type=range],input[type=checkbox]{accent-color:var(--acc)}input[type=range]{width:100%;min-height:32px}
-pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--mist);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--mist);border-radius:5px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}
 .lab{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;gap:4px;font-size:14px;color:var(--mute);flex:1 1 160px}.lab>input,.lab>select,.lab>textarea{flex:1 1 100%}
 .stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px}
-.stats b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
+.stats b{display:block;font:700 26px/1.1 Overpass,sans-serif;color:var(--ink)}
 .stats span{font-size:13px;color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
 .tags li{font-size:13px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--t,var(--acc)) 15%,transparent);color:color-mix(in srgb,var(--t,var(--acc)) 72%,var(--ink));font-weight:600}
-#rag{--acc:#2f6fed;--accink:light-dark(#1d4fc4,#8fb0ff);--mist:light-dark(#edf3ff,#0c1630);--line:light-dark(#d3def6,#22335a);background:var(--mist)}
-#automatizacion{--acc:#ea5b25;--accink:light-dark(#b23d10,#ffa37d);--mist:light-dark(#fff2eb,#26130a);--line:light-dark(#f1d5c6,#4a2a1c);background:var(--mist)}
-#routing{--acc:#c2187a;--accink:light-dark(#9c1162,#ff8cc8);--mist:light-dark(#fdeef6,#260c1b);--line:light-dark(#efd0e1,#4a1f36);background:var(--mist)}
+#rag{--acc:#0a5cff;--accink:light-dark(#0048d6,#8db2ff);--band:var(--l-rag)}
+#automatizacion{--acc:#a85a00;--accink:light-dark(#8a4a00,#ffc64a);--band:var(--l-n8n)}
+#routing{--acc:#c2187a;--accink:light-dark(#9c1162,#ff8cc8);--band:var(--l-rt)}
 .note{font-size:13px;color:var(--mute)}
 .live{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 13px;border-radius:99px;background:var(--line);color:var(--mute)}
@@ -45,19 +48,19 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 .sw input{appearance:none;width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .2s}
 .sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:left .2s}
 .sw input:checked{background:#d61f45}.sw input:checked::after{left:21px}.sw input:disabled{opacity:.45;cursor:not-allowed}
-.livebn{flex:1 1 100%;display:none;gap:12px;align-items:flex-start;border:1px solid color-mix(in srgb,#d61f45 40%,var(--line));background:color-mix(in srgb,#d61f45 7%,var(--card));border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink)}
+.livebn{flex:1 1 100%;display:none;gap:12px;align-items:flex-start;border:1px solid color-mix(in srgb,#d61f45 40%,var(--line));background:color-mix(in srgb,#d61f45 7%,var(--card));border-radius:5px;padding:10px 14px;font-size:14px;color:var(--ink)}
 .livebn b{color:#d61f45}.livebn span{color:var(--mute)}
 .box.is-live{box-shadow:0 0 0 2px color-mix(in srgb,#d61f45 55%,transparent)}
 .box.is-live .livebn{display:block}
 .ans.real{background:color-mix(in srgb,#d61f45 6%,var(--mist));border:1px solid color-mix(in srgb,#d61f45 30%,transparent)}
 .ans.real .who{color:#d61f45}
 .ans .simtag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--mute);margin-inline-start:6px;vertical-align:1px}
-.trace{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;font-size:13px}
+.trace{margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--card);padding:12px 14px;font-size:13px}
 .trace[hidden]{display:none}
 .trh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:13px;margin-bottom:10px}
 .trh .clk{font:700 20px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d61f45;font-variant-numeric:tabular-nums}
 .hops{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
-.hop{flex:1 1 92px;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--bg);transition:all .25s;position:relative}
+.hop{flex:1 1 92px;min-width:0;border:1.5px solid var(--line);border-radius:5px;padding:7px 9px;background:var(--bg);transition:all .25s;position:relative}
 .hop b{display:block;font-size:12.5px;color:var(--ink)}.hop small{display:block;color:var(--mute);font-size:11.5px;overflow-wrap:anywhere}
 .hop em{display:block;font-style:normal;font-weight:700;font-size:12px;color:var(--mute);margin-top:3px;font-variant-numeric:tabular-nums}
 .hop.go{border-color:#d61f45;animation:hopb 1s infinite}.hop.ok{border-color:#00a862}.hop.ok em{color:#00a862}.hop.err{border-color:var(--bad)}
@@ -67,158 +70,184 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 .trace details{margin-top:8px}.trace summary{cursor:pointer;font-weight:600;color:var(--accink)}
 .trace pre{max-height:240px;overflow:auto;font-size:12px}
 .warn{color:var(--bad)!important;margin:10px 0 0}
-.rel{margin-top:clamp(22px,3vw,32px)}.relg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.relg a{display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--t);border-radius:14px;padding:14px 16px}
-.relg a b{font-family:"Space Grotesk",sans-serif;font-size:17px}.relg a span{font-size:14px;color:var(--mute)}.relg a:hover{border-color:var(--t)}
-.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2.2vw,24px)}
+.rel{margin-top:clamp(22px,3vw,32px)}.relg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px 32px}
+.relg a{display:grid;gap:4px;align-content:start;text-decoration:none;color:var(--ink);border-top:5px solid var(--ink);padding:14px 0}
+.relg a b{font-weight:800;font-size:19px}.relg a span{font-size:15px;color:var(--mute)}.relg a:hover b{text-decoration:underline}
+.box{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:clamp(14px,2.2vw,24px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-inline-end:1px solid var(--line);background:var(--bg);padding:26px 16px 20px;display:flex;flex-direction:column;gap:22px;z-index:20}
-.brand{text-decoration:none;color:var(--ink);display:grid;gap:4px;padding-inline:10px}
-.brand .nm{font:700 21px/1.1 "Space Grotesk",sans-serif;display:flex;align-items:center;gap:10px}
-.brand .nm i{width:14px;height:14px;border-radius:4px;background:var(--acc);flex:none}
-.brand .rl{font-size:13px;color:var(--mute)}
-.grps{display:flex;flex-direction:column;gap:18px;flex:1}
-.grp h4{font-size:12px;font-weight:600;color:var(--mute);margin:0 0 4px;padding-inline-start:10px}
-.grp a{display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:40px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}
-.grp a::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--d);flex:none}
-.grp a:hover{background:var(--mist)}
-.grp a.sub{margin-inline-start:18px;padding-inline-start:12px;font-size:14px;min-height:36px;border-inline-start:2px solid var(--line);border-radius:0 10px 10px 0}
-.grp a.sub::before{width:7px;height:7px}
-.grp a[aria-current=page]{background:color-mix(in srgb,var(--d) 15%,transparent);font-weight:600}
-.sfoot{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;padding-inline:10px;font-weight:600}
-.mbtn{display:none}
-#views>section{min-height:calc(100vh - 70px)}
-.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px);padding-top:20px;border-top:1px solid var(--line)}
-.pn a{display:grid;gap:2px;text-decoration:none;color:var(--ink);font-weight:600;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:min(100%,220px)}
-.pn a span{font-size:12px;font-weight:500;color:var(--mute)}.pn a.nx{text-align:end;margin-inline-start:auto}
-@media(max-width:900px){
- .app{grid-template-columns:minmax(0,1fr)}
- .side{height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:10px 16px;border-inline-end:0;border-bottom:1px solid var(--line);gap:12px}
- .brand .rl{display:none}.brand{padding:0}
- .mbtn{display:inline-flex;align-items:center}
- .grps{display:none;position:fixed;inset:61px 0 0 0;background:var(--bg);padding:18px 16px 28px;overflow-y:auto}
- body.menu .grps{display:flex}body.menu{overflow:hidden}
- .sfoot{margin-top:8px}
-}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar .bar{display:flex;align-items:center;gap:8px 26px;height:60px;padding-inline:clamp(16px,4vw,48px)}
+.brand{margin-inline-end:auto;color:var(--ink);text-decoration:none;font-weight:800;font-size:19px;display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand i{width:20px;height:20px;border-radius:50%;border:5px solid var(--ink);flex:none}
+.quick{display:flex;gap:26px}.quick a{color:var(--ink);text-decoration:none;font-weight:600;line-height:44px}.quick a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.mbtn{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grps{display:none;position:fixed;inset:61px 0 0;background:var(--bg);overflow-y:auto;padding:clamp(20px,4vw,48px)}
+body.menu{overflow:hidden}body.menu .grps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);gap:28px clamp(24px,5vw,72px);align-content:start}
+.grp h4{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 8px}
+.grp a{position:relative;display:flex;align-items:center;gap:14px;min-height:48px;color:var(--ink);text-decoration:none;font-weight:800;font-size:20px}
+.grp a::before{content:"";width:18px;height:18px;border-radius:50%;border:5px solid var(--d);background:var(--bg);flex:none}
+.grp a.sub{font-size:16px;font-weight:600;min-height:42px}.grp a.sub::before{width:12px;height:12px;border-width:3px;margin-inline:3px}
+.grp a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}.grp a[aria-current=page]::before{background:var(--d)}
+.grp[aria-label^=Proyectos]{columns:2;column-gap:48px}.grp[aria-label^=Proyectos] h4{column-span:all}.grp[aria-label^=Proyectos] a{break-inside:avoid}
+.sfoot{grid-column:1/-1;display:flex;gap:24px;font-weight:600;border-top:1px solid var(--line);padding-top:18px}
+#views>section{min-height:calc(100vh - 160px)}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(36px,5vw,64px);padding-top:18px;border-top:5px solid var(--ink)}
+.pn a{display:grid;gap:2px;text-decoration:none;color:var(--ink);font-weight:800;font-size:20px;padding-block:6px}.pn a:hover{text-decoration:underline}
+.pn a span{font-size:14px;font-weight:400;color:var(--mute)}.pn a.nx{text-align:end;margin-inline-start:auto}
+@media(max-width:820px){.quick{display:none}body.menu .grps{grid-template-columns:minmax(0,1fr)}.grp[aria-label^=Proyectos]{columns:1}}
 </style>
 <div class="app">
-<aside class="side">
-  <a class="brand" href="#inicio"><span class="nm"><i></i>Andrés Gatica</span><span class="rl">Arquitecto de Soluciones · IA para empresas</span></a>
-  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="grps">Menú</button>
-  <div class="grps" id="grps"><nav class="grp" aria-label="Inicio"><a href="#inicio" style="--d:#00a862">Inicio</a></nav><nav class="grp" aria-label="Proyectos y conceptos"><h4>Proyectos y conceptos</h4><a href="#sigs" style="--d:#0e7490">SIGS · Órdenes de trabajo</a><a href="#call-center" style="--d:#b8324f">Análisis de llamadas</a><a href="#rag" style="--d:#2f6fed">Asistente RAG</a><a href="#fs-vs-rag" style="--d:#4c5bd4" class="sub">Filesystem vs RAG</a><a href="#contexto-sesiones" style="--d:#5f7f16" class="sub">Contexto de sesiones</a><a href="#automatizacion" style="--d:#ea5b25">Automatización con n8n</a><a href="#routing" style="--d:#c2187a">LLM routing con LiteLLM</a><a href="#gobernanza" style="--d:#0a8a8f" class="sub">Gobernanza con gateway</a><a href="#hibrido" style="--d:#c27c0e" class="sub">On-premise y nube</a><a href="#modelos-locales" style="--d:#4c5563" class="sub">Servir modelos locales</a></nav><nav class="grp" aria-label="Perfil"><h4>Perfil</h4><a href="#certificaciones" style="--d:#76b900">Certificaciones</a><a href="#contacto" style="--d:#e0a100">Contacto</a></nav><div class="sfoot"><a href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn</a><a href="https://github.com/PizzaConPalta" rel="noopener">GitHub</a></div></div>
-</aside>
+<header class="topbar"><div class="bar">
+  <a class="brand" href="#inicio"><i></i>Andrés Gatica</a>
+  <nav class="quick" aria-label="Accesos directos"><a href="#proyectos-inicio">Proyectos</a><a href="#certificaciones">Certificaciones</a><a href="#contacto">Contacto</a></nav>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="grps">Índice</button>
+  </div>
+  <div class="grps" id="grps"><nav class="grp" aria-label="Inicio"><a href="#inicio" style="--d:var(--ink)">Inicio</a></nav><nav class="grp" aria-label="Proyectos y conceptos"><h4>Proyectos y conceptos</h4><a href="#sigs" style="--d:var(--l-sigs)">SIGS · Órdenes de trabajo</a><a href="#call-center" style="--d:var(--l-call)">Análisis de llamadas</a><a href="#rag" style="--d:var(--l-rag)">Asistente RAG</a><a href="#fs-vs-rag" style="--d:var(--ink)" class="sub">Filesystem vs RAG</a><a href="#contexto-sesiones" style="--d:var(--ink)" class="sub">Contexto de sesiones</a><a href="#automatizacion" style="--d:var(--l-n8n)">Automatización con n8n</a><a href="#routing" style="--d:var(--l-rt)">LLM routing con LiteLLM</a><a href="#gobernanza" style="--d:var(--ink)" class="sub">Gobernanza con gateway</a><a href="#hibrido" style="--d:var(--ink)" class="sub">On-premise y nube</a><a href="#modelos-locales" style="--d:var(--ink)" class="sub">Servir modelos locales</a></nav><nav class="grp" aria-label="Perfil"><h4>Perfil</h4><a href="#certificaciones" style="--d:var(--ink)">Certificaciones</a><a href="#contacto" style="--d:var(--ink)">Contacto</a></nav><div class="sfoot"><a href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn</a><a href="https://github.com/PizzaConPalta" rel="noopener">GitHub</a></div></div>
+</header>
 <main id="views">
 
 <style>
-#inicio{background:var(--mist);border-bottom:1px solid var(--line)}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,6vw,72px)}
-.hero h1{font-size:clamp(34px,5vw,52px)}
-.hero p.lead{font-size:18px;color:var(--mute);max-width:34em;margin:18px 0 0}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none}
-.cta a.pri{background:var(--acc);color:#fff}.cta a.sec{border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.wide{padding-inline:clamp(16px,4vw,48px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(28px,4vw,52px) 0}
+.hero h1{font-size:clamp(40px,6.4vw,84px);font-weight:900;line-height:.98;letter-spacing:-.035em}
+.hero .kick{font-weight:700;font-size:clamp(17px,1.6vw,21px);margin:14px 0 0}
+.hero .lead{font-size:17px;color:var(--mute);max-width:42em;margin:12px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cta a,.ln .go{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:5px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.cta a.pri{background:var(--ink);color:var(--bg)}.cta a:hover{text-decoration:underline;text-underline-offset:4px}
+.av{position:relative;overflow:hidden;width:clamp(150px,19vw,270px);aspect-ratio:1;border-radius:50%;background:var(--ink);border:clamp(9px,1vw,14px) solid var(--ink)}
+.av img{position:absolute;top:0;left:-66.7%;width:213%;max-width:none;height:auto}
+.map{overflow:hidden;margin-top:6px}
+#net{display:block;width:100%;height:auto;overflow:visible}
+#net .tr{fill:none;stroke-width:13;stroke-linejoin:round;transition:opacity .2s}
+#net text{fill:var(--ink);font-family:Overpass,system-ui,sans-serif}
+#net .pn1{font-size:20px;font-weight:800}#net .ps{font-size:15px;fill:var(--mute)}#net .cn{font-size:16px;font-weight:700}
+#net .sg{fill:var(--bg);stroke:var(--ink);stroke-width:5}#net .hitb{fill:transparent}
+#net a:hover text,#net a:focus-visible text{text-decoration:underline}#net a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#net.f .tr:not(.h){opacity:.13}
+#net .car{fill:#fff;stroke:#15161a;stroke-width:3}
+.vnet{display:none;list-style:none;margin:22px 0 0;padding:0}
+.vnet a{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;min-height:62px;color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;line-height:1.2}
+.vnet small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}.vnet svg{display:block;width:118px;height:62px;overflow:visible}
+.ask{background:var(--l-rag);color:#fff;padding-block:clamp(36px,5vw,68px)}
+.ask .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.ask h2,.prof h2,.projh h2,.join h2{font-size:clamp(30px,4vw,50px);font-weight:900;letter-spacing:-.025em}
+.ask p{font-size:17px;margin:14px 0 0;max-width:36em}
+.ask form{display:flex;gap:8px;margin-top:20px}.ask input{border:0;background:#fff;color:#15161a;min-height:50px}.ask form button{flex:none;background:#15161a;border-color:#15161a;color:#fff;min-height:50px}.ask form button:disabled{opacity:.6}
+.ask .chips button{background:transparent;border:1.5px solid rgb(255 255 255/.65);color:#fff;font-weight:600;text-align:start;padding-block:6px}.ask .chips button:hover{background:#fff;color:#0048d6}
+.ask :focus-visible{outline-color:#fff}
+.out{background:var(--card);color:var(--ink);border-radius:5px;padding:clamp(16px,2.4vw,28px)}
+.out .st0{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin:0}.out .st0::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--mute)}.out.on .st0::before{background:var(--bad)}
+.out .q{font-size:15px;color:var(--mute);margin-top:12px}.out .a{font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.3;margin-top:4px;max-width:none}
+.out .src{font-size:15px;color:var(--mute);margin-top:12px}
+.projh{padding-block:clamp(40px,6vw,80px) 26px}.projh p{margin:12px 0 0;color:var(--mute);font-size:18px;max-width:44em}
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ln{color:#fff;padding:clamp(24px,3.4vw,48px) clamp(16px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start}
+.ln:first-child{grid-column:1/-1}
+.l-sigs{background:var(--l-sigs)}.l-call{background:var(--l-call)}.l-rag{background:var(--l-rag)}.l-n8n{background:var(--l-n8n);color:#15161a}.l-rt{background:var(--l-rt)}
+.ln h3{font-size:clamp(25px,2.7vw,36px);font-weight:900;line-height:1.05;max-width:18em}.ln:first-child h3{font-size:clamp(30px,4.6vw,62px);letter-spacing:-.025em}
+.ln a{color:inherit}.ln h3 a{text-decoration:none}.ln h3 a:hover{text-decoration:underline;text-decoration-thickness:4px}
+.ln p{margin:12px 0 0;font-size:17px;max-width:40em}.ln .kd{margin:0 0 10px;font-weight:700;font-size:15px}.ln .cb{font-size:15px}
+.stg{list-style:none;display:flex;width:100%;margin:28px 0 12px;padding:0}
+.stg li{flex:1;position:relative;padding-top:28px;font-weight:700;font-size:14px;line-height:1.2;padding-inline-end:6px;overflow-wrap:break-word}
+.stg li::before{content:"";position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:currentColor;z-index:1}
+.stg li:not(:last-child)::after{content:"";position:absolute;top:6px;left:0;right:0;height:6px;background:currentColor;opacity:.55}
+.ln .go{color:inherit;border-color:currentColor;margin-top:22px}.ln .go:hover{background:#15161a;border-color:#15161a;color:#fff}
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(40px,6vw,80px)}
+.join p{color:var(--mute);font-size:17px;max-width:36em}
 #arch{width:100%;height:auto;display:block}
-#arch rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-#arch a:hover rect,#arch a:focus rect{stroke:var(--acc);stroke-width:2.5}
-#arch .t{font:700 19px "Space Grotesk",sans-serif;fill:var(--ink)}
-#arch .s{font:14px Inter,sans-serif;fill:var(--mute)}
-#arch .e{stroke:var(--line);stroke-width:2;fill:none}
-#arch .k rect{fill:var(--c);stroke:var(--c)}#arch .k .t,#arch .k .s{fill:#fff}
-#arch .tn rect{fill:color-mix(in srgb,var(--c) 16%,var(--card));stroke:var(--c);stroke-width:2}
-#arch a.k:hover rect,#arch a.k:focus rect{stroke:var(--ink)}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+#arch .t{font:800 19px Overpass,sans-serif;fill:var(--ink)}#arch .s{font:14px Overpass,sans-serif;fill:var(--mute)}
+#arch .e{stroke-width:6;fill:none}
+#arch .k rect{fill:var(--c)}#arch .k .t,#arch .k .s{fill:var(--on,#fff)}
+#arch .tn rect{fill:var(--mist);stroke:var(--ink);stroke-width:2}
+#arch a.k:hover rect,#arch a.k:focus rect{stroke:var(--ink);stroke-width:4}
+.prof{background:var(--mist);padding-block:clamp(40px,6vw,80px)}
+.tl{list-style:none;margin:32px 0 clamp(44px,6vw,80px);padding:0;display:grid;grid-template-columns:1fr 1fr 1.4fr 2fr}
+.tl li{position:relative;padding:40px 24px 0 0}
+.tl li::before{content:"";position:absolute;top:0;left:0;width:26px;height:26px;border-radius:50%;background:var(--mist);border:6px solid var(--ink);z-index:1}
+.tl li::after{content:"";position:absolute;top:9px;left:0;right:0;height:8px;background:var(--ink)}
+.tl li:last-child::before{background:var(--l-sigs)}.tl li:last-child::after{background:linear-gradient(90deg,var(--ink) 60%,transparent)}
+.tl b{display:block;font-weight:800;font-size:20px}.tl span{color:var(--mute);font-size:15px}.tl strong{display:block;color:var(--ink);font-size:17px}
+.pf2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+.pf2 h2{font-size:clamp(26px,2.8vw,36px)}
+.rows{margin:18px 0 0}.rows>div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.rows dt{font-weight:800}.rows dd{margin:0;color:var(--mute)}
+.pf2 .all{display:inline-block;margin-top:14px;font-weight:700;color:var(--ink)}
+@media(max-width:860px){.ask .in,.join,.pf2,.lines{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.map{display:none}.vnet{display:block}.tl{grid-template-columns:minmax(0,1fr)}.tl li{padding:0 0 26px 44px}.tl li::after,.tl li:last-child::after{top:0;bottom:0;left:9px;right:auto;width:8px;height:auto}.tl li:last-child::after{display:none}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.av{width:120px;order:-1}.ask form{flex-wrap:wrap}.ask form button{width:100%}.rows>div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .stg{flex-direction:column;gap:14px}.stg li{padding:0 0 0 32px;font-size:16px}.stg li:not(:last-child)::after{left:6px;right:auto;top:0;width:6px;height:36px}}
 </style>
 <section id="inicio">
-<style>
-.me .kick{margin:0 0 14px;font-weight:600;color:var(--accink)}
-.cta button{min-height:44px}
-.mecard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,28px);display:grid;gap:18px}
-.mehead{display:flex;gap:16px;align-items:center}
-.av img{position:absolute;top:0;left:-66.7%;width:213%;max-width:none;height:auto}
-.av{position:relative;overflow:hidden;width:88px;height:88px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 26px "Space Grotesk",sans-serif;flex:none}
-.mehead b{display:block;font:700 19px/1.2 "Space Grotesk",sans-serif}.mehead span{font-size:14px;color:var(--mute)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.facts div{background:var(--mist);border-radius:14px;padding:12px}
-.facts b{display:block;font:700 26px/1 "Space Grotesk",sans-serif;color:var(--t,var(--ink))}.facts span{font-size:13px;color:var(--mute)}
-.ccerts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.ccerts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
-.ccerts em{font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--t) 18%,transparent);color:color-mix(in srgb,var(--t) 70%,var(--ink))}
-.about2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
-.about2 h2,.projh h2{font-size:clamp(26px,3vw,34px)}
-#proyectos-inicio{padding-block:clamp(32px,5vw,56px) clamp(40px,6vw,72px);border-top:1px solid var(--line)}
-.projh{margin-bottom:20px}.projh p{margin:10px 0 0;color:var(--mute);font-size:17px;max-width:44em}
-.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.pcard{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--t);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.pcard .pk{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
-.pcard h3 a{color:var(--ink);text-decoration:none}.pcard h3 a:hover{color:color-mix(in srgb,var(--t) 70%,var(--ink))}
-.pcard p{margin:0;font-size:15px;color:var(--mute)}
-.pcc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pcc span{width:100%;font-size:12px;font-weight:600;color:var(--mute)}
-.pcc a{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;text-decoration:none;background:color-mix(in srgb,var(--t) 15%,transparent);color:color-mix(in srgb,var(--t) 72%,var(--ink))}
-.pgo{margin-top:auto;font-weight:600;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
-.archbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,36px);align-items:center;margin-top:16px}
-.archbox p{color:var(--mute)}
-@media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.about2,.archbox{grid-template-columns:minmax(0,1fr)}}
-</style>
-<div class="wrap hero me">
+<div class="wide hero">
   <div>
-    <p class="kick">Arquitecto de Soluciones en TIER1 · Santiago, Chile</p>
     <h1>Andrés Gatica Hernández</h1>
+    <p class="kick">Arquitecto de Soluciones en TIER1, Santiago de Chile</p>
     <p class="lead">Ingeniero informático enfocado en soluciones de inteligencia artificial para empresas, en especial el consumo privado de modelos, on-premise o en la nube. Diseño las piezas que llevan los LLM a producción: asistentes que responden con documentos internos, automatización de procesos y gateways que controlan costos, datos y modelos.</p>
-    <p class="lead" style="font-size:16px;margin-top:12px">Aprendo día a día sobre los avances tecnológicos que desbloquean nuevos casos de uso para nuestros clientes.</p>
-    <div class="cta"><button class="pri" id="goProj">Ver mis proyectos</button><a class="sec" href="#contacto">Contactar</a><a class="sec" href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn</a></div>
+    <div class="cta"><a class="pri" href="#contacto">Contactar</a><a href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn</a><a href="https://github.com/PizzaConPalta" rel="noopener">GitHub</a></div>
   </div>
-  <aside class="mecard" aria-label="Resumen del perfil">
-    <div class="mehead"><div class="av"><span aria-hidden="true">AG</span><img src="https://avatars.githubusercontent.com/u/90017403?s=460&amp;v=4" alt="Foto de Andrés Gatica" onerror="this.remove()"></div><div><b>Enterprise AI Solutions</b><span>IA generativa, infraestructura para IA, nube y datos</span></div></div>
-    <div class="facts"><div style="--t:#76b900"><b>7</b><span>certificaciones</span></div><div style="--t:#2f6fed"><b>C1</b><span>inglés, Cambridge</span></div><div style="--t:#00a862"><b>2025</b><span>egreso, Duoc UC</span></div></div>
-    <ul class="ccerts">
-      <li style="--t:#76b900"><em>NVIDIA</em>Generative AI LLMs</li>
-      <li style="--t:#76b900"><em>NVIDIA</em>AI Infrastructure and Operations</li>
-      <li style="--t:#e5484d"><em>Huawei</em>HCCDA Tech Essentials y Technical Professional</li>
-      <li style="--t:#0a9396"><em>Hitachi</em>Presales Data Operations</li>
-    </ul>
-    <a href="#certificaciones" style="font-weight:600">Ver las 7 certificaciones y qué aporta cada una</a>
-  </aside>
+  <div class="av"><img src="https://avatars.githubusercontent.com/u/90017403?s=460&amp;v=4" alt="Foto de Andrés Gatica" onerror="this.remove()"></div>
 </div>
-<div class="wrap about2">
-  <div><h2>Trayectoria</h2><ol class="tl">
-      <li><b>2026 – hoy</b><span><strong>Arquitecto de Soluciones</strong> · TIER1<br><span class="note">Santiago · presencial. Desarrollé SIGS, el sistema de gestión de oportunidades, órdenes de trabajo y proyectos, hoy en producción con 50 usuarios.</span></span></li>
-      <li><b>2025 – 2026</b><span><strong>Ingeniero en Investigación</strong> · TIER1<br><span class="note">Santiago · híbrido</span></span></li>
-      <li><b>2025</b><span><strong>Práctica profesional</strong> · TIER1</span></li>
-      <li><b>2025</b><span><strong>Egreso de Ingeniería Informática</strong> · Duoc UC</span></li>
-    </ol></div>
-  <div><h2>Habilidades</h2><div class="skills" id="skills"></div></div>
-</div>
-<div class="wrap" id="proyectos-inicio">
-  <div class="projh"><h2>Proyectos</h2><p>Un sistema en producción y cuatro soluciones que las empresas piden hoy, cada una con un simulador que funciona en el navegador y con los conceptos que aplica.</p></div>
-  <div class="pgrid"><article class="pcard" style="--t:#0e7490"><span class="pk">Proyecto 1 · En producción en TIER1</span><h3><a href="#sigs">SIGS: oportunidades, órdenes de trabajo y proyectos</a></h3><p>Sigue cada oportunidad desde el CRM hasta el cierre del proyecto. En producción con 50 usuarios, 7 perfiles y un servidor MCP para consultarlo con IA.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#gobernanza" style="--t:#0a8a8f">Gobernanza con gateway</a></div><a class="pgo" href="#sigs">Ver el proyecto</a></article><article class="pcard" style="--t:#b8324f"><span class="pk">Proyecto 2 · Arquitectura de referencia</span><h3><a href="#call-center">Plataforma de análisis de llamadas para call centers</a></h3><p>Transcribe con WhisperX y analiza con un LLM local, en batch y con overflow a modelos externos, dentro de una plataforma con equipos, roles y auditoría.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#gobernanza" style="--t:#0a8a8f">Gobernanza con gateway</a><a href="#hibrido" style="--t:#c27c0e">On-premise y nube</a><a href="#modelos-locales" style="--t:#4c5563">Servir modelos locales</a><a href="#contexto-sesiones" style="--t:#5f7f16">Contexto de sesiones</a></div><a class="pgo" href="#call-center">Ver el proyecto</a></article><article class="pcard" style="--t:#2f6fed"><span class="pk">Proyecto 3</span><h3><a href="#rag">Asistente RAG sobre documentos internos</a></h3><p>Responde preguntas con los documentos de la empresa, cita sus fuentes y dice cuando no sabe.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#fs-vs-rag" style="--t:#4c5bd4">Filesystem vs RAG</a><a href="#hibrido" style="--t:#c27c0e">On-premise y nube</a><a href="#contexto-sesiones" style="--t:#5f7f16">Contexto de sesiones</a></div><a class="pgo" href="#rag">Abrir el simulador</a></article><article class="pcard" style="--t:#ea5b25"><span class="pk">Proyecto 4</span><h3><a href="#automatizacion">Automatización de soporte con n8n</a></h3><p>Clasifica cada correo con un LLM y lo deriva solo: respuesta automática, ticket o lead.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#gobernanza" style="--t:#0a8a8f">Gobernanza con gateway</a><a href="#contexto-sesiones" style="--t:#5f7f16">Contexto de sesiones</a></div><a class="pgo" href="#automatizacion">Abrir el simulador</a></article><article class="pcard" style="--t:#c2187a"><span class="pk">Proyecto 5</span><h3><a href="#routing">LLM routing con un proxy LiteLLM</a></h3><p>Un solo endpoint para todos los modelos, con balanceo, reintentos y respaldo entre proveedores.</p><div class="pcc"><span>Conceptos que aplica</span><a href="#gobernanza" style="--t:#0a8a8f">Gobernanza con gateway</a><a href="#hibrido" style="--t:#c27c0e">On-premise y nube</a><a href="#modelos-locales" style="--t:#4c5563">Servir modelos locales</a></div><a class="pgo" href="#routing">Abrir el simulador</a></article></div>
-  <div class="box archbox"><div><h3>Cómo se conectan</h3><p>Los proyectos de RAG, automatización y routing forman una arquitectura: los canales entran a n8n, que consulta el RAG y llama a los modelos a través del proxy LiteLLM. Toca un bloque para abrir su simulador.</p></div><svg id="arch" viewBox="0 0 520 416" role="img" aria-label="Diagrama: los canales entran a n8n, que consulta la base vectorial RAG y llama a los modelos a través del proxy LiteLLM">
+<div class="map"><svg id="net" viewBox="0 34 1250 545" role="group" aria-label="Mapa del portafolio: cinco proyectos son líneas y los conceptos que comparten son estaciones de combinación"></svg></div>
+<ul class="vnet wide" id="vnet"></ul>
+<div class="ask wide"><div class="in">
+  <div><h2>Pregúntale a un sistema que está funcionando</h2>
+    <p>Es el asistente RAG de este portafolio: busca en los documentos de Nortia, una empresa ficticia, y responde con sus fuentes. Lo monté en un servidor propio con LiteLLM, Qdrant y n8n.</p>
+    <form id="hmF"><input type="text" id="hmQ" maxlength="300" aria-label="Tu pregunta sobre los documentos de Nortia" value="¿Cuánto demora un envío a regiones?"><button id="hmGo">Preguntar</button></form>
+    <div class="chips" id="hmEx"></div></div>
+  <div class="out" id="hmOut" aria-live="polite"><p class="st0" id="hmSt">Ejemplo calculado en tu navegador</p><p class="q" id="hmAsk"></p><p class="a" id="hmA"></p><p class="src" id="hmSrc"></p><div class="trace" id="hmTr" hidden></div></div>
+</div></div>
+<div id="proyectos-inicio">
+  <div class="wide projh"><h2>Proyectos</h2><p>Un sistema en producción y cuatro soluciones que las empresas piden hoy, cada una con un simulador que funciona en el navegador y con los conceptos que aplica.</p></div>
+  <div class="lines"><article class="ln l-sigs"><p class="kd">En producción en TIER1</p><h3><a href="#sigs">SIGS: oportunidades, órdenes de trabajo y proyectos</a></h3><p>Sigue cada oportunidad desde el CRM hasta el cierre del proyecto. En producción con 50 usuarios, 7 perfiles y un servidor MCP para consultarlo con IA.</p><ol class="stg"><li>Oportunidad</li><li>Clasificación</li><li>Kick off</li><li>Orden de trabajo</li><li>Cierre</li></ol><p class="cb">Combina con <a href="#gobernanza">Gobernanza con gateway</a></p><a class="go" href="#sigs">Ver el proyecto</a></article><article class="ln l-call"><p class="kd">Arquitectura de referencia</p><h3><a href="#call-center">Plataforma de análisis de llamadas para call centers</a></h3><p>Transcribe con WhisperX y analiza con un LLM local, en batch y con overflow a modelos externos, dentro de una plataforma con equipos, roles y auditoría.</p><ol class="stg"><li>Asterisk</li><li>Cola batch</li><li>WhisperX</li><li>LLM local</li><li>Resultados</li></ol><p class="cb">Combina con <a href="#gobernanza">Gobernanza con gateway</a>, <a href="#hibrido">On-premise y nube</a>, <a href="#modelos-locales">Servir modelos locales</a>, <a href="#contexto-sesiones">Contexto de sesiones</a></p><a class="go" href="#call-center">Ver el proyecto</a></article><article class="ln l-rag"><p class="kd">En vivo</p><h3><a href="#rag">Asistente RAG sobre documentos internos</a></h3><p>Responde preguntas con los documentos de la empresa, cita sus fuentes y dice cuando no sabe.</p><ol class="stg"><li>Pregunta</li><li>Embedding</li><li>Búsqueda</li><li>LLM</li><li>Respuesta</li></ol><p class="cb">Combina con <a href="#fs-vs-rag">Filesystem vs RAG</a>, <a href="#hibrido">On-premise y nube</a>, <a href="#contexto-sesiones">Contexto de sesiones</a></p><a class="go" href="#rag">Abrir el simulador</a></article><article class="ln l-n8n"><p class="kd">En vivo</p><h3><a href="#automatizacion">Automatización de soporte con n8n</a></h3><p>Clasifica cada correo con un LLM y lo deriva solo: respuesta automática, ticket o lead.</p><ol class="stg"><li>Correo</li><li>LLM</li><li>Switch</li><li>Ticket o lead</li><li>Aviso</li></ol><p class="cb">Combina con <a href="#gobernanza">Gobernanza con gateway</a>, <a href="#contexto-sesiones">Contexto de sesiones</a></p><a class="go" href="#automatizacion">Abrir el simulador</a></article><article class="ln l-rt"><p class="kd">En vivo</p><h3><a href="#routing">LLM routing con un proxy LiteLLM</a></h3><p>Un solo endpoint para todos los modelos, con balanceo, reintentos y respaldo entre proveedores.</p><ol class="stg"><li>Aplicación</li><li>Proxy</li><li>Modelo</li><li>Respaldo</li></ol><p class="cb">Combina con <a href="#gobernanza">Gobernanza con gateway</a>, <a href="#hibrido">On-premise y nube</a>, <a href="#modelos-locales">Servir modelos locales</a></p><a class="go" href="#routing">Abrir el simulador</a></article></div>
+  <div class="wide join"><div><h2>Cómo se conectan</h2><p>Los proyectos de RAG, automatización y routing forman una arquitectura: los canales entran a n8n, que consulta el RAG y llama a los modelos a través del proxy LiteLLM. Toca un bloque para abrir su simulador.</p></div><svg id="arch" viewBox="0 0 520 416" role="img" aria-label="Diagrama: los canales entran a n8n, que consulta la base vectorial RAG y llama a los modelos a través del proxy LiteLLM">
       <g id="archE"></g><g id="archD"></g>
-      <g class="tn" style="--c:#e0a100"><rect x="140" y="6" width="240" height="60" rx="12"/><text class="t" x="260" y="32" text-anchor="middle">Canales</text><text class="s" x="260" y="52" text-anchor="middle">Correo · Slack · Web</text></g>
-      <a href="#automatizacion" class="k" style="--c:#ea5b25"><rect x="140" y="118" width="240" height="60" rx="12"/><text class="t" x="260" y="144" text-anchor="middle">n8n</text><text class="s" x="260" y="164" text-anchor="middle">Orquesta el flujo</text></a>
-      <a href="#rag" class="k" style="--c:#2f6fed"><rect x="10" y="236" width="220" height="60" rx="12"/><text class="t" x="120" y="262" text-anchor="middle">RAG</text><text class="s" x="120" y="282" text-anchor="middle">Base vectorial</text></a>
-      <a href="#routing" class="k" style="--c:#c2187a"><rect x="290" y="236" width="220" height="60" rx="12"/><text class="t" x="400" y="262" text-anchor="middle">LiteLLM</text><text class="s" x="400" y="282" text-anchor="middle">Proxy y routing</text></a>
-      <g class="tn" style="--c:#0a9396"><rect x="10" y="350" width="220" height="60" rx="12"/><text class="t" x="120" y="376" text-anchor="middle">Documentos</text><text class="s" x="120" y="396" text-anchor="middle">Políticas · Wiki · PDF</text></g>
-      <g class="tn" style="--c:#10a37f"><rect x="290" y="350" width="68" height="60" rx="12"/><text class="t" x="324" y="386" text-anchor="middle" style="font-size:16px">GPT</text></g>
-      <g class="tn" style="--c:#d97757"><rect x="366" y="350" width="68" height="60" rx="12"/><text class="t" x="400" y="386" text-anchor="middle" style="font-size:16px">Claude</text></g>
-      <g class="tn" style="--c:#7a8a99"><rect x="442" y="350" width="68" height="60" rx="12"/><text class="t" x="476" y="386" text-anchor="middle" style="font-size:16px">Llama</text></g>
+      <g class="tn" style="--c:#e0a100"><rect x="140" y="6" width="240" height="60" rx="4"/><text class="t" x="260" y="32" text-anchor="middle">Canales</text><text class="s" x="260" y="52" text-anchor="middle">Correo · Slack · Web</text></g>
+      <a href="#automatizacion" class="k" style="--c:var(--l-n8n);--on:#15161a"><rect x="140" y="118" width="240" height="60" rx="4"/><text class="t" x="260" y="144" text-anchor="middle">n8n</text><text class="s" x="260" y="164" text-anchor="middle">Orquesta el flujo</text></a>
+      <a href="#rag" class="k" style="--c:var(--l-rag)"><rect x="10" y="236" width="220" height="60" rx="4"/><text class="t" x="120" y="262" text-anchor="middle">RAG</text><text class="s" x="120" y="282" text-anchor="middle">Base vectorial</text></a>
+      <a href="#routing" class="k" style="--c:#c2187a"><rect x="290" y="236" width="220" height="60" rx="4"/><text class="t" x="400" y="262" text-anchor="middle">LiteLLM</text><text class="s" x="400" y="282" text-anchor="middle">Proxy y routing</text></a>
+      <g class="tn" style="--c:#0a9396"><rect x="10" y="350" width="220" height="60" rx="4"/><text class="t" x="120" y="376" text-anchor="middle">Documentos</text><text class="s" x="120" y="396" text-anchor="middle">Políticas · Wiki · PDF</text></g>
+      <g class="tn" style="--c:#10a37f"><rect x="290" y="350" width="68" height="60" rx="4"/><text class="t" x="324" y="386" text-anchor="middle" style="font-size:16px">GPT</text></g>
+      <g class="tn" style="--c:#d97757"><rect x="366" y="350" width="68" height="60" rx="4"/><text class="t" x="400" y="386" text-anchor="middle" style="font-size:16px">Claude</text></g>
+      <g class="tn" style="--c:#7a8a99"><rect x="442" y="350" width="68" height="60" rx="4"/><text class="t" x="476" y="386" text-anchor="middle" style="font-size:16px">Llama</text></g>
     </svg></div>
+</div>
+<div class="wide prof">
+  <h2>Trayectoria</h2>
+  <ol class="tl">
+    <li><b>2025</b><span><strong>Egreso de Ingeniería Informática</strong>Duoc UC</span></li>
+    <li><b>2025</b><span><strong>Práctica profesional</strong>TIER1</span></li>
+    <li><b>2025 – 2026</b><span><strong>Ingeniero en Investigación</strong>TIER1 · Santiago, híbrido</span></li>
+    <li><b>2026 – hoy</b><span><strong>Arquitecto de Soluciones</strong>TIER1 · Santiago, presencial. Desarrollé SIGS, el sistema de gestión de oportunidades, órdenes de trabajo y proyectos, hoy en producción con 50 usuarios. Aprendo día a día sobre los avances tecnológicos que desbloquean nuevos casos de uso para nuestros clientes.</span></li>
+  </ol>
+  <div class="pf2">
+    <div><h2>Habilidades</h2><dl class="rows" id="skills"></dl></div>
+    <div><h2>7 certificaciones</h2><dl class="rows">
+      <div><dt>NVIDIA</dt><dd>Generative AI LLMs, AI Infrastructure and Operations</dd></div>
+      <div><dt>Huawei Cloud</dt><dd>HCCDA Tech Essentials y Technical Professional</dd></div>
+      <div><dt>Hitachi Vantara</dt><dd>Presales Data Operations</dd></div>
+      <div><dt>Cambridge</dt><dd>Inglés C1</dd></div></dl>
+      <a class="all" href="#certificaciones">Ver qué aporta cada una</a></div>
+  </div>
 </div>
 </section>
 
 <style>
-.proj{padding-block:clamp(48px,7vw,88px);border-bottom:1px solid var(--line)}
-.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-bottom:clamp(22px,3vw,34px)}
-.ph p{color:var(--mute);font-size:17px;margin:0}
-.ph .k{font-size:14px;font-weight:600;color:var(--accink);margin-bottom:10px}
+.proj{padding-block:0 clamp(40px,6vw,72px)}
+.ph{--on:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);margin-bottom:clamp(26px,3.5vw,44px);padding-block:clamp(32px,5vw,68px);color:var(--on);background:var(--band,#1f2127);box-shadow:0 0 0 100vmax var(--band,#1f2127);clip-path:inset(0 -100vmax);position:relative}
+#automatizacion .ph{--on:#15161a}
+.ph h2{font-size:clamp(32px,4.6vw,60px);font-weight:900;line-height:1.02;letter-spacing:-.025em}
+.ph p,.ph .note{color:inherit;font-size:17px;margin:0}.ph .note{font-size:15px;opacity:.9}
+.ph .k{font-size:16px;font-weight:700;margin-bottom:12px}.ph a{color:inherit}
+.ph .tags li{background:none;border:1.5px solid currentColor;color:inherit}
 .ph ul.how{margin:12px 0 0;padding-inline-start:20px;font-size:15px}
 .ph .links{display:flex;gap:16px;margin-top:14px;font-weight:600;font-size:15px}
+.ph .via{position:absolute;bottom:0;left:-100vmax;right:-100vmax;display:grid}.ph .via i{height:7px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px)}
 .panel h3{margin-bottom:10px}
 .lbl{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
@@ -228,32 +257,32 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 </style>
 
 <style>
-#sigs{--acc:#0e7490;--accink:light-dark(#0b5d73,#7fd6ea);--mist:light-dark(#ecf8fb,#0a1d22);--line:light-dark(#cfe8ef,#1d3d46);background:var(--mist)}
+#sigs{--acc:#d81e18;--accink:light-dark(#b3140f,#ff9a94);--band:var(--l-sigs)}
 .pgrid>.pcard:first-child{grid-column:1/-1}
 .sgk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:clamp(22px,3vw,32px)}
-.sgk div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.sgk b{display:block;font:700 30px/1 "Space Grotesk",sans-serif;color:var(--accink)}.sgk span{font-size:14px;color:var(--mute)}
+.sgk div{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:14px 16px}
+.sgk b{display:block;font:700 30px/1 Overpass,sans-serif;color:var(--accink)}.sgk span{font-size:14px;color:var(--mute)}
 .lc{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:14px 0}
-.lcs{border:2px solid var(--line);border-radius:12px;padding:10px 8px;background:var(--bg);text-align:center;font-size:13px;font-weight:600;transition:all .25s;position:relative}
+.lcs{border:2px solid var(--line);border-radius:5px;padding:10px 8px;background:var(--bg);text-align:center;font-size:13px;font-weight:600;transition:all .25s;position:relative}
 .lcs small{display:block;font-weight:400;font-size:11px;color:var(--mute);margin-top:2px}
 .lcs.on{border-color:var(--acc);background:var(--acc);color:#fff}.lcs.on small{color:#e6f6fa}
 .lcs.done{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
 .lcs.off{opacity:.35;border-style:dashed}
 .lcd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
-.lcd .card2{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.lcd h4{margin:0 0 6px;font:700 17px "Space Grotesk",sans-serif}.lcd p{margin:0;font-size:15px;color:var(--mute)}
+.lcd .card2{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:14px 16px}
+.lcd h4{margin:0 0 6px;font:700 17px Overpass,sans-serif}.lcd p{margin:0;font-size:15px;color:var(--mute)}
 .lcd .who{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.lcd .who span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--accink)}
 .sm{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:center}
-.smops{border:2px dashed var(--acc);border-radius:16px;padding:20px 14px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative}
+.smops{border:2px dashed var(--acc);border-radius:5px;padding:20px 14px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative}
 .smops::before{content:"Operativos: libres entre sí";position:absolute;top:-11px;inset-inline-start:14px;background:var(--card);padding:0 6px;font-size:12px;font-weight:700;color:var(--accink)}
-.st2{border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:14px;background:color-mix(in srgb,var(--acc) 14%,var(--card));border:2px solid var(--acc)}
+.st2{border-radius:5px;padding:12px;text-align:center;font-weight:700;font-size:14px;background:color-mix(in srgb,var(--acc) 14%,var(--card));border:2px solid var(--acc)}
 .st2 small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .smend{display:grid;gap:10px}
 .smend .st2.c{background:color-mix(in srgb,#00a862 14%,var(--card));border-color:#00a862}.smend .st2.a{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:var(--bad)}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
-.mods div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.mods div{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:12px 14px;font-size:14px;color:var(--mute)}
 .mods b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
-.pm7{border:1px solid var(--line);border-radius:14px;overflow:auto;background:var(--card);font-size:13px}
+.pm7{border:1px solid var(--line);border-radius:5px;overflow:auto;background:var(--card);font-size:13px}
 .pm7>div{display:grid;grid-template-columns:minmax(14em,2fr) repeat(6,minmax(5.6em,1fr));min-width:680px;border-top:1px solid var(--line)}
 .pm7>div:first-child{border-top:0;background:var(--mist);font-weight:700}
 .pm7 span{padding:8px 8px}.pm7 span:not(:first-child){text-align:center}.pm7 .y{color:#00a862;font-weight:700}
@@ -318,40 +347,40 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
   <div class="pm7" id="sgPm"></div>
   <p class="note">El backend valida cada acción con una sola matriz de capacidades, independiente de lo que muestre la interfaz. Sistema real en producción: no incluye código ni datos de clientes.</p>
 </div>
-<div class="wrap"><div class="rel"><div class="lbl" style="font-size:15px;color:var(--ink)">Conceptos que aplica este proyecto</div><div class="relg"><a href="#gobernanza" style="--t:#0a8a8f"><b>Gobernanza con gateway</b><span>Perfiles, permisos validados en el backend y un asistente de IA que solo ve lo que el usuario puede ver.</span></a><a href="#automatizacion" style="--t:#ea5b25"><b>Automatización</b><span>Importación de oportunidades desde el CRM con vista previa y confirmación.</span></a></div></div></div>
+<div class="wrap"><div class="rel"><div class="lbl" style="font-size:15px;color:var(--ink)">Conceptos que aplica este proyecto</div><div class="relg"><a href="#gobernanza" style="--t:#0a8a8f"><b>Gobernanza con gateway</b><span>Perfiles, permisos validados en el backend y un asistente de IA que solo ve lo que el usuario puede ver.</span></a><a href="#automatizacion" style="--t:#b86200"><b>Automatización</b><span>Importación de oportunidades desde el CRM con vista previa y confirmación.</span></a></div></div></div>
 </section>
 
 <style>
-#call-center{--acc:#b8324f;--accink:light-dark(#9a2440,#ff9db0);--mist:light-dark(#fdf0f2,#260c12);--line:light-dark(#f0d3d9,#4a2029);background:var(--mist)}
+#call-center{--acc:#00804a;--accink:light-dark(#006b3e,#6fd9a8);--band:var(--l-call)}
 .ccd{position:relative;padding-top:86px}
 .ccx{position:absolute;top:0;inset-inline-end:clamp(10px,9%,140px);display:flex;align-items:center;gap:14px}
 .ccx .nd{border-style:dashed}
 .ccx span{font-size:13px;color:var(--mute);max-width:16em;text-align:end}
 .ccx::after{content:"";position:absolute;inset-inline-end:50px;top:100%;height:30px;border-inline-start:2px dashed var(--mute)}
-.ccf{border:2px solid var(--acc);border-radius:20px;padding:clamp(14px,2vw,22px);background:color-mix(in srgb,var(--acc) 4%,var(--card))}
+.ccf{border:2px solid var(--acc);border-radius:5px;padding:clamp(14px,2vw,22px);background:color-mix(in srgb,var(--acc) 4%,var(--card))}
 .ccf>h3{font-size:17px;margin-bottom:14px}
 .ccp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;position:relative}
-.nd{background:var(--card);border:2px solid var(--t);border-radius:14px;padding:12px;text-align:center;position:relative}
-.nd b{display:block;font:700 16px/1.2 "Space Grotesk",sans-serif}.nd span{font-size:13px;color:var(--mute)}
+.nd{background:var(--card);border:2px solid var(--t);border-radius:5px;padding:12px;text-align:center;position:relative}
+.nd b{display:block;font:700 16px/1.2 Overpass,sans-serif}.nd span{font-size:13px;color:var(--mute)}
 .ccp .nd:not(:last-child)::after{content:"";position:absolute;inset-inline-start:100%;top:50%;width:26px;border-top:2px solid var(--mute)}
 .ccp .nd:not(:last-child)::before{content:"";position:absolute;inset-inline-start:calc(100% + 18px);top:calc(50% - 5px);border:5px solid transparent;border-inline-start:8px solid var(--mute)}
 .ccr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-.ccr h4,.ccf .ccrl{grid-column:1/-1;margin:0;font:700 15px "Space Grotesk",sans-serif}
+.ccr h4,.ccf .ccrl{grid-column:1/-1;margin:0;font:700 15px Overpass,sans-serif}
 .ccnote{text-align:center;font-size:13px;color:var(--mute);margin:12px 0 0}
 .facts2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(22px,3vw,32px)}
-.facts2>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.facts2 h4{margin:0 0 6px;font:700 16px "Space Grotesk",sans-serif}.facts2 p{margin:0;font-size:15px;color:var(--mute)}
+.facts2>div{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:16px}
+.facts2 h4{margin:0 0 6px;font:700 16px Overpass,sans-serif}.facts2 p{margin:0;font-size:15px;color:var(--mute)}
 .bsim{display:grid;gap:10px;margin-top:14px}
-.bbar{height:34px;border-radius:10px;background:var(--line);overflow:hidden;display:flex}
+.bbar{height:34px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
 .bbar i{display:block;height:100%;transition:width .5s}.bbar i:first-child{background:var(--acc)}.bbar i:last-child{background:repeating-linear-gradient(45deg,#7a8a99 0 8px,#94a3b1 8px 16px)}
 .blg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}.blg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
 .rolesb{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .rolesb button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.rview{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;min-height:190px}
-.rview h4{margin:0 0 8px;font:700 16px "Space Grotesk",sans-serif}
+.rview{border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:14px;min-height:190px}
+.rview h4{margin:0 0 8px;font:700 16px Overpass,sans-serif}
 .rrow{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;font-size:14px;padding:7px 0;border-top:1px solid var(--line)}
 .rrow span:first-child{color:var(--mute);font-variant-numeric:tabular-nums}
-.pm{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);font-size:14px}
+.pm{display:grid;gap:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--card);font-size:14px}
 .pm>div{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
 .pm>div:first-child{border-top:0;font-weight:700;background:var(--mist)}
 .pm span{padding:9px 10px}.pm span:not(:first-child){text-align:center}
@@ -379,13 +408,13 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
           <div class="nd" style="--t:#e0a100"><b>Cola batch</b><span>agrupa las llamadas</span></div>
           <div class="nd" style="--t:#2f6fed"><b>WhisperX</b><span>transcribe el audio</span></div>
           <div class="nd" style="--t:#c2187a"><b>LLM local</b><span>analiza la transcripción</span></div>
-          <div class="nd" style="--t:#ea5b25"><b>Resultados</b><span>análisis y feedback</span></div>
+          <div class="nd" style="--t:#b86200"><b>Resultados</b><span>análisis y feedback</span></div>
         </div>
         <div class="ccr">
           <h4>Acceso según el rol</h4>
           <div class="nd" style="--t:#2f6fed"><b>Usuarios</b><span>organizados en equipos</span></div>
           <div class="nd" style="--t:#00a862"><b>Jefes de equipo</b><span>revisan el feedback del sistema</span></div>
-          <div class="nd" style="--t:#ea5b25"><b>Administradores</b><span>gestionan usuarios y revisan los logs</span></div>
+          <div class="nd" style="--t:#b86200"><b>Administradores</b><span>gestionan usuarios y revisan los logs</span></div>
           <div class="nd" style="--t:#c2187a"><b>Auditores</b><span>solo ven el historial de accesos</span></div>
         </div>
         <p class="ccnote">Cada rol ve solo lo que necesita, y los accesos quedan registrados.</p>
@@ -437,17 +466,17 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 .pipe span{font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--mist);color:var(--mute);transition:background .2s,color .2s}
 .pipe span.on{background:var(--acc);color:#fff}
 .res{display:grid;gap:10px}
-.hit{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.hit{border:1px solid var(--line);border-radius:5px;padding:12px 14px}
 .hit.dim{opacity:.45}
 .hit .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
-.hit .top b{font-family:"Space Grotesk",sans-serif;font-size:16px}
+.hit .top b{font-family:Overpass,sans-serif;font-size:16px}
 .hit .bar{height:6px;border-radius:9px;background:var(--line);margin:8px 0}.hit .bar i{display:block;height:100%;border-radius:9px;background:var(--acc)}
 .hit p{margin:0;font-size:14px;color:var(--mute)}
 .hit{background:var(--card)}
 .dep{font-style:normal;font-weight:600;font-size:12px;padding:2px 8px;border-radius:99px;margin-inline-end:6px;background:color-mix(in srgb,var(--t) 16%,transparent);color:color-mix(in srgb,var(--t) 75%,var(--ink))}
 .pipe span:nth-child(1).on{background:#e0a100}.pipe span:nth-child(2).on{background:#0a9396}.pipe span:nth-child(3).on{background:#2f6fed}.pipe span:nth-child(4).on{background:#4c5bd4}.pipe span:nth-child(5).on{background:#c2187a}.pipe span:nth-child(6).on{background:#00a862}
 mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:var(--ink);border-radius:3px;padding:0 2px}
-.ans{border-radius:14px;padding:16px;background:var(--mist);font-size:16px}
+.ans{border-radius:5px;padding:16px;background:var(--mist);font-size:16px}
 .ans.solo{background:transparent;border:1px dashed var(--line);color:var(--mute)}
 .ans .who{font-size:13px;font-weight:600;color:var(--accink);margin-bottom:6px}
 .ans.solo .who{color:var(--mute)}
@@ -492,31 +521,31 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 </div></section>
 
 <style>
-#fs-vs-rag{--acc:#4c5bd4;--accink:light-dark(#3442b0,#a3adff);--mist:light-dark(#eef0fc,#10132a);--line:light-dark(#d6daf4,#262c55);background:var(--mist)}
+#fs-vs-rag{--acc:light-dark(#2a2c33,#5c6270);--accink:light-dark(#2a2c33,#d9dbe1)}
 .how2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:clamp(24px,3vw,36px)}
 .how2 .box h3{display:flex;gap:10px;align-items:center}.how2 .box h3 i{width:12px;height:12px;border-radius:50%;background:var(--t)}
 .how2 ol{margin:10px 0 0;padding-inline-start:20px;font-size:15px}.how2 li{margin:4px 0}
 .how2 .pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;font-size:14px}
 .how2 .pc b{display:block;margin-bottom:2px}.how2 .pc ul{margin:0;padding-inline-start:18px;color:var(--mute)}
 .lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
-.lane{border:2px solid var(--t);border-radius:16px;padding:16px;background:color-mix(in srgb,var(--t) 5%,var(--card));display:flex;flex-direction:column;gap:10px}
+.lane{border:2px solid var(--t);border-radius:5px;padding:16px;background:color-mix(in srgb,var(--t) 5%,var(--card));display:flex;flex-direction:column;gap:10px}
 .lane h3{font-size:18px;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
-.term{background:#0d1020;color:#d8dcf5;border-radius:12px;padding:12px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;min-height:150px;white-space:pre-wrap;overflow-wrap:anywhere}
+.term{background:#0d1020;color:#d8dcf5;border-radius:5px;padding:12px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;min-height:150px;white-space:pre-wrap;overflow-wrap:anywhere}
 .term .c{color:#9fe0b0}.term .d{color:#8b92b8}
 .rhit{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
 .rhit .bar{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line)}.rhit .bar i{display:block;height:100%;border-radius:9px;background:var(--t)}
 .rhit em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;color:var(--mute)}
-.fans{border-radius:12px;padding:12px;background:var(--bg);font-size:15px}
+.fans{border-radius:5px;padding:12px;background:var(--bg);font-size:15px}
 .st{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff;margin-bottom:6px}
 .st.ok{background:#00a862}.st.warn{background:#c27c0e}.st.bad{background:var(--bad)}
 .mets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.mets div{font-size:12px;color:var(--mute)}.mets b{display:block;font:700 19px/1.15 "Space Grotesk",sans-serif;color:var(--ink)}
+.mets div{font-size:12px;color:var(--mute)}.mets b{display:block;font:700 19px/1.15 Overpass,sans-serif;color:var(--ink)}
 .fsq{display:flex;flex-direction:column;gap:8px}
 .fsq button{text-align:start;font-weight:500;height:auto;padding:10px 14px}
 .fsq button[aria-current=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));font-weight:600}
 .fsnote{font-size:14px;color:var(--mute);margin:4px 0 0}
-.fsv{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--acc);color:#fff;font-size:16px}
-.vs{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.fsv{margin-top:14px;padding:14px 16px;border-radius:5px;background:var(--acc);color:#fff;font-size:16px}
+.vs{display:grid;gap:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--card)}
 .vs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:14px;padding:12px 16px;border-top:1px solid var(--line);font-size:15px;align-items:start}
 .vs>div:first-child{border-top:0;font-weight:700;background:var(--mist)}
 .vs .w{font-weight:600}.vs .w::after{content:" · mejor";font-size:12px;color:var(--accink)}
@@ -575,20 +604,20 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 </div></section>
 
 <style>
-#contexto-sesiones{--acc:#5f7f16;--accink:light-dark(#4a6410,#b9d97a);--mist:light-dark(#f4f8ea,#151b0a);--line:light-dark(#dfe8c8,#2f3a1c);background:var(--mist)}
+#contexto-sesiones{--acc:light-dark(#2a2c33,#5c6270);--accink:light-dark(#2a2c33,#d9dbe1)}
 .flows{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:clamp(24px,3vw,36px)}
-.flow{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--t);border-radius:18px;padding:18px}
+.flow{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--t);border-radius:5px;padding:18px}
 .flow h3{font-size:19px}.flow .sub{font-size:14px;color:var(--mute);margin:2px 0 14px}
 .fl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.fn{border:2px solid var(--c,var(--line));border-radius:12px;padding:8px 10px;font-size:14px;font-weight:600;background:var(--bg);text-align:center;line-height:1.25}
+.fn{border:2px solid var(--c,var(--line));border-radius:5px;padding:8px 10px;font-size:14px;font-weight:600;background:var(--bg);text-align:center;line-height:1.25}
 .fn small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .fa{color:var(--mute);font-weight:700}
 .fstack{display:grid;gap:4px}
 .loop{margin-top:10px;font-size:13px;color:var(--accink);font-weight:600}
-.flow .best{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--mist);font-size:15px}
+.flow .best{margin-top:14px;padding:10px 12px;border-radius:5px;background:var(--mist);font-size:15px}
 .strips{display:grid;gap:10px;margin-bottom:clamp(24px,3vw,36px)}
-.strip{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,15em);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-.strip h4{margin:0;font:700 16px "Space Grotesk",sans-serif}
+.strip{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,15em);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:12px 16px}
+.strip h4{margin:0;font:700 16px Overpass,sans-serif}
 .strip .wh{display:flex;gap:6px;margin-top:4px}.strip .wh span{font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--mist);color:var(--accink)}
 .bl{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .bl i{font-style:normal;font-size:12px;font-weight:700;min-width:30px;height:30px;padding:0 8px;border-radius:7px;display:inline-grid;place-items:center;background:var(--acc);color:#fff}
@@ -597,7 +626,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .bl i.id{background:var(--bg);color:var(--ink);border:2px solid var(--ink)}
 .bl .ar{font-size:13px;color:var(--mute)}
 .strip p{margin:0;font-size:14px;color:var(--mute)}
-.rmx{display:grid;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.rmx{display:grid;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--card)}
 .rmx>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.5fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:11px 16px;border-top:1px solid var(--line);font-size:14px;align-items:center}
 .rmx>div:first-child{border-top:0;font-weight:700;background:var(--mist)}
 .rmx .ty{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;justify-self:start;color:#fff;background:var(--t);font-style:normal}
@@ -608,7 +637,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .cxch div.tr i.u{background:var(--bad)}
 .cxax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px;gap:8px}
 .cxlim{position:relative}.cxlim::before{content:"";position:absolute;inset-inline:0;top:8px;border-top:2px dashed var(--bad);opacity:.6}
-.mx{border:1px solid var(--line);border-radius:16px;overflow:auto;background:var(--card)}
+.mx{border:1px solid var(--line);border-radius:5px;overflow:auto;background:var(--card)}
 .mh,.mr{display:grid;grid-template-columns:minmax(10em,1.6fr) repeat(7,minmax(5.2em,1fr)) minmax(11em,1.6fr);min-width:900px}
 .mh{background:var(--mist);font-size:13px;font-weight:700}.mh span{padding:10px 8px;text-align:center}.mh span:first-child,.mh span:last-child{text-align:start}
 .mr{border-top:1px solid var(--line);align-items:center}
@@ -617,8 +646,8 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .mc{margin:6px 3px;padding:7px 4px!important;border-radius:8px;font-size:12px;font-weight:700;text-align:center;color:#fff}
 .mc.env{background:var(--acc)}.mc.new{background:var(--ink);color:var(--bg)}.mc.olv{background:transparent;color:var(--mute);border:2px dashed var(--line);text-decoration:line-through}
 .mc.res{background:#c27c0e}.mc.rec{background:#2f6fed}.mc.cac{background:color-mix(in srgb,var(--acc) 30%,transparent);color:var(--ink)}.mc.prov{background:#4c5563}
-.deg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,26px);margin-bottom:clamp(24px,3vw,36px)}
-.deg h3{margin-bottom:8px}.deg p{color:var(--mute);margin:0 0 6px}.deg .rec2{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--mist);color:var(--ink)}
+.deg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:clamp(16px,2.4vw,26px);margin-bottom:clamp(24px,3vw,36px)}
+.deg h3{margin-bottom:8px}.deg p{color:var(--mute);margin:0 0 6px}.deg .rec2{margin-top:12px;padding:10px 12px;border-radius:5px;background:var(--mist);color:var(--ink)}
 .degb{display:grid;gap:8px;margin-top:8px}
 .degb div{display:grid;grid-template-columns:4em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
 .degb b{display:block;height:20px;border-radius:6px;background:var(--line);overflow:hidden}.degb i{display:block;height:100%}
@@ -640,7 +669,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .c4ax .sc{position:relative}.c4ax em{position:absolute;top:6px;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:600;color:#c27c0e;white-space:nowrap}.c4ax em:last-child{transform:translateX(-100%);color:var(--bad)}
 @media(max-width:900px){.c4h{display:none}.c4ax{display:none}.c4r{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.c4r .nm,.c4r .c4g{grid-column:1/-1}.c4r>span{display:grid;font-size:13px}.c4r>span small{font-size:11px;color:var(--mute)}}
 @media(min-width:901px){.c4r>span small{display:none}}
-.ux{border:1px solid var(--line);border-radius:16px;overflow:auto;background:var(--card)}
+.ux{border:1px solid var(--line);border-radius:5px;overflow:auto;background:var(--card)}
 .uh,.ur{display:grid;grid-template-columns:minmax(9.5em,1.4fr) repeat(7,minmax(5.6em,1fr)) minmax(10em,1.5fr);min-width:880px;align-items:center}
 .uh{background:var(--mist);font-size:12px;font-weight:700}.uh span{padding:10px 6px;text-align:center}.uh span:first-child,.uh span:last-child{text-align:start;padding-inline:12px}
 .ur{border-top:1px solid var(--line)}.un{padding:10px 12px;display:grid;gap:4px}.un b{font-size:14px}
@@ -658,7 +687,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .c4sum span{white-space:nowrap}
 .c4bar{height:14px!important}
 .gov4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.gov4 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.gov4 div{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:12px 14px;font-size:14px;color:var(--mute)}
 .gov4 b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 @media(max-width:900px){.flows{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:minmax(0,1fr);gap:8px}.gov4{grid-template-columns:repeat(2,minmax(0,1fr))}.rmx>div{grid-template-columns:minmax(0,1fr) auto}.rmx>div:first-child{display:none}.rmx>div>div{grid-column:1/-1}.rmx>div>div::before{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:3px}.rmx>div>div:nth-of-type(1)::before{content:"Nube"}.rmx>div>div:nth-of-type(2)::before{content:"On-premise"}}
 </style>
@@ -672,7 +701,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
     <div class="flow" style="--t:#4c5563"><h3>Consultas de sistema</h3><p class="sub">Un proceso: analizar llamadas, clasificar correos</p>
       <div class="fl"><div class="fn" style="--c:#4c5563">Proceso<small>batch</small></div><span class="fa">→</span>
         <div class="fstack"><div class="fn" style="--c:color-mix(in srgb,var(--acc) 45%,transparent)">Instrucciones fijas<small>desde la caché</small></div><div class="fn" style="--c:var(--acc)">Caso nuevo</div></div><span class="fa">→</span>
-        <div class="fn" style="--c:#c2187a">LLM</div><span class="fa">→</span><div class="fn" style="--c:#ea5b25">Resultado<small>se guarda</small></div></div>
+        <div class="fn" style="--c:#c2187a">LLM</div><span class="fa">→</span><div class="fn" style="--c:#b86200">Resultado<small>se guarda</small></div></div>
       <p class="loop">Sin memoria: cada caso empieza de cero</p>
       <p class="best"><b>Mejor opción:</b> sin estado + caché de prefijo</p></div>
     <div class="flow" style="--t:#5f7f16"><h3>Consultas de usuario</h3><p class="sub">Una persona conversando en un chat</p>
@@ -731,8 +760,8 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 #wf{width:100%;height:auto;display:block}
 #wf .n rect{fill:var(--card);stroke:var(--line);stroke-width:2;transition:fill .2s,stroke .2s}
 #wf .n{cursor:pointer}
-#wf .n .a{font:12px Inter,sans-serif;fill:var(--mute)}
-#wf .n .b{font:700 15px "Space Grotesk",sans-serif;fill:var(--ink)}
+#wf .n .a{font:12px Overpass,sans-serif;fill:var(--mute)}
+#wf .n .b{font:700 15px Overpass,sans-serif;fill:var(--ink)}
 #wf .n.run rect{stroke:var(--acc);stroke-width:3}
 #wf .n.ok rect{fill:color-mix(in srgb,var(--acc) 16%,var(--card));stroke:var(--acc)}
 #wf .n.err rect{fill:color-mix(in srgb,var(--bad) 16%,var(--card));stroke:var(--bad);stroke-width:2.5}
@@ -740,7 +769,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 #wf .n.sel rect{stroke-width:3.5}
 #wf .ed{stroke:var(--line);stroke-width:2;fill:none}
 #wf .ed.on{stroke:var(--acc);stroke-width:3}
-#wf .el{font:600 12px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:5px}
+#wf .el{font:600 12px Overpass,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:5px}
 .log{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:6px;max-height:260px;overflow:auto}
 .log li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px}
 .log li span{color:var(--mute);font-variant-numeric:tabular-nums}
@@ -748,7 +777,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}
 .chk input{width:20px;height:20px}
 </style>
-<section class="proj" id="automatizacion" style="background:var(--mist)"><div class="wrap">
+<section class="proj" id="automatizacion"><div class="wrap">
   <div class="ph">
     <div><div class="k">Proyecto 4</div><h2>Automatización de soporte con n8n</h2></div>
     <div>
@@ -785,7 +814,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 </div></section>
 
 <style>
-#rt{display:block;width:100%;aspect-ratio:16/10;border-radius:14px;background:var(--mist)}
+#rt{display:block;width:100%;aspect-ratio:16/10;border-radius:5px;background:var(--mist)}
 @media(max-width:600px){#rt{aspect-ratio:1}}
 .deps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .share{display:grid;gap:8px;margin-top:8px}
@@ -843,34 +872,31 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .skills{display:grid;gap:14px;margin-top:14px}
 .sk{display:grid;grid-template-columns:10em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
 .sk div{height:10px;border-radius:99px;background:var(--line)}.sk div i{display:block;height:100%;border-radius:99px;background:var(--acc)}
-.tl{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
-.tl li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px}
-.tl b{font-family:"Space Grotesk",sans-serif;color:var(--accink)}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
-#gobernanza{--acc:#0a8a8f;--accink:light-dark(#06676b,#5fd4d8);--mist:light-dark(#e8f7f7,#0a1f20);--line:light-dark(#cde7e7,#1c3d3e);background:var(--mist)}
-#hibrido{--acc:#c27c0e;--accink:light-dark(#8a5500,#f5b94a);--mist:light-dark(#fdf5e6,#241a08);--line:light-dark(#efdfc0,#45361a);background:var(--mist)}
+#gobernanza{--acc:light-dark(#2a2c33,#5c6270);--accink:light-dark(#2a2c33,#d9dbe1)}
+#hibrido{--acc:light-dark(#2a2c33,#5c6270);--accink:light-dark(#2a2c33,#d9dbe1)}
 .pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:clamp(24px,3vw,36px)}
-.pillar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:18px}
 .pillar h3{font-size:17px;display:flex;gap:10px;align-items:center}
 .pillar h3 i{width:12px;height:12px;border-radius:50%;background:var(--t);flex:none}
 .pillar p{margin:8px 0 0;font-size:15px;color:var(--mute)}
 .pillar code{font-size:13px;color:var(--ink)}
 .gsteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:16px 0}
-.gs{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);font-size:13px;transition:background .2s,border-color .2s}
+.gs{border:1px solid var(--line);border-radius:5px;padding:10px;background:var(--bg);font-size:13px;transition:background .2s,border-color .2s}
 .gs b{display:block;font-size:14px;margin-bottom:4px}.gs span{color:var(--mute)}
 .gs.ok{border-color:#00a862;background:color-mix(in srgb,#00a862 12%,var(--card))}
 .gs.warn{border-color:#e0a100;background:color-mix(in srgb,#e0a100 14%,var(--card))}
 .gs.block{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
 .gs.skip{opacity:.4}.gs.run{border-color:var(--acc);border-width:2px}
-.verdict{font:700 22px/1.2 "Space Grotesk",sans-serif;margin:4px 0 8px}
+.verdict{font:700 22px/1.2 Overpass,sans-serif;margin:4px 0 8px}
 .budg{display:grid;gap:10px}
 .budg div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 9.5em;gap:10px;align-items:center;font-size:14px}
 .budg b{display:block;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.budg i{display:block;height:100%;background:var(--acc);transition:width .3s}
 .budg em{font-style:normal;text-align:end;color:var(--mute);font-variant-numeric:tabular-nums}
 .roll{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;counter-reset:r}
-.roll li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:15px;counter-increment:r}
+.roll li{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:14px;font-size:15px;counter-increment:r}
 .roll li::before{content:counter(r);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:13px;margin-bottom:8px}
 .roll li b{display:block}.roll li span{color:var(--mute);font-size:14px}
 @media(max-width:900px){.gsteps{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -941,21 +967,21 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .cmp .bars i{display:block;height:100%;border-radius:9px}
 .cmp strong{font-size:15px}
 .cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .case h3{font-size:17px}.case p{margin:0;font-size:15px;color:var(--mute)}
 .badge{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff;background:var(--t)}
 .case .int{color:var(--ink);font-size:14px;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
 .arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:0;align-items:stretch}
-.zone{border-radius:18px;padding:18px;border:2px solid var(--t);background:color-mix(in srgb,var(--t) 8%,var(--card))}
+.zone{border-radius:5px;padding:18px;border:2px solid var(--t);background:color-mix(in srgb,var(--t) 8%,var(--card))}
 .zone h3{font-size:18px;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
 .zone ul{margin:10px 0 0;padding-inline-start:18px;font-size:14px}.zone li{margin:4px 0}
 .bridge{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:14px;position:relative}
 .bridge::before{content:"";position:absolute;inset-inline:0;top:50%;border-top:3px dashed var(--acc)}
-.bridge .gw{position:relative;background:var(--acc);color:#fff;border-radius:14px;padding:12px 14px;text-align:center;font-weight:700;font-family:"Space Grotesk",sans-serif}
-.bridge .gw span{display:block;font:500 13px Inter,sans-serif;opacity:.9}
+.bridge .gw{position:relative;background:var(--acc);color:#fff;border-radius:5px;padding:12px 14px;text-align:center;font-weight:700;font-family:Overpass,sans-serif}
+.bridge .gw span{display:block;font:500 13px Overpass,sans-serif;opacity:.9}
 .bridge small{position:relative;background:var(--mist);padding:2px 8px;border-radius:8px;font-size:12px;color:var(--mute);text-align:center}
 .pat{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
-.pat li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:15px}
+.pat li{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:14px;font-size:15px}
 .pat b{display:block;margin-bottom:4px}.pat span{color:var(--mute);font-size:14px}
 .hyout{display:grid;gap:10px;margin-top:8px}
 .hyout .row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
@@ -1012,21 +1038,21 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 </div></section>
 
 <style>
-#modelos-locales{--acc:#4c5563;--accink:light-dark(#3a4150,#c4cbd8);--mist:light-dark(#f0f2f5,#13161b);--line:light-dark(#dadfe6,#2b313b);background:var(--mist)}
+#modelos-locales{--acc:light-dark(#2a2c33,#5c6270);--accink:light-dark(#2a2c33,#d9dbe1)}
 .eng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:clamp(24px,3vw,36px)}
-.engc{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--t);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.engc{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--t);border-radius:5px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .engc h3{font-size:20px}.engc .tg{font-size:13px;font-weight:600;color:color-mix(in srgb,var(--t) 70%,var(--ink))}
 .engc ul{margin:4px 0 0;padding-inline-start:18px;font-size:15px}.engc li{margin:3px 0}
 .engc .best{margin-top:auto;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
 .engc pre{font-size:12px;padding:10px}
 .mlout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.mlr{border:2px solid var(--t);border-radius:14px;padding:14px;background:color-mix(in srgb,var(--t) 5%,var(--card));display:grid;gap:6px}
-.mlr h4{margin:0;font:700 17px "Space Grotesk",sans-serif}
-.mlr .big{font:700 24px/1.1 "Space Grotesk",sans-serif}.mlr .sm{font-size:13px;color:var(--mute)}
+.mlr{border:2px solid var(--t);border-radius:5px;padding:14px;background:color-mix(in srgb,var(--t) 5%,var(--card));display:grid;gap:6px}
+.mlr h4{margin:0;font:700 17px Overpass,sans-serif}
+.mlr .big{font:700 24px/1.1 Overpass,sans-serif}.mlr .sm{font-size:13px;color:var(--mute)}
 .mlr.no{opacity:.55}
 .mem{margin-top:14px}.mem b{display:block;height:16px;border-radius:9px;background:var(--line);overflow:hidden;position:relative}
 .mem i{display:block;height:100%;transition:width .3s}
-.mlv{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--acc);color:#fff}
+.mlv{margin-top:14px;padding:14px 16px;border-radius:5px;background:var(--acc);color:#fff}
 @media(max-width:1000px){.eng,.mlout{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="proj" id="modelos-locales"><div class="wrap">
@@ -1092,33 +1118,33 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 
 
 <style>
-#contacto{padding-block:clamp(48px,7vw,88px)}
+#contacto{background:#1f2127;color:#fff;display:grid;align-content:center;padding-block:clamp(48px,7vw,88px)}#contacto>.wrap{width:100%}#contacto h2{font-size:clamp(38px,5.6vw,76px);font-weight:900;letter-spacing:-.03em;line-height:1}#contacto .pn{display:none}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.contact p{color:var(--mute);font-size:17px}
-.clinks{display:grid;gap:10px}
-.clinks a{display:flex;justify-content:space-between;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);font-weight:600;flex-wrap:wrap}
-.clinks a span{color:var(--mute);font-weight:400}
-.clinks a:hover{border-color:var(--acc)}
-footer{background:var(--ink);color:var(--bg);padding-block:22px;font-size:14px;border-top:8px solid;border-image:linear-gradient(90deg,#2f6fed 0 20%,#ea5b25 20% 40%,#c2187a 40% 60%,#00a862 60% 80%,#e0a100 80%) 1}
+.contact p{font-size:18px}
+.clinks a{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding:20px 0;border-top:7px solid var(--c);color:#fff;font-weight:800;font-size:24px;text-decoration:none}
+.clinks a span{font-weight:400;font-size:16px;overflow-wrap:anywhere}.clinks a:hover{text-decoration:underline}
+footer{background:#15161a;color:#fff;padding-block:22px;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
-#certificaciones{padding-block:clamp(48px,7vw,88px);border-bottom:1px solid var(--line)}
-.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
-.cert{border:1px solid var(--line);border-radius:18px;padding:20px;background:color-mix(in srgb,var(--t) 6%,var(--card));display:flex;flex-direction:column;gap:8px}
-.cert h3{font-size:19px}
+#certificaciones{padding-bottom:clamp(40px,6vw,72px)}
+.certs{display:grid}
+.cert{border-top:3px solid var(--ink);padding:22px 0 30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px clamp(24px,5vw,72px)}
+.cert>*{grid-column:1}.cert>p:not(.id){grid-column:2}.cert>p:not(.id):not(.ap){grid-row:1/span 3}
+@media(max-width:760px){.cert{grid-template-columns:minmax(0,1fr)}.cert>p:not(.id){grid-column:1}.cert>p:not(.id):not(.ap){grid-row:auto}}
+.cert h3{font-size:clamp(20px,2vw,26px)}
 .cert p{margin:0;font-size:15px;color:var(--mute)}
-.cert .ap{color:var(--ink);margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.cert .ap{color:var(--ink);margin-top:4px}
 .cert .ap b{color:color-mix(in srgb,var(--t) 70%,var(--ink))}
-.ci{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.ci{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
 .iss{font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--t) 18%,transparent);color:color-mix(in srgb,var(--t) 70%,var(--ink))}
 .dt{color:var(--mute)}.cert .id{font-size:12px;font-variant-numeric:tabular-nums}
 .csum{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 28px}
-.csum b{display:block;font:700 34px/1 "Space Grotesk",sans-serif}.csum span{font-size:13px;color:var(--mute)}
+.csum b{display:block;font:700 34px/1 Overpass,sans-serif}.csum span{font-size:13px;color:var(--mute)}
 </style>
 <section id="certificaciones"><div class="wrap">
-  <div class="ph" style="margin-bottom:0"><div><div class="k">Validado por fabricantes</div><h2>Certificaciones</h2></div>
+  <div class="ph"><div><div class="k">Validado por fabricantes</div><h2>Certificaciones</h2></div>
   <div><p>Certificaciones en IA generativa, infraestructura para IA, nube y datos. Cada una cubre una capa distinta de las soluciones que muestro arriba: desde la GPU donde corre el modelo hasta los datos que alimentan al asistente.</p></div></div>
   <div class="csum"><div><b>7</b><span>certificaciones</span></div><div><b style="color:#76b900">2</b><span>NVIDIA</span></div><div><b style="color:#e5484d">2</b><span>Huawei Cloud</span></div><div><b style="color:#0a9396">1</b><span>Hitachi Vantara</span></div></div>
   <div class="certs"><article class="cert" style="--t:#76b900"><div class="ci"><span class="iss">NVIDIA</span><span class="dt">nov 2026 · vence nov 2028</span></div><h3>NVIDIA-Certified Associate: Generative AI LLMs</h3><p class="id">ID 200293126</p><p>Fundamentos para desarrollar, integrar y mantener aplicaciones con IA generativa y LLMs: machine learning y redes neuronales, prompt engineering, análisis de datos, experimentación y evaluación de modelos, desarrollo de software e IA confiable.</p><p class="ap"><b>Qué aporta:</b> La base técnica de los asistentes RAG y agentes de este portafolio: elegir el modelo correcto, diseñar el prompt y medir si la respuesta es buena.</p></article><article class="cert" style="--t:#e5484d"><div class="ci"><span class="iss">Huawei</span><span class="dt">ago 2026 · vence ago 2029</span></div><h3>Huawei Certified Cloud Computing Developer Associate (HCCDA – Tech Essentials)</h3><p class="id">ID HWENDCTEDA00238676286</p><p>Servicios esenciales de Huawei Cloud: conceptos de nube, cómputo, redes, almacenamiento, bases de datos, seguridad y operación básica de la plataforma.</p><p class="ap"><b>Qué aporta:</b> Diseñar la infraestructura cloud donde corren las soluciones de IA, también para clientes que usan Huawei Cloud.</p></article><article class="cert" style="--t:#76b900"><div class="ci"><span class="iss">NVIDIA</span><span class="dt">jul 2026 · vence jul 2028</span></div><h3>NVIDIA-Certified Associate: AI Infrastructure and Operations</h3><p>Infraestructura para IA en data centers y on-premise: arquitectura de GPU frente a CPU, entrenamiento frente a inferencia, cómputo, red y almacenamiento acelerados, escalamiento de clústeres y su operación y monitoreo.</p><p class="ap"><b>Qué aporta:</b> Dimensionar el hardware para consumir modelos de forma privada on-premise, como el Llama local que aparece en el router LiteLLM.</p></article><article class="cert" style="--t:#e5484d"><div class="ci"><span class="iss">Huawei</span><span class="dt">jun 2026 · vence jun 2028</span></div><h3>Technical Professional Exam – Huawei Cloud</h3><p class="id">ID HWENCCBP893644</p><p>Valida conocimientos técnicos sobre los servicios y soluciones de Huawei Cloud para proponerlos y diseñarlos junto a clientes.</p><p class="ap"><b>Qué aporta:</b> Respaldo técnico para la preventa y el diseño de soluciones sobre Huawei Cloud.</p></article><article class="cert" style="--t:#0a9396"><div class="ci"><span class="iss">Hitachi Vantara</span><span class="dt">feb 2026 · vence feb 2028</span></div><h3>Hitachi Qualified Professional – Presales Data Operations</h3><p>Portafolio de gestión de datos Pentaho+: integración de datos, catálogo, calidad, optimización y analítica, con gobierno de datos y DataOps en nube híbrida.</p><p class="ap"><b>Qué aporta:</b> Los datos limpios y gobernados son la materia prima de un RAG confiable: esta certificación cubre cómo prepararlos y moverlos.</p></article><article class="cert" style="--t:#e0a100"><div class="ci"><span class="iss">Certiprof</span><span class="dt">jun 2024</span></div><h3>Scrum Foundation Professional Certificate</h3><p class="id">ID 97201376</p><p>Marco Scrum: roles, eventos, artefactos y entrega incremental de valor.</p><p class="ap"><b>Qué aporta:</b> Llevar proyectos de IA en iteraciones cortas, mostrando avances al cliente desde la primera semana.</p></article><article class="cert" style="--t:#2f6fed"><div class="ci"><span class="iss">Cambridge English</span><span class="dt">jul 2019</span></div><h3>C1 Advanced – puntaje 182</h3><p>Inglés de nivel avanzado (C1 en el Marco Común Europeo) en comprensión, escritura y conversación.</p><p class="ap"><b>Qué aporta:</b> Leer documentación técnica al día, trabajar con fabricantes y clientes internacionales y rendir certificaciones en inglés.</p></article></div>
@@ -1128,9 +1154,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="contacto"><div class="wrap contact">
   <div><h2>¿Tu equipo quiere usar IA en serio?</h2><p>Conversemos sobre qué procesos se pueden automatizar, qué documentos conviene conectar, dónde conviene correr los modelos y cómo controlar su costo.</p></div>
   <div class="clinks">
-    <a href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn<span>andres-gatica-solutions-architect</span></a>
-    <a href="mailto:andresgatica3@gmail.com">Correo<span>andresgatica3@gmail.com</span></a>
-    <a href="https://github.com/PizzaConPalta" rel="noopener">GitHub<span>github.com/PizzaConPalta</span></a>
+    <a style="--c:var(--l-sigs)" href="https://www.linkedin.com/in/andres-gatica-solutions-architect/" rel="noopener">LinkedIn<span>andres-gatica-solutions-architect</span></a>
+    <a style="--c:var(--l-n8n)" href="mailto:andresgatica3@gmail.com">Correo<span>andresgatica3@gmail.com</span></a>
+    <a style="--c:var(--l-rag)" href="https://github.com/PizzaConPalta" rel="noopener">GitHub<span>github.com/PizzaConPalta</span></a>
   </div>
 </div>
 </section>
@@ -1147,8 +1173,39 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
 const SVGNS='http://www.w3.org/2000/svg';
 
+/* ---------- Mapa de la portada: proyectos = líneas, conceptos = combinaciones ---------- */
+const LINES=[
+ {id:'rag',c:'--l-rag',t:'Asistente RAG',s:'Responde citando documentos',y:90,d:'M-900 90H340L448 198H520L598 120H750L828 198H930L988 140H1072L1130 198H1205'},
+ {id:'call-center',c:'--l-call',t:'Análisis de llamadas',s:'WhisperX y LLM local en batch',y:220,d:'M-900 220H1205'},
+ {id:'automatizacion',c:'--l-n8n',t:'Automatización con n8n',s:'Clasifica y deriva correos',y:330,d:'M-900 330H370L458 242H720L878 400H1044L1180 264H1205'},
+ {id:'sigs',c:'--l-sigs',t:'SIGS',s:'En producción con 50 usuarios',y:430,d:'M-900 430H480L646 264H710L868 422H1054L1190 286H1205'},
+ {id:'routing',c:'--l-rt',t:'LLM routing con LiteLLM',s:'Un endpoint, varios modelos',y:520,d:'M-900 520H421L655 286H740L784 242H1205'}];
+const STOPS=[
+ {id:'fs-vs-rag',x:310,y:[90,90],t:['Filesystem vs RAG'],ty:64,on:['rag']},
+ {id:'contexto-sesiones',x:490,y:[198,242],t:['Contexto','de sesiones'],ty:282,on:['rag','call-center','automatizacion']},
+ {id:'gobernanza',x:686,y:[220,286],t:['Gobernanza','con gateway'],ty:166,on:['call-center','automatizacion','sigs','routing']},
+ {id:'hibrido',x:900,y:[198,242],t:['On-premise','y nube'],ty:282,on:['rag','call-center','routing']},
+ {id:'modelos-locales',x:1030,y:[220,242],t:['Servir modelos','locales'],ty:282,on:['call-center','routing']},
+ {id:'contacto',x:1200,y:[198,286],t:['Contacto'],ty:168,on:LINES.map(l=>l.id)}];
+const net=$('net');
+net.innerHTML=LINES.map(l=>`<path class="tr" data-l="${l.id}" d="${l.d}" style="stroke:var(${l.c})"/>`).join('')
+ +LINES.map(l=>`<circle class="car" r="6"/>`).join('')
+ +LINES.map(l=>`<a href="#${l.id}" data-on="${l.id}"><rect class="hitb" x="36" y="${l.y-46}" width="245" height="84"/><circle class="sg" cx="60" cy="${l.y}" r="13"/><text class="pn1" x="48" y="${l.y-24}">${l.t}</text><text class="ps" x="48" y="${l.y+33}">${l.s}</text></a>`).join('')
+ +STOPS.map(p=>`<a href="#${p.id}" data-on="${p.on.join(' ')}"><rect class="hitb" x="${p.x-55}" y="${Math.min(p.y[0]-18,p.ty-18)}" width="110" height="${Math.max(p.y[1]+18,p.ty+26)-Math.min(p.y[0]-18,p.ty-18)}"/><rect class="sg" x="${p.x-12}" y="${p.y[0]-12}" width="24" height="${p.y[1]-p.y[0]+24}" rx="12"/>${p.t.map((t,i)=>`<text class="cn" x="${p.x}" y="${p.ty+i*20}" text-anchor="middle">${t}</text>`).join('')}</a>`).join('');
+const TRK=[...net.querySelectorAll('.tr')],CARS=[...net.querySelectorAll('.car')].map((c,i)=>({c,p:TRK[i],n:TRK[i].getTotalLength(),o:i*.19}));
+function carTick(t){for(const k of CARS){const q=k.p.getPointAtLength(960+(k.n-960)*((t/15000+k.o)%1));k.c.setAttribute('cx',q.x);k.c.setAttribute('cy',q.y)}}
+carTick(5200);
+const focusNet=e=>{const a=e.target.closest?.('a[data-on]'),on=a?a.dataset.on.split(' '):[];net.classList.toggle('f',!!a);TRK.forEach(p=>p.classList.toggle('h',on.includes(p.dataset.l)))};
+net.addEventListener('pointerover',focusNet);net.addEventListener('pointerleave',focusNet);net.addEventListener('focusin',focusNet);net.addEventListener('focusout',()=>focusNet({target:{}}));
+{ // versión vertical para teléfonos: cada fila marca qué líneas paran ahí
+ const X=i=>14+i*22,R=[...LINES.map(l=>({id:l.id,t:l.t,s:l.s,on:[l.id],start:1})),...STOPS.map(p=>({id:p.id,t:p.t.join(' '),on:p.on,end:p.id==='contacto'}))];
+ $('vnet').innerHTML=R.map((r,k)=>{const ix=r.on.map(o=>LINES.findIndex(l=>l.id===o));
+  return `<li><a href="#${r.id}"><svg viewBox="0 0 118 62" aria-hidden="true">${LINES.map((l,i)=>i>k?'':`<path d="M${X(i)} ${i===k?31:-1}V${r.end?31:63}" stroke="var(${l.c})" stroke-width="10"/>`).join('')}${ix.length>1?`<path d="M${X(Math.min(...ix))} 31H${X(Math.max(...ix))}" stroke="var(--ink)" stroke-width="5"/>`:''}${ix.map(i=>`<circle cx="${X(i)}" cy="31" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>`).join('')}</svg><span>${r.t}${r.s?`<small>${r.s}</small>`:''}</span></a></li>`}).join('')}
+// franjas de color en las páginas de conceptos: las líneas que pasan por esa estación
+STOPS.forEach(p=>{const h=document.querySelector(`#${p.id} .ph`);if(h)h.insertAdjacentHTML('beforeend',`<div class="via" aria-hidden="true">${p.on.map(o=>`<i style="background:var(${LINES.find(l=>l.id===o).c})"></i>`).join('')}</div>`)});
+
 /* ---------- Diagrama de la portada ---------- */
-const AE=[[260,66,260,118,'#e0a100'],[220,178,120,236,'#2f6fed'],[300,178,400,236,'#c2187a'],[120,350,120,296,'#0a9396'],[400,296,324,350,'#10a37f'],[400,296,400,350,'#d97757'],[400,296,476,350,'#7a8a99']];
+const AE=[[260,66,260,118,'#ffb400'],[220,178,120,236,'#0a5cff'],[300,178,400,236,'#c2187a'],[120,350,120,296,'#0a9396'],[400,296,324,350,'#10a37f'],[400,296,400,350,'#d97757'],[400,296,476,350,'#7a8a99']];
 $('archE').innerHTML=AE.map(([a,b,c,d,k])=>`<line class="e" x1="${a}" y1="${b}" x2="${c}" y2="${d}" style="stroke:${k};stroke-opacity:.45"/>`).join('');
 const dots=AE.map((e,i)=>{const c=document.createElementNS(SVGNS,'circle');c.setAttribute('r','5.5');c.setAttribute('fill',e[4]);$('archD').appendChild(c);return {c,e,o:i*.37}});
 function archTick(t){for(const d of dots){const [a,b,c,e]=d.e,p=((t/1800)+d.o)%1;d.c.setAttribute('cx',a+(c-a)*p);d.c.setAttribute('cy',b+(e-b)*p)}}
@@ -1185,7 +1242,7 @@ function ragAnswer(q,k=+$('ragK').value,th=$('ragTh').value/100){
   const sents=[];ctx.forEach((h,ci)=>h.d.s.forEach(s=>{const st=terms(s);let sc=0;st.forEach(w=>{if(qt.has(w))sc+=idf(w)});if(sc>0)sents.push({s:s.trim(),sc:sc*(ci?0.7:1),c:ci+1})}));
   sents.sort((a,b)=>b.sc-a.sc);const pick=(sents.length?sents:[{s:ctx[0].d.s[0].trim(),c:1}]).slice(0,2);
   return {qt,top,ctx,text:pick.map(p=>`${p.s} [${p.c}]`).join(' '),src:[...new Set(pick.map(p=>p.c))].map(c=>ctx[c-1].d.t)}}
-const DEPC={'Atención al cliente':'#2f6fed','Personas':'#00a862','Finanzas':'#e0a100','Tecnología':'#c2187a','Operaciones':'#ea5b25','Seguridad':'#e5484d'};
+const DEPC={'Atención al cliente':'#2f6fed','Personas':'#00a862','Finanzas':'#e0a100','Tecnología':'#c2187a','Operaciones':'#b86200','Seguridad':'#e5484d'};
 const hl=(txt,qt)=>txt.split(/(\s+)/).map(w=>{const t=terms(w)[0];return t&&qt.has(t)?`<mark>${esc(w)}</mark>`:esc(w)}).join('');
 let ragBusy=0;
 async function ragSim(){const q=$('ragQ').value.trim();if(!q)return;const id=++ragBusy;const P=[...$('ragPipe').children];P.forEach(p=>p.classList.remove('on'));
@@ -1205,7 +1262,7 @@ $('ragTh').oninput=()=>{thLabel();if(!useLive('liveRag'))ragRun()};
 /* ---------- Flujo n8n ---------- */
 const WN={trig:['Gmail','Nuevo correo','Nuevo correo'],llm:['LLM · LiteLLM','Clasificar intención','Clasificar intención'],sw:['Switch','Según intención','Según intención'],rag:['RAG','Redactar respuesta','Redactar'],rep:['Gmail','Responder al cliente','Responder'],jira:['Jira','Crear ticket','Crear ticket'],sl1:['Slack','Avisar a #soporte','#soporte'],crm:['HubSpot','Crear lead','Crear lead'],sl2:['Slack','Avisar a #ventas','#ventas']};
 const WE=[['trig','llm'],['llm','sw'],['sw','rag','consulta'],['rag','rep'],['sw','jira','incidencia'],['jira','sl1'],['sw','crm','venta'],['crm','sl2']];
-const PH={trig:[10,157],llm:[205,157],sw:[400,157],rag:[610,20],rep:[820,20],jira:[610,157],sl1:[820,157],crm:[610,294],sl2:[820,294]};
+const PH={trig:[10,157],llm:[197,157],sw:[384,157],rag:[641,20],rep:[828,20],jira:[641,157],sl1:[828,157],crm:[641,294],sl2:[828,294]};
 const PV={trig:[80,0],llm:[80,92],sw:[80,184],rag:[0,300],jira:[124,300],crm:[248,300],rep:[0,404],sl1:[124,404],sl2:[248,404]};
 let ws={},we={},wo={},wsel=null,wBusy=false;
 const APPC={'Gmail':'#ea4335','LLM · LiteLLM':'#c2187a','Switch':'#6b7680','RAG':'#2f6fed','Jira':'#0c66e4','Slack':'#e01e5a','HubSpot':'#ff7a59'};
@@ -1257,7 +1314,7 @@ $('wf').onkeydown=e=>{const g=e.target.closest('.n');if(g&&(e.key==='Enter'||e.k
 /* ---------- Router LiteLLM ---------- */
 const DEP=[['gpt-4o-mini','OpenAI','openai/gpt-4o-mini',900,.6,8,.02],['claude-sonnet','Anthropic','anthropic/claude-sonnet-4-5',1500,9,6,.02],['gemini-flash','Google','gemini/gemini-2.5-flash',700,.5,8,.03],['llama-3.1-8b','Ollama local','ollama/llama3.1:8b',1900,0,3,.01]]
  .map(([n,p,m,lat,cost,max,err],i)=>({n,p,m,lat,cost,max,err,i,col:['#10a37f','#d97757','#4285f4','#7a8a99'][i],inf:0,down:false,cool:0,fails:[],ew:lat,count:0}));
-const CL=['Chatbot','Flujos n8n','App interna'],CC=['#2f6fed','#ea5b25','#e0a100'],CY=[.22,.5,.78],DY=[.13,.38,.63,.88],PX=.46,CX=.1,DXp=.8;
+const CL=['Chatbot','Flujos n8n','App interna'],CC=['#2f6fed','#b86200','#e0a100'],CY=[.22,.5,.78],DY=[.13,.38,.63,.88],PX=.46,CX=.1,DXp=.8;
 let reqs=[],rtRun=!reduce,acc=0,S={tot:0,ok:0,rec:0,fail:0,cost:0,lat:[]};
 const now=()=>performance.now();
 const leg=(r,a,b,dur,cb)=>{r.leg={a,b,t0:now(),dur:reduce?1:dur,cb}};
@@ -1283,12 +1340,12 @@ function rtDraw(){const r=rt.getBoundingClientRect(),dp=devicePixelRatio||1,w=r.
   x.strokeStyle=C.line;x.lineWidth=1.5;
   x.lineWidth=2;x.globalAlpha=.4;CY.forEach((y,i)=>{x.strokeStyle=CC[i];x.beginPath();x.moveTo(CX*w,y*h);x.lineTo(PX*w,.5*h);x.stroke()});DY.forEach((y,i)=>{x.strokeStyle=DEP[i].col;x.beginPath();x.moveTo(PX*w,.5*h);x.lineTo(DXp*w,y*h);x.stroke()});x.globalAlpha=1;
   const cw=Math.max(70,w*.17),ch=Math.max(30,h*.12);
-  CL.forEach((n,i)=>{rbox(x,CX*w-cw/2+cw*.25,CY[i]*h-ch/2,cw,ch,C.card,CC[i]);x.fillStyle=C.ink;x.font=`600 ${fs}px Inter,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(n,CX*w+cw*.25,CY[i]*h)});
-  const pw=Math.max(84,w*.17),phh=Math.max(54,h*.2);rbox(x,PX*w-pw/2,.5*h-phh/2,pw,phh,C.acc,C.acc);x.fillStyle='#fff';x.font=`700 ${fs+2}px Space Grotesk,sans-serif`;x.fillText('LiteLLM',PX*w,.5*h-fs*.55);x.font=`${fs-1}px Inter,sans-serif`;x.fillText('proxy',PX*w,.5*h+fs*.75);
+  CL.forEach((n,i)=>{rbox(x,CX*w-cw/2+cw*.25,CY[i]*h-ch/2,cw,ch,C.card,CC[i]);x.fillStyle=C.ink;x.font=`600 ${fs}px Overpass,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(n,CX*w+cw*.25,CY[i]*h)});
+  const pw=Math.max(84,w*.17),phh=Math.max(54,h*.2);rbox(x,PX*w-pw/2,.5*h-phh/2,pw,phh,C.acc,C.acc);x.fillStyle='#fff';x.font=`700 ${fs+2}px Overpass,sans-serif`;x.fillText('LiteLLM',PX*w,.5*h-fs*.55);x.font=`${fs-1}px Overpass,sans-serif`;x.fillText('proxy',PX*w,.5*h+fs*.75);
   const dw=Math.max(110,w*.3),dh=h*.21;
   DEP.forEach(d=>{const X=DXp*w-dw*.35,Y=DY[d.i]*h-dh/2,cool=d.cool>t,st=d.down?'Caído':cool?`En pausa ${Math.ceil((d.cool-t)/1000)} s`:'Activo';
-    x.lineWidth=2;rbox(x,X,Y,dw,dh,C.card,d.down?C.bad:cool?C.warn:d.col);x.fillStyle=d.col;x.beginPath();x.arc(X+14,Y+dh*.28,5,0,7);x.fill();x.textAlign='left';x.fillStyle=C.ink;x.font=`700 ${fs}px Space Grotesk,sans-serif`;x.fillText(d.n,X+24,Y+dh*.28);
-    x.font=`${fs-2}px Inter,sans-serif`;x.fillStyle=d.down?C.bad:cool?C.warn:C.mute;x.fillText(`${d.p} · ${st}`,X+10,Y+dh*.55);
+    x.lineWidth=2;rbox(x,X,Y,dw,dh,C.card,d.down?C.bad:cool?C.warn:d.col);x.fillStyle=d.col;x.beginPath();x.arc(X+14,Y+dh*.28,5,0,7);x.fill();x.textAlign='left';x.fillStyle=C.ink;x.font=`700 ${fs}px Overpass,sans-serif`;x.fillText(d.n,X+24,Y+dh*.28);
+    x.font=`${fs-2}px Overpass,sans-serif`;x.fillStyle=d.down?C.bad:cool?C.warn:C.mute;x.fillText(`${d.p} · ${st}`,X+10,Y+dh*.55);
     const bw=dw-20,by=Y+dh*.76;x.fillStyle=C.line;x.fillRect(X+10,by,bw,5);x.fillStyle=d.col;x.fillRect(X+10,by,bw*d.inf/d.max,5)});
   x.textAlign='center';
   for(const q of reqs){if(q.proc)continue;x.beginPath();x.arc(q.pos[0]*w+(q.pos[0]===CX?cw*.25:0),q.pos[1]*h,Math.max(3.5,w/150),0,7);x.fillStyle=C[q.col]||q.col;x.fill()}
@@ -1498,7 +1555,7 @@ function ccRun(){const n=+$('ccN').value,c=+$('ccC').value,t=+$('ccT').value,o=$
 ['ccN','ccC','ccT','ccO'].forEach(id=>$(id).addEventListener('input',ccRun));ccRun();
 const ROLES={u:['Usuario','#2f6fed','Los usuarios se organizan en equipos. Cada uno pertenece a un equipo y trabaja con los permisos de su rol.',[['Equipo','Soporte técnico'],['Rol','Usuario'],['Jefe','Paula R.']]],
  j:['Jefe de equipo','#00a862','Revisa el feedback que genera el sistema sobre las llamadas de su equipo.',[['Llamada 1042','Feedback del análisis disponible para revisar'],['Llamada 1039','Feedback del análisis disponible para revisar'],['Llamada 1031','Feedback revisado']]],
- a:['Administrador','#ea5b25','Gestiona usuarios y equipos, y revisa los logs del sistema.',[['09:12','Usuario «mlopez» agregado al equipo Ventas'],['09:40','Lote nocturno completado'],['10:05','Lote con overflow a modelos externos']]],
+ a:['Administrador','#b86200','Gestiona usuarios y equipos, y revisa los logs del sistema.',[['09:12','Usuario «mlopez» agregado al equipo Ventas'],['09:40','Lote nocturno completado'],['10:05','Lote con overflow a modelos externos']]],
  d:['Auditor','#c2187a','Solo ve el historial de accesos: quién entró, cuándo y a qué. No ve llamadas ni feedback.',[['08:58','prodriguez inició sesión'],['09:03','prodriguez abrió el feedback de la llamada 1042'],['09:12','admin modificó el usuario mlopez']]]};
 $('ccRoles').innerHTML=Object.entries(ROLES).map(([k,r])=>`<button data-r="${k}" aria-pressed="${k==='j'}">${r[0]}</button>`).join('');
 function ccRole(k){const [n,c,d,rows]=ROLES[k];[...$('ccRoles').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k));
@@ -1630,33 +1687,48 @@ $('rtGo').onclick=async()=>{const b=$('rtGo');b.disabled=true;$('rtOut').classNa
     tr.done([,'','',fmtMs(r.latency_ms)],[['Modelo elegido por LiteLLM',r.model],['Proveedor',prov(r.model)],['Tokens',r.tokens??'–'],['Costo',r.cost_usd==null?'–':'$'+r.cost_usd.toFixed(6)],['Pruebas que te quedan hoy',r.left_today]],r);
     $('rtOut').innerHTML=`<div class="who">Respondió ${esc(r.model)} · generado ahora</div><div>${esc(r.text)}</div><p class="note" style="margin:8px 0 0">${r.latency_ms} ms · ${r.tokens??'–'} tokens · costo informado por LiteLLM: ${r.cost_usd==null?'–':'$'+r.cost_usd.toFixed(6)} · te quedan ${r.left_today} pruebas hoy</p>`}
   catch(e){tr.fail(e.message);$('rtOut').innerHTML=`<p class="note warn">${esc(e.message)}</p>`}b.disabled=false};
+/* ---------- Pregunta en la portada ---------- */
+let hmBusy=false;
+function hmShow(q,a,src,st,on){$('hmAsk').textContent=q;$('hmA').textContent=a;$('hmSrc').textContent=src.length?'Fuentes: '+src.join(' · '):'';$('hmSt').textContent=st;$('hmOut').classList.toggle('on',!!on)}
+function hmSim(q,st){const r=ragAnswer(q,3,.15);hmShow(q,r.text,r.src,st)}
+async function hmRun(){const q=$('hmQ').value.trim();if(q.length<3||hmBusy)return;if(!live)return hmSim(q,'El servidor no está disponible: respuesta simulada en tu navegador');
+  hmBusy=true;$('hmGo').disabled=true;hmShow(q,'Esperando la respuesta del modelo…',[],'En vivo',1);
+  const tr=trace($('hmTr'),[['Tu navegador','pregunta'],['API en el VPS','FastAPI'],['Búsqueda','Gemini y Qdrant'],['Modelo de IA','vía LiteLLM']]);
+  try{const r=await api('/rag/ask',{question:q,k:3,threshold:.65}),m=r.llm;
+    hmShow(q,r.answer,r.sources,'En vivo: respuesta generada ahora',1);
+    tr.done([,'',fmtMs(r.retrieval_ms),m?fmtMs(m.latency_ms):'omitido'],[['Modelo que respondió',m?m.model:'ninguno (nada superó el umbral)'],['Tokens',m?.tokens??'–'],['Pruebas que te quedan hoy',r.left_today]],r)}
+  catch(e){tr.fail(e.message);hmSim(q,'No se pudo consultar el servidor: respuesta simulada en tu navegador')}
+  hmBusy=false;$('hmGo').disabled=false}
+$('hmF').onsubmit=e=>{e.preventDefault();hmRun()};
+$('hmEx').innerHTML=RQ.filter((_,i)=>i!==3).map(q=>`<button type="button">${esc(q)}</button>`).join('');
+$('hmEx').onclick=e=>{const b=e.target.closest('button');if(b&&!hmBusy){$('hmQ').value=b.textContent;hmRun()}};
+hmSim($('hmQ').value,'Ejemplo calculado en tu navegador');
 liveInit();
 
 /* ---------- Sobre mí ---------- */
-const SK=[['Arquitectura',['Arquitectura de soluciones','Arquitectura de sistemas','Presentaciones técnicas'],'#2f6fed'],['IA y datos',['Inteligencia artificial','Machine learning','IA generativa y LLMs','RAG','Infraestructura para IA'],'#c2187a'],['Nube',['Cloud computing','Huawei Cloud','On-premise y nube híbrida'],'#e5484d'],['Desarrollo y gestión',['Desarrollo de software','Planificación de proyectos','Scrum','n8n','LiteLLM'],'#ea5b25'],['Idiomas',['Español nativo','Inglés C1'],'#e0a100']];
-$('skills').innerHTML=SK.map(([g,l,c])=>`<div><div class="note" style="font-weight:600">${g}</div><ul class="tags" style="margin-top:6px">${l.map(x=>`<li style="--t:${c}">${x}</li>`).join('')}</ul></div>`).join('');
+const SK=[['Arquitectura',['Arquitectura de soluciones','Arquitectura de sistemas','Presentaciones técnicas'],'#2f6fed'],['IA y datos',['Inteligencia artificial','Machine learning','IA generativa y LLMs','RAG','Infraestructura para IA'],'#c2187a'],['Nube',['Cloud computing','Huawei Cloud','On-premise y nube híbrida'],'#e5484d'],['Desarrollo y gestión',['Desarrollo de software','Planificación de proyectos','Scrum','n8n','LiteLLM'],'#b86200'],['Idiomas',['Español nativo','Inglés C1'],'#e0a100']];
+$('skills').innerHTML=SK.map(([g,l])=>`<div><dt>${g}</dt><dd>${l.join(', ')}</dd></div>`).join('');
 
 /* ---------- Arranque ---------- */
 $('ragKV').textContent=$('ragK').value;$('ragThV').textContent=($('ragTh').value/100).toFixed(2);$('rtRateV').textContent=$('rtRate').value;$('rtRetryV').textContent=$('rtRetry').value;
 ragRun();wfDraw();rtDeps();rtCfg();rtDraw();
 let last=now();
-function loop(t){const dt=Math.min(100,t-last);last=t;if(!reduce)archTick(t);rtTick(t,dt);rtDraw();requestAnimationFrame(loop)}
+function loop(t){const dt=Math.min(100,t-last);last=t;if(!reduce&&!$('inicio').hidden){archTick(t);carTick(t)}rtTick(t,dt);rtDraw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 
 /* ---------- Vistas: una sección a la vez ---------- */
 const VIEWS=[...document.querySelectorAll('#views>section')],ORDER=VIEWS.map(v=>v.id);
 const TITLE=Object.fromEntries([...document.querySelectorAll('.grp a')].map(a=>[a.getAttribute('href').slice(1),a.textContent]));
-VIEWS.forEach((v,i)=>{const w=v.querySelector('.wrap:last-of-type')||v;const pv=ORDER[i-1],nx=ORDER[i+1];if(!pv&&!nx)return;
+VIEWS.forEach((v,i)=>{const w=v.querySelector('.wrap:last-of-type')||v;const pv=ORDER[i-1],nx=ORDER[i+1];if(!i)return;
   w.insertAdjacentHTML('beforeend',`<nav class="pn" aria-label="Anterior y siguiente">${pv?`<a href="#${pv}"><span>Anterior</span>${TITLE[pv]}</a>`:''}${nx?`<a class="nx" href="#${nx}"><span>Siguiente</span>${TITLE[nx]}</a>`:''}</nav>`)});
-function showView(){let id=location.hash.slice(1);if(!ORDER.includes(id))id='inicio';
+function showView(){let id=location.hash.slice(1),at=null;if(!ORDER.includes(id)){at=document.getElementById(id);id=at?.closest('#views>section')?.id||'inicio'}
   VIEWS.forEach(v=>v.hidden=v.id!==id);
   document.querySelectorAll('.grp a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'page':'false'));
-  document.body.classList.remove('menu');$('mbtn').setAttribute('aria-expanded','false');window.scrollTo(0,0);
+  document.body.classList.remove('menu');$('mbtn').setAttribute('aria-expanded','false');if(at)at.scrollIntoView();else window.scrollTo(0,0);
   requestAnimationFrame(()=>{wfDraw();rtDraw()})}
 addEventListener('hashchange',showView);showView();
-$('goProj').onclick=()=>$('proyectos-inicio').scrollIntoView({behavior:reduce?'auto':'smooth'});
-$('mbtn').onclick=()=>{const o=document.body.classList.toggle('menu');$('mbtn').setAttribute('aria-expanded',o);$('mbtn').textContent=o?'Cerrar':'Menú'};
-addEventListener('hashchange',()=>{$('mbtn').textContent='Menú'});
+$('mbtn').onclick=()=>{const o=document.body.classList.toggle('menu');$('mbtn').setAttribute('aria-expanded',o);$('mbtn').textContent=o?'Cerrar':'Índice'};
+addEventListener('hashchange',()=>{$('mbtn').textContent='Índice'});
 const ro=new ResizeObserver(()=>{wfDraw();rtDraw()});ro.observe($('wfWrap'));ro.observe(rt);
 }
 </script>
