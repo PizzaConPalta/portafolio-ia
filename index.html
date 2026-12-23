@@ -37,7 +37,35 @@ pre{overflow-x:auto;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace
 #routing{--acc:#c2187a;--accink:light-dark(#9c1162,#ff8cc8);--mist:light-dark(#fdeef6,#260c1b);--line:light-dark(#efd0e1,#4a1f36);background:var(--mist)}
 .note{font-size:13px;color:var(--mute)}
 .live{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.pill{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--line);color:var(--mute)}.pill.on{background:var(--acc);color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 13px;border-radius:99px;background:var(--line);color:var(--mute)}
+.pill i{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.pill.on{background:#d61f45;color:#fff}.pill.on i{background:#fff;animation:lvp 1.4s infinite}
+@keyframes lvp{0%{box-shadow:0 0 0 0 rgb(255 255 255/.8)}70%{box-shadow:0 0 0 8px rgb(255 255 255/0)}100%{box-shadow:0 0 0 0 rgb(255 255 255/0)}}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+.sw input{appearance:none;width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:left .2s}
+.sw input:checked{background:#d61f45}.sw input:checked::after{left:21px}.sw input:disabled{opacity:.45;cursor:not-allowed}
+.livebn{flex:1 1 100%;display:none;gap:12px;align-items:flex-start;border:1px solid color-mix(in srgb,#d61f45 40%,var(--line));background:color-mix(in srgb,#d61f45 7%,var(--card));border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink)}
+.livebn b{color:#d61f45}.livebn span{color:var(--mute)}
+.box.is-live{box-shadow:0 0 0 2px color-mix(in srgb,#d61f45 55%,transparent)}
+.box.is-live .livebn{display:block}
+.ans.real{background:color-mix(in srgb,#d61f45 6%,var(--mist));border:1px solid color-mix(in srgb,#d61f45 30%,transparent)}
+.ans.real .who{color:#d61f45}
+.ans .simtag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--mute);margin-inline-start:6px;vertical-align:1px}
+.trace{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;font-size:13px}
+.trace[hidden]{display:none}
+.trh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:13px;margin-bottom:10px}
+.trh .clk{font:700 20px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d61f45;font-variant-numeric:tabular-nums}
+.hops{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.hop{flex:1 1 92px;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--bg);transition:all .25s;position:relative}
+.hop b{display:block;font-size:12.5px;color:var(--ink)}.hop small{display:block;color:var(--mute);font-size:11.5px;overflow-wrap:anywhere}
+.hop em{display:block;font-style:normal;font-weight:700;font-size:12px;color:var(--mute);margin-top:3px;font-variant-numeric:tabular-nums}
+.hop.go{border-color:#d61f45;animation:hopb 1s infinite}.hop.ok{border-color:#00a862}.hop.ok em{color:#00a862}.hop.err{border-color:var(--bad)}
+@keyframes hopb{50%{background:color-mix(in srgb,#d61f45 10%,var(--bg))}}
+.rcpt{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px 14px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.rcpt div{min-width:0}.rcpt span{display:block;color:var(--mute);font-size:11.5px}.rcpt b{display:block;font-size:13px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.trace details{margin-top:8px}.trace summary{cursor:pointer;font-weight:600;color:var(--accink)}
+.trace pre{max-height:240px;overflow:auto;font-size:12px}
 .warn{color:var(--bad)!important;margin:10px 0 0}
 .rel{margin-top:clamp(22px,3vw,32px)}.relg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .relg a{display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--t);border-radius:14px;padding:14px 16px}
@@ -436,7 +464,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
     </div>
   </div>
   <div class="box">
-<div class="live"><span class="pill">Simulación en el navegador</span><label class="chk"><input type="checkbox" id="liveRag" disabled> Usar modelos reales</label></div>
+<div class="live"><span class="pill"><i></i>Simulación en el navegador</span><label class="sw"><input type="checkbox" id="liveRag" disabled> Modelo real</label></div>
     <div class="pipe" id="ragPipe"><span>Pregunta</span><span>Embedding</span><span>Búsqueda vectorial</span><span>Contexto top-k</span><span>LLM</span><span>Respuesta con fuentes</span></div>
     <div class="two">
       <div class="panel">
@@ -453,6 +481,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
       </div>
       <div class="panel">
         <div class="ans" id="ragAns"><div class="who">LLM con RAG</div><div>–</div></div>
+        <div class="trace" id="ragTr" hidden></div>
         <div class="ans solo" style="margin-top:12px"><div class="who">El mismo LLM sin RAG</div><div>Respondería con conocimiento general («suele ser entre 7 y 30 días»): suena convincente, pero no conoce las políticas de tu empresa y no puede citar una fuente.</div></div>
         <details open><summary>Prompt que recibe el modelo</summary><pre id="ragPrompt"></pre></details>
         <p class="note">Los 10 documentos de Nortia son ficticios. En producción, los fragmentos salen de un modelo de embeddings y una base vectorial.</p>
@@ -730,7 +759,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
     </div>
   </div>
   <div class="box">
-<div class="live"><span class="pill">Simulación en el navegador</span><label class="chk"><input type="checkbox" id="liveWf" disabled> Usar modelos reales</label></div>
+<div class="live"><span class="pill"><i></i>Simulación en el navegador</span><label class="sw"><input type="checkbox" id="liveWf" disabled> Modelo real</label></div>
     <div id="wfWrap"><svg id="wf" role="img" aria-label="Flujo de automatización: correo, clasificación, switch y tres ramas"></svg></div>
     <div class="two" style="margin-top:18px">
       <div>
@@ -743,11 +772,12 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
         </div>
         <div class="lbl">Registro de ejecución</div>
         <ul class="log" id="wfLog"><li><span>–</span>Ejecuta el flujo para ver cada paso.</li></ul>
+        <div class="trace" id="wfTr" hidden></div>
       </div>
       <div>
         <div class="lbl" style="margin-top:0">Salida del nodo <b id="wfSelN" style="color:var(--ink)">–</b></div>
         <pre id="wfOut">Toca un nodo después de ejecutar para ver sus datos.</pre>
-        <p class="note">Integraciones simuladas: no se envía ningún correo ni se crea ningún ticket real.</p>
+        <p class="note">Con el modelo real, la clasificación y la respuesta las hace la IA en vivo dentro de n8n. Jira, Slack y el CRM siguen simulados: no se envía ningún correo ni se crea ningún ticket real.</p>
       </div>
     </div>
   </div>
@@ -797,9 +827,10 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
     </div>
     <p class="note">Latencias, costos y tasas de error de la animación son simulados con fines ilustrativos.</p>
     <div id="rtReal" hidden style="margin-top:18px;border-top:1px solid var(--line);padding-top:6px">
-      <div class="lbl">Prueba real contra el proxy LiteLLM</div>
+      <div class="lbl"><span class="pill on" style="margin-inline-end:8px"><i></i>EN VIVO</span>Prueba real contra el proxy LiteLLM</div>
       <div class="ctl"><label class="lab" style="flex:3 1 260px">Pregunta corta<input type="text" id="rtQ" value="¿Para qué sirve un proxy de LLMs en una empresa?"></label><button class="pri" id="rtGo">Enviar al proxy</button></div>
       <div class="ans" id="rtOut" style="margin-top:12px">La respuesta mostrará qué modelo atendió la solicitud, su latencia y su costo.</div>
+      <div class="trace" id="rtTr" hidden></div>
     </div>
   </div>
 <div class="rel"><div class="lbl" style="font-size:15px;color:var(--ink)">Conceptos que aplica este proyecto</div><div class="relg"><a href="#gobernanza" style="--t:#0a8a8f"><b>Gobernanza con gateway</b><span>El mismo proxy aplica llaves por equipo, presupuestos y guardrails.</span></a><a href="#hibrido" style="--t:#c27c0e"><b>On-premise y nube</b><span>El router combina modelos locales y en la nube detrás de una sola API.</span></a><a href="#modelos-locales" style="--t:#4c5563"><b>Servir modelos locales</b><span>El despliegue llama-local del router corre con vLLM, Ollama o llama.cpp.</span></a></div></div>
@@ -1163,7 +1194,7 @@ async function ragSim(){const q=$('ragQ').value.trim();if(!q)return;const id=++r
     if(i===3){$('ragRes').innerHTML=r.top.map((h,j)=>`<div class="hit${h.score<th?' dim':''}"><div class="top"><b>[${j+1}] ${esc(h.d.t)}</b><span><em class="dep" style="--t:${DEPC[h.d.d]||'#6b7680'}">${esc(h.d.d)}</em> similitud ${h.score.toFixed(2)}${h.score<th?' · bajo el umbral':''}</span></div><div class="bar"><i style="width:${Math.round(Math.min(1,h.score)*100)}%"></i></div><p>${hl(h.d.x,r.qt)}</p></div>`).join('');
       $('ragPrompt').textContent=`Sistema: Responde solo con el contexto. Si no está la respuesta, dilo. Cita las fuentes como [n].\n\nContexto:\n${r.ctx.length?r.ctx.map((h,j)=>`[${j+1}] ${h.d.t}: ${h.d.x}`).join('\n'):'(ningún fragmento supera el umbral)'}\n\nPregunta: ${q}`}
     await wait(260)}
-  $('ragAns').innerHTML=`<div class="who">LLM con RAG</div><div>${esc(r.text)}</div>${r.src.length?`<p class="note" style="margin:10px 0 0">Fuentes: ${r.src.map(esc).join(' · ')}</p>`:''}`}
+  $('ragAns').className='ans';$('ragTr').hidden=true;$('ragAns').innerHTML=`<div class="who">LLM con RAG <span class="simtag">SIMULADO · texto predefinido</span></div><div>${esc(r.text)}</div>${r.src.length?`<p class="note" style="margin:10px 0 0">Fuentes: ${r.src.map(esc).join(' · ')}</p>`:''}`}
 const RQ=['¿Cuántos días tengo para devolver un producto?','¿Cómo cambio mi contraseña?','¿Puedo trabajar desde mi casa?','¿Cuánto demora un envío a regiones?','¿Cuál es el sueldo del gerente?'];
 $('ragEx').innerHTML=RQ.map((q,i)=>`<button data-i="${i}">${esc(q)}</button>`).join('');
 $('ragEx').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('ragQ').value=RQ[b.dataset.i];ragRun()};
@@ -1542,27 +1573,49 @@ $('sgPm').innerHTML='<div><span>Capacidad</span>'+SGR.map(r=>`<span>${r}</span>`
 const API=(document.querySelector('meta[name="demo-api"]')?.content||'').replace(/\/$/,'');
 let live=false;
 const useLive=id=>live&&$(id).checked;
+const HOST=API?API.replace(/^https?:\/\//,''):'';
+const prov=m=>{m=String(m||'');return /gemini|google/i.test(m)?'Google Gemini':/groq|gpt-oss/i.test(m)?'Groq':/ollama|local/i.test(m)?'Modelo local':'Proveedor externo'};
+const fmtMs=ms=>ms==null?'–':ms<1000?Math.round(ms)+' ms':(ms/1000).toFixed(2)+' s';
+function trace(el,hops){el.hidden=false;const t0=performance.now();
+  el.innerHTML=`<div class="trh"><span>Llamada en curso a un servidor real</span><span class="clk">0.00 s</span></div><div class="hops">${hops.map(([b,s])=>`<div class="hop"><b>${b}</b><small>${s}</small><em>esperando</em></div>`).join('')}</div>`;
+  const H=[...el.querySelectorAll('.hop')],clk=el.querySelector('.clk');let i=0;H[0].classList.add('ok');H[0].querySelector('em').textContent='enviado';
+  const adv=()=>{if(i<H.length-1){i++;H[i].classList.add('go');H[i].querySelector('em').textContent='procesando…'}};adv();
+  const tk=setInterval(()=>{clk.textContent=((performance.now()-t0)/1000).toFixed(2)+' s'},40),st=setInterval(adv,700);
+  return{done(times,rows,raw,title){clearInterval(tk);clearInterval(st);const tot=performance.now()-t0;clk.textContent=fmtMs(tot);
+      el.querySelector('.trh span').textContent=title||'Respuesta real recibida';
+      H.forEach((h,j)=>{h.className='hop ok';h.querySelector('em').textContent=j===0?'enviado':times[j]||'listo'});
+      el.insertAdjacentHTML('beforeend',`<div class="rcpt">${[['Tiempo total medido en tu navegador',fmtMs(tot)],...rows].map(([k,v])=>`<div><span>${k}</span><b>${esc(String(v))}</b></div>`).join('')}</div><details><summary>Ver la respuesta JSON del servidor</summary><pre>${esc(JSON.stringify(raw,null,2))}</pre></details>`)},
+    fail(msg){clearInterval(tk);clearInterval(st);el.querySelector('.trh span').textContent='La llamada falló: '+msg;H.forEach((h,j)=>{if(j>=i)h.className='hop err'})}}}
+function liveUi(){document.querySelectorAll('.live').forEach(el=>{const cb=el.querySelector('input'),pl=el.querySelector('.pill'),on=live&&cb.checked,box=el.closest('.box');
+  pl.innerHTML=`<i></i>${!live?(API?'Backend no disponible: simulación':'Simulación en el navegador'):on?'EN VIVO · modelo real':'Simulación en el navegador'}`;pl.classList.toggle('on',on);box.classList.toggle('is-live',on);
+  let bn=el.querySelector('.livebn');if(!bn){bn=document.createElement('div');bn.className='livebn';el.appendChild(bn)}
+  bn.innerHTML=`<b>Esto no es una animación.</b> Lo que escribas viaja a <code>${esc(HOST)}</code>, un servidor real, y lo responde un modelo de IA en la nube. Nada está pregrabado: prueba con tus propias preguntas. <span>Hay un límite de pruebas por persona al día.</span>`});
+  if(window.thLabel)thLabel()}
+
 const realTh=()=>+(0.5+$('ragTh').value/100).toFixed(2);
 function thLabel(){$('ragThV').textContent=useLive('liveRag')?realTh().toFixed(2):($('ragTh').value/100).toFixed(2)}
 async function api(path,body){const r=await fetch(API+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:'El backend respondió con error '+r.status+'.');return j}
 async function liveInit(){if(!API)return;try{const h=await api('/health');live=h.status&&h.status.litellm==='ok'}catch(e){live=false}
-  document.querySelectorAll('.live').forEach(el=>{const cb=el.querySelector('input'),pl=el.querySelector('.pill');cb.disabled=!live;cb.checked=live;pl.textContent=live?'Conectado a modelos reales':'Backend no disponible: simulación';pl.classList.toggle('on',live)});
-  $('rtReal').hidden=!live;thLabel()}
-$('liveRag').onchange=thLabel;
+  document.querySelectorAll('.live input').forEach(cb=>{cb.disabled=!live;cb.checked=live;cb.addEventListener('change',liveUi)});
+  $('rtReal').hidden=!live;liveUi()}
 async function ragRun(){if(!useLive('liveRag'))return ragSim();const q=$('ragQ').value.trim();if(!q)return;const id=++ragBusy,P=[...$('ragPipe').children],th=realTh();
-  P.forEach(p=>p.classList.remove('on'));P[0].classList.add('on');$('ragAns').innerHTML='<div class="who">LLM con RAG</div><div>Consultando embeddings, Qdrant y el modelo…</div>';
+  P.forEach(p=>p.classList.remove('on'));P[0].classList.add('on');$('ragAns').className='ans real';$('ragAns').innerHTML='<div class="who">LLM con RAG · EN VIVO</div><div>Esperando la respuesta del modelo…</div>';
+  const tr=trace($('ragTr'),[['Tu navegador','pregunta enviada'],['API en el VPS',HOST],['Embeddings','Gemini'],['Qdrant','búsqueda vectorial'],['LiteLLM','proxy'],['Modelo de IA','Google Gemini']]);
   let r;try{const pr=api('/rag/ask',{question:q,k:+$('ragK').value,threshold:th});for(let i=1;i<3;i++){await wait(200);P[i].classList.add('on')}r=await pr}
-  catch(e){if(id!==ragBusy)return;await ragSim();$('ragAns').insertAdjacentHTML('beforeend',`<p class="note warn">${esc(e.message)} Se muestra la simulación.</p>`);return}
+  catch(e){if(id!==ragBusy)return;tr.fail(e.message);await ragSim();$('ragTr').hidden=false;$('ragAns').insertAdjacentHTML('beforeend',`<p class="note warn">${esc(e.message)} Se muestra la simulación.</p>`);return}
   if(id!==ragBusy)return;
   $('ragRes').innerHTML=r.hits.map((h,j)=>`<div class="hit${h.score<th?' dim':''}"><div class="top"><b>[${j+1}] ${esc(h.title)}</b><span><em class="dep" style="--t:${DEPC[h.dept]||'#6b7680'}">${esc(h.dept)}</em> coseno ${Number(h.score).toFixed(3)}${h.score<th?' · bajo el umbral':''}</span></div><div class="bar"><i style="width:${Math.round(Math.max(0,Math.min(1,(h.score-0.3)/0.6))*100)}%"></i></div><p>${esc(h.text)}</p></div>`).join('');
   $('ragPrompt').textContent=r.prompt;
   for(let i=3;i<P.length;i++){P[i].classList.add('on');await wait(150)}
-  const m=r.llm;$('ragAns').innerHTML=`<div class="who">LLM con RAG · respuesta real</div><div>${esc(r.answer)}</div>${r.sources.length?`<p class="note" style="margin:10px 0 0">Fuentes: ${r.sources.map(esc).join(' · ')}</p>`:''}<p class="note" style="margin:6px 0 0">${m?`Modelo ${esc(m.model)} · ${m.latency_ms} ms · ${m.tokens??'–'} tokens · `:'Sin llamada al modelo: ningún fragmento superó el umbral · '}búsqueda ${r.retrieval_ms} ms · te quedan ${r.left_today} pruebas hoy</p>`}
+  const m=r.llm;tr.done([,'',fmtMs(r.retrieval_ms),'',m?fmtMs(m.latency_ms):'omitido',m?m.model:'sin llamada'],[['Modelo que respondió',m?m.model:'ninguno (nada superó el umbral)'],['Proveedor',m?prov(m.model):'–'],['Tokens',m?.tokens??'–'],['Búsqueda vectorial',fmtMs(r.retrieval_ms)],['Pruebas que te quedan hoy',r.left_today]],{...r,prompt:r.prompt&&r.prompt.length>400?r.prompt.slice(0,400)+'…':r.prompt});
+  $('ragAns').innerHTML=`<div class="who">LLM con RAG · respuesta real, generada ahora</div><div>${esc(r.answer)}</div>${r.sources.length?`<p class="note" style="margin:10px 0 0">Fuentes: ${r.sources.map(esc).join(' · ')}</p>`:''}<p class="note" style="margin:6px 0 0">${m?`Modelo ${esc(m.model)} · ${m.latency_ms} ms · ${m.tokens??'–'} tokens · `:'Sin llamada al modelo: ningún fragmento superó el umbral · '}búsqueda ${r.retrieval_ms} ms · te quedan ${r.left_today} pruebas hoy</p>`}
 const logAt=(ms,msg,err)=>{logs.push([ms,msg,err]);$('wfLog').innerHTML=logs.map(([t,m,e])=>`<li class="${e?'e':''}"><span>${t} ms</span>${esc(m)}</li>`).join('');$('wfLog').scrollTop=1e6};
 async function wfRun(){if(!useLive('liveWf'))return wfSim();if(wBusy)return;wBusy=true;$('wfRun').disabled=true;ws={};we={};wo={};wsel=null;logs.length=0;t0=performance.now();ws.trig='run';wfDraw();
+  const tr=trace($('wfTr'),[['Tu navegador','correo enviado'],['API en el VPS',HOST],['n8n','flujo SoporteIA'],['LiteLLM','proxy'],['Modelo de IA','clasifica y responde']]);
   let r;try{r=await api('/workflow/run',{email:$('wfMail').value.trim()||'(correo vacío)'})}
-  catch(e){wBusy=false;$('wfRun').disabled=false;await wfSim();log(e.message+' Se usó la simulación.',1);return}
+  catch(e){tr.fail(e.message);wBusy=false;$('wfRun').disabled=false;await wfSim();log(e.message+' Se usó la simulación.',1);return}
+  {const L=(r.steps||[]).find(s=>s.node==='llm')?.output||{};tr.done([,'',fmtMs(r.total_ms),'',L.model||'listo'],[['Intención detectada por la IA',L.intent||r.intent],['Modelo que clasificó',L.model||'–'],['Proveedor',prov(L.model)],['Duración en n8n',fmtMs(r.total_ms)],['Pruebas que te quedan hoy',r.left_today]],r,'Flujo ejecutado de verdad en n8n')}
   const br={consulta:['rag','rep'],incidencia:['jira','sl1'],venta:['crm','sl2']};
   for(const k in br)if(k!==r.intent)br[k].forEach(n=>ws[n]='skip');
   let prev=null;
@@ -1571,10 +1624,12 @@ async function wfRun(){if(!useLive('liveWf'))return wfSim();if(wBusy)return;wBus
     const o=st.output||{},extra=st.node==='llm'?` → «${o.intent}» con ${o.model||'el modelo'}`:st.node==='rag'?` → fuentes: ${(o.sources||[]).join(', ')||'ninguna'}`:'';
     logAt(st.ms,st.label+extra);showOut(st.node);prev=st.node}
   logAt(r.total_ms,`Ejecución real en n8n terminada · te quedan ${r.left_today} pruebas hoy`);wBusy=false;$('wfRun').disabled=false;wfDraw()}
-$('rtGo').onclick=async()=>{const b=$('rtGo');b.disabled=true;$('rtOut').textContent='Enviando al proxy…';
+$('rtGo').onclick=async()=>{const b=$('rtGo');b.disabled=true;$('rtOut').className='ans real';$('rtOut').innerHTML='<div class="who">EN VIVO</div><div>Esperando la respuesta del modelo…</div>';
+  const tr=trace($('rtTr'),[['Tu navegador','pregunta enviada'],['API en el VPS',HOST],['LiteLLM','elige el despliegue'],['Modelo de IA','Gemini o Groq']]);
   try{const r=await api('/router/chat',{prompt:$('rtQ').value.trim()});
-    $('rtOut').innerHTML=`<div class="who">Respondió ${esc(r.model)}</div><div>${esc(r.text)}</div><p class="note" style="margin:8px 0 0">${r.latency_ms} ms · ${r.tokens??'–'} tokens · costo informado por LiteLLM: ${r.cost_usd==null?'–':'$'+r.cost_usd.toFixed(6)} · te quedan ${r.left_today} pruebas hoy</p>`}
-  catch(e){$('rtOut').innerHTML=`<p class="note warn">${esc(e.message)}</p>`}b.disabled=false};
+    tr.done([,'','',fmtMs(r.latency_ms)],[['Modelo elegido por LiteLLM',r.model],['Proveedor',prov(r.model)],['Tokens',r.tokens??'–'],['Costo',r.cost_usd==null?'–':'$'+r.cost_usd.toFixed(6)],['Pruebas que te quedan hoy',r.left_today]],r);
+    $('rtOut').innerHTML=`<div class="who">Respondió ${esc(r.model)} · generado ahora</div><div>${esc(r.text)}</div><p class="note" style="margin:8px 0 0">${r.latency_ms} ms · ${r.tokens??'–'} tokens · costo informado por LiteLLM: ${r.cost_usd==null?'–':'$'+r.cost_usd.toFixed(6)} · te quedan ${r.left_today} pruebas hoy</p>`}
+  catch(e){tr.fail(e.message);$('rtOut').innerHTML=`<p class="note warn">${esc(e.message)}</p>`}b.disabled=false};
 liveInit();
 
 /* ---------- Sobre mí ---------- */
