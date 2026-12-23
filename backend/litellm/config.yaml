@@ -9,12 +9,14 @@ model_list:
       reasoning_effort: low  # que el razonamiento no consuma max_tokens
       api_key: os.environ/GEMINI_API_KEY
       rpm: 10
+      timeout: 5  # Gemini a veces tarda más de 15 s: mejor pasar al respaldo
   - model_name: chat
     litellm_params:
       model: os.environ/CHAT_MODEL
       reasoning_effort: low  # que el razonamiento no consuma max_tokens
       api_key: os.environ/GEMINI_API_KEY
       rpm: 5
+      timeout: 5  # Gemini a veces tarda más de 15 s: mejor pasar al respaldo
 
   # Respaldo en otro proveedor cuando Gemini falla o se queda sin cuota.
   - model_name: chat-respaldo
@@ -33,6 +35,7 @@ model_list:
 router_settings:
   routing_strategy: latency-based-routing
   num_retries: 2
+  retry_policy: {TimeoutErrorRetries: 0}  # ante un timeout, directo al respaldo
   allowed_fails: 3
   cooldown_time: 30
   timeout: 30
