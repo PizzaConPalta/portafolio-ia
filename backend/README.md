@@ -41,6 +41,16 @@ Caddy ──► API de demos ──► LiteLLM ──► Gemini (y Groq de respa
    curl -fsSL https://get.docker.com | sh
    ```
 
+### Opción rápida: script de instalación
+En el VPS:
+```bash
+sudo apt-get update && sudo apt-get install -y git
+git clone https://github.com/PizzaConPalta/portafolio-ia.git
+cd portafolio-ia/backend
+sudo bash setup.sh
+```
+El script instala Docker, abre los puertos, te pide la clave de Gemini (sin mostrarla), genera los secretos, levanta todo e importa el flujo de n8n. Los pasos 3 a 5 de abajo hacen lo mismo a mano.
+
 ### 3. Código y configuración
 ```bash
 git clone https://github.com/PizzaConPalta/portafolio-ia.git
