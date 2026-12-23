@@ -98,7 +98,8 @@ class LLM:
         cost = r.headers.get("x-litellm-response-cost")
         return {
             "text": (j["choices"][0]["message"].get("content") or "").strip(),
-            "model": j.get("model", model),
+            # El cuerpo trae el alias del grupo ("chat"); el modelo que respondió viene en la cabecera.
+            "model": (r.headers.get("x-litellm-model-name") or j.get("model", model)).split("/")[-1],
             "latency_ms": round((time.perf_counter() - t0) * 1000),
             "tokens": (j.get("usage") or {}).get("total_tokens"),
             "cost_usd": float(cost) if cost else None,

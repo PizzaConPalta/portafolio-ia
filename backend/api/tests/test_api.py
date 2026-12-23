@@ -28,8 +28,9 @@ def handler(req: httpx.Request) -> httpx.Response:
         return httpx.Response(200, json={"data": [{"index": i, "embedding": fake_vec(t)} for i, t in enumerate(body["input"])]})
     if req.url.path == "/v1/chat/completions":
         user = body["messages"][-1]["content"]
-        return httpx.Response(200, headers={"x-litellm-response-cost": "0.00002"}, json={
-            "model": "gemini-2.5-flash-lite", "usage": {"total_tokens": 120},
+        return httpx.Response(200, headers={"x-litellm-response-cost": "0.00002",
+                                            "x-litellm-model-name": "gemini/gemini-2.5-flash-lite"}, json={
+            "model": "chat", "usage": {"total_tokens": 120},
             "choices": [{"message": {"content": f"Respuesta de prueba [1] ({len(user)} chars)"}}]})
     if req.url.path == "/webhook/soporte":
         assert req.headers["x-internal-token"] == "t0k"

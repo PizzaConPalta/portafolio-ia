@@ -8,8 +8,8 @@ services:
     restart: unless-stopped
     ports: ["80:80", "443:443"]
     environment:
-      DOMAIN: ${DOMAIN}
-      N8N_DOMAIN: ${N8N_DOMAIN}
+      DOMAIN: ${DOMAIN:?falta en .env, ejecuta setup.sh}
+      N8N_DOMAIN: ${N8N_DOMAIN:?falta en .env, ejecuta setup.sh}
     volumes:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -21,7 +21,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: litellm
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta en .env, ejecuta setup.sh}
       POSTGRES_DB: litellm
     volumes: [pg_data:/var/lib/postgresql/data]
     healthcheck:
@@ -30,18 +30,18 @@ services:
       retries: 10
 
   litellm:
-    # Fija un tag probado en producción (ver README).
-    image: ${LITELLM_IMAGE:-ghcr.io/berriai/litellm:main-stable}
+    # Versión probada (1.115.0), fijada por digest. Para cambiarla: LITELLM_IMAGE en .env.
+    image: ${LITELLM_IMAGE:-ghcr.io/berriai/litellm@sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07}
     restart: unless-stopped
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     environment:
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
       LITELLM_SALT_KEY: ${LITELLM_SALT_KEY}
       DATABASE_URL: postgresql://litellm:${POSTGRES_PASSWORD}@postgres:5432/litellm
-      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?falta en .env}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
-      CHAT_FAST_MODEL: ${CHAT_FAST_MODEL:-gemini/gemini-2.5-flash-lite}
-      CHAT_MODEL: ${CHAT_MODEL:-gemini/gemini-2.5-flash}
+      CHAT_FAST_MODEL: ${CHAT_FAST_MODEL:-gemini/gemini-3.5-flash-lite}
+      CHAT_MODEL: ${CHAT_MODEL:-gemini/gemini-3.1-flash-lite}
       CHAT_FALLBACK_MODEL: ${CHAT_FALLBACK_MODEL:-groq/openai/gpt-oss-20b}
       EMBED_MODEL: ${EMBED_MODEL:-gemini/gemini-embedding-001}
     volumes: [./litellm/config.yaml:/app/config.yaml:ro]
@@ -77,7 +77,7 @@ services:
       N8N_PROTOCOL: https
       WEBHOOK_URL: https://${N8N_DOMAIN}/
       GENERIC_TIMEZONE: America/Santiago
-      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?falta en .env, ejecuta setup.sh}
       N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
       N8N_DIAGNOSTICS_ENABLED: "false"
       LITELLM_KEY: ${LITELLM_MASTER_KEY}

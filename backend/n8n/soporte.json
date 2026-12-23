@@ -1,420 +1,427 @@
-{
-  "id": "SoporteIA0000001",
-  "name": "Soporte con IA: clasificar y derivar correos",
-  "active": false,
-  "nodes": [
-    {
-      "parameters": {
-        "httpMethod": "POST",
-        "path": "soporte",
-        "responseMode": "responseNode",
-        "options": {}
-      },
-      "id": "n-webhook",
-      "name": "Correo entrante",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [
-        0,
-        300
-      ],
-      "webhookId": "7c1e3f5a-2b4d-4e6f-8a9b-0c1d2e3f4a5b"
-    },
-    {
-      "parameters": {
-        "jsCode": "const item = $input.first().json;\nconst token = item.headers['x-internal-token'];\nif (!$env.INTERNAL_TOKEN || token !== $env.INTERNAL_TOKEN) throw new Error('Origen no autorizado');\nconst email = String(item.body.email || '').slice(0, 600);\nconst t0 = Date.now();\nreturn [{ json: { email, run_id: item.body.run_id, t0, steps: [{ node: 'trig', label: 'Webhook: correo entrante', ms: 0, output: { email } }] } }];"
-      },
-      "id": "n-validar",
-      "name": "Validar origen",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        220,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "http://litellm:4000/v1/chat/completions",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "=Bearer {{ $env.LITELLM_KEY }}"
-            }
-          ]
+[
+  {
+    "id": "SoporteIA0000001",
+    "name": "Soporte con IA: clasificar y derivar correos",
+    "active": false,
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "soporte",
+          "responseMode": "responseNode",
+          "options": {}
         },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ model: 'chat', max_tokens: 200, temperature: 0, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: \"Clasifica el correo de un cliente de una tienda en exactamente una intenci\\u00f3n: consulta (pregunta sobre pol\\u00edticas, plazos, despachos, garant\\u00eda), incidencia (falla, error, reclamo, algo no funciona) o venta (cotizaci\\u00f3n, compra por volumen, empresa interesada). Responde solo con JSON: {\\\"intent\\\": \\\"consulta|incidencia|venta\\\", \\\"confidence\\\": n\\u00famero entre 0 y 1, \\\"summary\\\": \\\"resumen de 10 palabras\\\"}\" }, { role: 'user', content: $json.email }] }) }}",
-        "options": {
-          "timeout": 30000
-        }
-      },
-      "id": "n-llm",
-      "name": "Clasificar con LLM (LiteLLM)",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        440,
-        300
-      ],
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 1000
-    },
-    {
-      "parameters": {
-        "jsCode": "const base = $('Validar origen').first().json;\nconst r = $input.first().json;\nlet txt = (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content) || '';\ntxt = txt.replace(/```json|```/g, '').trim();\nlet p = {};\ntry { p = JSON.parse(txt); } catch (e) { p = {}; }\nconst intent = ['consulta', 'incidencia', 'venta'].includes(p.intent) ? p.intent : 'consulta';\nconst confidence = typeof p.confidence === 'number' ? p.confidence : null;\nconst summary = p.summary || '';\nconst steps = base.steps.concat([\n  { node: 'llm', label: 'LLM vía LiteLLM: clasificar', ms: Date.now() - base.t0, output: { intent, confidence, summary, model: r.model, tokens: r.usage ? r.usage.total_tokens : null } },\n  { node: 'sw', label: 'Switch: según intención', ms: Date.now() - base.t0, output: { route: intent } },\n]);\nreturn [{ json: { ...base, intent, confidence, summary, model: r.model, steps } }];"
-      },
-      "id": "n-leer",
-      "name": "Leer intención",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        660,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "rules": {
-          "values": [
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict"
-                },
-                "conditions": [
-                  {
-                    "leftValue": "={{ $json.intent }}",
-                    "rightValue": "consulta",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    }
-                  }
-                ],
-                "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "consulta"
-            },
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict"
-                },
-                "conditions": [
-                  {
-                    "leftValue": "={{ $json.intent }}",
-                    "rightValue": "incidencia",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    }
-                  }
-                ],
-                "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "incidencia"
-            },
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict"
-                },
-                "conditions": [
-                  {
-                    "leftValue": "={{ $json.intent }}",
-                    "rightValue": "venta",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    }
-                  }
-                ],
-                "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "venta"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "n-switch",
-      "name": "Según intención",
-      "type": "n8n-nodes-base.switch",
-      "typeVersion": 3.2,
-      "position": [
-        880,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "http://api:8000/internal/rag",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "x-internal-token",
-              "value": "={{ $env.INTERNAL_TOKEN }}"
-            }
-          ]
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ question: $json.email }) }}",
-        "options": {
-          "timeout": 30000
-        }
-      },
-      "id": "n-rag",
-      "name": "RAG: redactar respuesta",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1100,
-        100
-      ],
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 1000
-    },
-    {
-      "parameters": {
-        "jsCode": "const st = $('Leer intención').first().json;\nconst step = (node, label, output) => ({ node, label, ms: Date.now() - st.t0, output });\nconst rag = $input.first().json;\nconst reply = `Hola, gracias por escribirnos. ${rag.answer}\\n\\nSaludos,\\nEquipo Nortia`;\nconst steps = st.steps.concat([\n  step('rag', 'RAG: redactar respuesta', { answer: rag.answer, sources: rag.sources, model: rag.llm ? rag.llm.model : null }),\n  step('rep', 'Gmail: responder (simulado)', { to: 'cliente@ejemplo.com', body: reply }),\n]);\nreturn [{ json: { intent: st.intent, confidence: st.confidence, summary: st.summary, branch: 'consulta', steps } }];"
-      },
-      "id": "n-rep",
-      "name": "Gmail: responder (simulado)",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1320,
-        100
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const st = $('Leer intención').first().json;\nconst step = (node, label, output) => ({ node, label, ms: Date.now() - st.t0, output });\nconst urgent = /pago|urgente|ca[ií]d|no puedo|no me deja/i.test(st.email);\nconst ticket = { key: 'SOP-' + (100 + Math.floor(Math.random() * 900)), priority: urgent ? 'Alta' : 'Media', summary: st.summary || st.email.slice(0, 70) };\nreturn [{ json: { ...st, ticket, steps: st.steps.concat([step('jira', 'Jira: crear ticket (simulado)', ticket)]) } }];"
-      },
-      "id": "n-jira",
-      "name": "Jira: crear ticket (simulado)",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1100,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const st = $input.first().json;\nconst msg = { channel: '#soporte', text: `Nuevo ticket ${st.ticket.key} (${st.ticket.priority}): ${st.ticket.summary}` };\nconst steps = st.steps.concat([{ node: 'sl1', label: 'Slack: avisar a #soporte (simulado)', ms: Date.now() - st.t0, output: msg }]);\nreturn [{ json: { intent: st.intent, confidence: st.confidence, summary: st.summary, branch: 'incidencia', steps } }];"
-      },
-      "id": "n-sl1",
-      "name": "Slack #soporte (simulado)",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1320,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const st = $('Leer intención').first().json;\nconst step = (node, label, output) => ({ node, label, ms: Date.now() - st.t0, output });\nconst m = st.email.match(/\\d+/);\nconst lead = { stage: 'Nuevo lead', estimated_size: m ? Number(m[0]) : null, source: 'correo', notes: st.summary || st.email.slice(0, 90) };\nreturn [{ json: { ...st, lead, steps: st.steps.concat([step('crm', 'HubSpot: crear lead (simulado)', lead)]) } }];"
-      },
-      "id": "n-crm",
-      "name": "HubSpot: crear lead (simulado)",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1100,
-        500
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const st = $input.first().json;\nconst msg = { channel: '#ventas', text: `Nuevo lead${st.lead.estimated_size ? ' de ~' + st.lead.estimated_size + ' personas' : ''}: ${st.lead.notes}` };\nconst steps = st.steps.concat([{ node: 'sl2', label: 'Slack: avisar a #ventas (simulado)', ms: Date.now() - st.t0, output: msg }]);\nreturn [{ json: { intent: st.intent, confidence: st.confidence, summary: st.summary, branch: 'venta', steps } }];"
-      },
-      "id": "n-sl2",
-      "name": "Slack #ventas (simulado)",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1320,
-        500
-      ]
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify($json) }}",
-        "options": {}
-      },
-      "id": "n-respond",
-      "name": "Responder a la API",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [
-        1540,
-        300
-      ]
-    }
-  ],
-  "connections": {
-    "Correo entrante": {
-      "main": [
-        [
-          {
-            "node": "Validar origen",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Validar origen": {
-      "main": [
-        [
-          {
-            "node": "Clasificar con LLM (LiteLLM)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Clasificar con LLM (LiteLLM)": {
-      "main": [
-        [
-          {
-            "node": "Leer intención",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Leer intención": {
-      "main": [
-        [
-          {
-            "node": "Según intención",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Según intención": {
-      "main": [
-        [
-          {
-            "node": "RAG: redactar respuesta",
-            "type": "main",
-            "index": 0
-          }
+        "id": "n-webhook",
+        "name": "Correo entrante",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          0,
+          300
         ],
-        [
-          {
-            "node": "Jira: crear ticket (simulado)",
-            "type": "main",
-            "index": 0
+        "webhookId": "7c1e3f5a-2b4d-4e6f-8a9b-0c1d2e3f4a5b"
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json;\nconst token = item.headers['x-internal-token'];\nif (!$env.INTERNAL_TOKEN || token !== $env.INTERNAL_TOKEN) throw new Error('Origen no autorizado');\nconst email = String(item.body.email || '').slice(0, 600);\nconst t0 = Date.now();\nreturn [{ json: { email, run_id: item.body.run_id, t0, steps: [{ node: 'trig', label: 'Webhook: correo entrante', ms: 0, output: { email } }] } }];"
+        },
+        "id": "n-validar",
+        "name": "Validar origen",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          220,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "http://litellm:4000/v1/chat/completions",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "=Bearer {{ $env.LITELLM_KEY }}"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ model: 'chat', max_tokens: 200, temperature: 0, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: \"Clasifica el correo de un cliente de una tienda en exactamente una intenci\\u00f3n: consulta (pregunta sobre pol\\u00edticas, plazos, despachos, garant\\u00eda), incidencia (falla, error, reclamo, algo no funciona) o venta (cotizaci\\u00f3n, compra por volumen, empresa interesada). Responde solo con JSON: {\\\"intent\\\": \\\"consulta|incidencia|venta\\\", \\\"confidence\\\": n\\u00famero entre 0 y 1, \\\"summary\\\": \\\"resumen de 10 palabras\\\"}\" }, { role: 'user', content: $json.email }] }) }}",
+          "options": {
+            "timeout": 30000,
+            "response": {
+              "response": {
+                "fullResponse": true
+              }
+            }
           }
+        },
+        "id": "n-llm",
+        "name": "Clasificar con LLM (LiteLLM)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          440,
+          300
         ],
-        [
-          {
-            "node": "HubSpot: crear lead (simulado)",
-            "type": "main",
-            "index": 0
-          }
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 1000
+      },
+      {
+        "parameters": {
+          "jsCode": "const base = $('Validar origen').first().json;\nconst res = $input.first().json;\nconst r = res.body;\nconst model = String(res.headers['x-litellm-model-name'] || r.model).split('/').pop();\nlet txt = (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content) || '';\ntxt = txt.replace(/```json|```/g, '').trim();\nlet p = {};\ntry { p = JSON.parse(txt); } catch (e) { p = {}; }\nconst intent = ['consulta', 'incidencia', 'venta'].includes(p.intent) ? p.intent : 'consulta';\nconst confidence = typeof p.confidence === 'number' ? p.confidence : null;\nconst summary = p.summary || '';\nconst steps = base.steps.concat([\n  { node: 'llm', label: 'LLM vía LiteLLM: clasificar', ms: Date.now() - base.t0, output: { intent, confidence, summary, model, tokens: r.usage ? r.usage.total_tokens : null } },\n  { node: 'sw', label: 'Switch: según intención', ms: Date.now() - base.t0, output: { route: intent } },\n]);\nreturn [{ json: { ...base, intent, confidence, summary, model, steps } }];"
+        },
+        "id": "n-leer",
+        "name": "Leer intención",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          660,
+          300
         ]
-      ]
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict"
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.intent }}",
+                      "rightValue": "consulta",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "consulta"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict"
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.intent }}",
+                      "rightValue": "incidencia",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "incidencia"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict"
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.intent }}",
+                      "rightValue": "venta",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "venta"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "n-switch",
+        "name": "Según intención",
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          880,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "http://api:8000/internal/rag",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "x-internal-token",
+                "value": "={{ $env.INTERNAL_TOKEN }}"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ question: $json.email }) }}",
+          "options": {
+            "timeout": 30000
+          }
+        },
+        "id": "n-rag",
+        "name": "RAG: redactar respuesta",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1100,
+          100
+        ],
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 1000
+      },
+      {
+        "parameters": {
+          "jsCode": "const st = $('Leer intención').first().json;\nconst step = (node, label, output) => ({ node, label, ms: Date.now() - st.t0, output });\nconst rag = $input.first().json;\nconst reply = `Hola, gracias por escribirnos. ${rag.answer}\\n\\nSaludos,\\nEquipo Nortia`;\nconst steps = st.steps.concat([\n  step('rag', 'RAG: redactar respuesta', { answer: rag.answer, sources: rag.sources, model: rag.llm ? rag.llm.model : null }),\n  step('rep', 'Gmail: responder (simulado)', { to: 'cliente@ejemplo.com', body: reply }),\n]);\nreturn [{ json: { intent: st.intent, confidence: st.confidence, summary: st.summary, branch: 'consulta', steps } }];"
+        },
+        "id": "n-rep",
+        "name": "Gmail: responder (simulado)",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1320,
+          100
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "const st = $('Leer intención').first().json;\nconst step = (node, label, output) => ({ node, label, ms: Date.now() - st.t0, output });\nconst urgent = /pago|urgente|ca[ií]d|no puedo|no me deja/i.test(st.email);\nconst ticket = { key: 'SOP-' + (100 + Math.floor(Math.random() * 900)), priority: urgent ? 'Alta' : 'Media', summary: st.summary || st.email.slice(0, 70) };\nreturn [{ json: { ...st, ticket, steps: st.steps.concat([step('jira', 'Jira: crear ticket (simulado)', ticket)]) } }];"
+        },
+        "id": "n-jira",
+        "name": "Jira: crear ticket (simulado)",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1100,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "const st = $input.first().json;\nconst msg = { channel: '#soporte', text: `Nuevo ticket ${st.ticket.key} (${st.ticket.priority}): ${st.ticket.summary}` };\nconst steps = st.steps.concat([{ node: 'sl1', label: 'Slack: avisar a #soporte (simulado)', ms: Date.now() - st.t0, output: msg }]);\nreturn [{ json: { intent: st.intent, confidence: st.confidence, summary: st.summary, branch: 'incidencia', steps } }];"
+        },
+        "id": "n-sl1",
+        "name": "Slack #soporte (simulado)",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1320,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "const st = $('Leer intención').first().json;\nconst step = (node, label, output) => ({ node, label, ms: Date.now() - st.t0, output });\nconst m = st.email.match(/\\d+/);\nconst lead = { stage: 'Nuevo lead', estimated_size: m ? Number(m[0]) : null, source: 'correo', notes: st.summary || st.email.slice(0, 90) };\nreturn [{ json: { ...st, lead, steps: st.steps.concat([step('crm', 'HubSpot: crear lead (simulado)', lead)]) } }];"
+        },
+        "id": "n-crm",
+        "name": "HubSpot: crear lead (simulado)",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1100,
+          500
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "const st = $input.first().json;\nconst msg = { channel: '#ventas', text: `Nuevo lead${st.lead.estimated_size ? ' de ~' + st.lead.estimated_size + ' personas' : ''}: ${st.lead.notes}` };\nconst steps = st.steps.concat([{ node: 'sl2', label: 'Slack: avisar a #ventas (simulado)', ms: Date.now() - st.t0, output: msg }]);\nreturn [{ json: { intent: st.intent, confidence: st.confidence, summary: st.summary, branch: 'venta', steps } }];"
+        },
+        "id": "n-sl2",
+        "name": "Slack #ventas (simulado)",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1320,
+          500
+        ]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify($json) }}",
+          "options": {}
+        },
+        "id": "n-respond",
+        "name": "Responder a la API",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          1540,
+          300
+        ]
+      }
+    ],
+    "connections": {
+      "Correo entrante": {
+        "main": [
+          [
+            {
+              "node": "Validar origen",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Validar origen": {
+        "main": [
+          [
+            {
+              "node": "Clasificar con LLM (LiteLLM)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Clasificar con LLM (LiteLLM)": {
+        "main": [
+          [
+            {
+              "node": "Leer intención",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Leer intención": {
+        "main": [
+          [
+            {
+              "node": "Según intención",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Según intención": {
+        "main": [
+          [
+            {
+              "node": "RAG: redactar respuesta",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Jira: crear ticket (simulado)",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "HubSpot: crear lead (simulado)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "RAG: redactar respuesta": {
+        "main": [
+          [
+            {
+              "node": "Gmail: responder (simulado)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Jira: crear ticket (simulado)": {
+        "main": [
+          [
+            {
+              "node": "Slack #soporte (simulado)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "HubSpot: crear lead (simulado)": {
+        "main": [
+          [
+            {
+              "node": "Slack #ventas (simulado)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Gmail: responder (simulado)": {
+        "main": [
+          [
+            {
+              "node": "Responder a la API",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Slack #soporte (simulado)": {
+        "main": [
+          [
+            {
+              "node": "Responder a la API",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Slack #ventas (simulado)": {
+        "main": [
+          [
+            {
+              "node": "Responder a la API",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
     },
-    "RAG: redactar respuesta": {
-      "main": [
-        [
-          {
-            "node": "Gmail: responder (simulado)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
+    "settings": {
+      "executionOrder": "v1",
+      "saveDataSuccessExecution": "all"
     },
-    "Jira: crear ticket (simulado)": {
-      "main": [
-        [
-          {
-            "node": "Slack #soporte (simulado)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "HubSpot: crear lead (simulado)": {
-      "main": [
-        [
-          {
-            "node": "Slack #ventas (simulado)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Gmail: responder (simulado)": {
-      "main": [
-        [
-          {
-            "node": "Responder a la API",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Slack #soporte (simulado)": {
-      "main": [
-        [
-          {
-            "node": "Responder a la API",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Slack #ventas (simulado)": {
-      "main": [
-        [
-          {
-            "node": "Responder a la API",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  },
-  "settings": {
-    "executionOrder": "v1",
-    "saveDataSuccessExecution": "all"
-  },
-  "pinData": {},
-  "tags": []
-}
+    "pinData": {},
+    "tags": []
+  }
+]

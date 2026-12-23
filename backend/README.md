@@ -35,7 +35,7 @@ Caddy ──► API de demos ──► LiteLLM ──► Gemini (y Groq de respa
 
 ### 2. Servidor
 1. Crea un VPS con Ubuntu 24.04 y 4 GB de RAM (Hetzner, DigitalOcean o similar).
-2. En el firewall, abre solo los puertos 22, 80 y 443.
+2. En el firewall, abre solo el puerto de SSH (22, o el que uses), 80 y 443.
 3. Conéctate por SSH e instala Docker:
    ```bash
    curl -fsSL https://get.docker.com | sh
@@ -49,7 +49,7 @@ git clone https://github.com/PizzaConPalta/portafolio-ia.git
 cd portafolio-ia/backend
 sudo bash setup.sh
 ```
-El script instala Docker, abre los puertos, te pide la clave de Gemini (sin mostrarla), genera los secretos, levanta todo e importa el flujo de n8n. Los pasos 3 a 5 de abajo hacen lo mismo a mano.
+El script instala Docker, detecta el puerto de SSH y activa el firewall (`SKIP_UFW=1` lo omite), completa lo que falte en `.env`, levanta todo, importa el flujo de n8n y crea su cuenta de dueño antes de publicar el editor. Puedes ejecutarlo de nuevo sin perder datos. Los pasos 3 a 5 de abajo hacen lo mismo a mano.
 
 ### 3. Código y configuración
 ```bash
@@ -76,7 +76,7 @@ curl https://$(grep ^DOMAIN= .env | cut -d= -f2)/health
 `/health` debe responder `"litellm": "ok"`. El primer arranque de LiteLLM tarda uno o dos minutos porque prepara la base de datos.
 
 ### 5. n8n
-1. **Apenas levantes el servidor**, entra a `https://N8N_DOMAIN` y crea la cuenta de dueño. Hasta que lo hagas, cualquiera que llegue a esa URL podría crearla.
+1. Con `setup.sh` la cuenta ya existe: entra con `N8N_OWNER_EMAIL` y `N8N_OWNER_PASSWORD` del `.env`. Si lo hiciste a mano, **apenas levantes el servidor** entra a `https://N8N_DOMAIN` y crea la cuenta de dueño. Hasta que lo hagas, cualquiera que llegue a esa URL podría crearla.
 2. Importa y activa el flujo:
    ```bash
    docker compose exec n8n n8n import:workflow --input=/import/soporte.json
@@ -100,7 +100,7 @@ docker compose pull && docker compose up -d   # actualizar imágenes
 ```
 - Para ver el gasto de LiteLLM, abre un túnel SSH (`ssh -L 4000:localhost:4000` y agrega `ports: ["127.0.0.1:4000:4000"]` al servicio litellm) y entra a `http://localhost:4000/ui` con la `LITELLM_MASTER_KEY`.
 - Si Google o Groq retiran un modelo, cambia `CHAT_*_MODEL` en `.env` y corre `docker compose up -d`.
-- Fija la imagen de LiteLLM a una versión probada con `LITELLM_IMAGE` en `.env` antes de mostrarlo en producción.
+- La imagen de LiteLLM está fijada a una versión probada (1.115.0). Para cambiarla, define `LITELLM_IMAGE` en `.env`.
 
 ## Seguridad
 
