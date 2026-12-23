@@ -1428,7 +1428,7 @@ $('cxRm').innerHTML='<div class="uh"><span>Caso de uso</span>'+UC.map(c=>`<span>
 const API=(document.querySelector('meta[name="demo-api"]')?.content||'').replace(/\/$/,'');
 let live=false;
 const useLive=id=>live&&$(id).checked;
-const realTh=()=>+(0.4+$('ragTh').value/100).toFixed(2);
+const realTh=()=>+(0.5+$('ragTh').value/100).toFixed(2);
 function thLabel(){$('ragThV').textContent=useLive('liveRag')?realTh().toFixed(2):($('ragTh').value/100).toFixed(2)}
 async function api(path,body){const r=await fetch(API+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:'El backend respondió con error '+r.status+'.');return j}

@@ -10,6 +10,7 @@ Rutas /internal/* solo se usan desde n8n dentro de la red de Docker.
 from __future__ import annotations
 
 import os
+import re
 import time
 import uuid
 from collections import defaultdict, deque
@@ -147,7 +148,9 @@ async def rag_answer(llm: LLM, qd: QdrantClient, question: str, k: int, threshol
         return {"answer": "No encontré esa información en la base de conocimiento.", "hits": found,
                 "sources": [], "prompt": prompt, "llm": None, "retrieval_ms": retrieval_ms}
     out = await llm.chat([{"role": "system", "content": SYSTEM_RAG}, {"role": "user", "content": prompt}])
-    return {"answer": out["text"], "hits": found, "sources": [c["title"] for c in ctx], "prompt": prompt,
+    # Fuentes: solo los fragmentos que la respuesta cita como [n]; si no cita ninguno, no se inventan fuentes.
+    cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", out["text"]) if 0 < int(n) <= len(ctx)})
+    return {"answer": out["text"], "hits": found, "sources": [ctx[n - 1]["title"] for n in cited], "prompt": prompt,
             "llm": {k: out[k] for k in ("model", "latency_ms", "tokens", "cost_usd")}, "retrieval_ms": retrieval_ms}
 
 
@@ -180,7 +183,7 @@ def _track(req: Request, model: str, out: dict | None, err: bool = False) -> Non
 class AskIn(BaseModel):
     question: str = Field(min_length=3, max_length=300)
     k: int = Field(3, ge=1, le=5)
-    threshold: float = Field(0.5, ge=0, le=1)
+    threshold: float = Field(0.65, ge=0, le=1)
 
 
 class WorkflowIn(BaseModel):
@@ -264,4 +267,4 @@ class InternalRag(BaseModel):
 
 @app.post("/internal/rag", dependencies=[Depends(internal_only)])
 async def internal_rag(body: InternalRag, req: Request):
-    return await rag_answer(req.app.state.llm, req.app.state.qd, body.question, 3, 0.5)
+    return await rag_answer(req.app.state.llm, req.app.state.qd, body.question, 3, 0.65)

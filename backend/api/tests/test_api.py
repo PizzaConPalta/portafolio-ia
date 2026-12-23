@@ -116,3 +116,10 @@ def test_cors_only_portfolio(client):
 
 def test_input_length_limits(client):
     assert client.post("/rag/ask", json={"question": "x" * 301}).status_code == 422
+
+
+def test_sources_only_cited(client):
+    r = client.post("/rag/ask", json={"question": "¿Cuántos días tengo para devolver un producto?", "k": 3, "threshold": 0.0})
+    j = r.json()
+    # La respuesta de prueba cita solo [1]: las demás coincidencias no se listan como fuentes.
+    assert j["sources"] == [j["hits"][0]["title"]]
